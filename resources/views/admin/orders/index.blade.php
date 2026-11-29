@@ -42,9 +42,7 @@
            LAYOUT
         ===================================== */
 
-        .admin-layout {
-            min-height: 100vh;
-        }
+        
 
         .sidebar {
             position: fixed;
@@ -58,10 +56,7 @@
             z-index: 100;
         }
 
-        .main-wrapper {
-            min-height: 100vh;
-            margin-left: 265px;
-        }
+        
 
         /* =====================================
            BRAND
@@ -822,9 +817,7 @@
                 width: 220px;
             }
 
-            .main-wrapper {
-                margin-left: 220px;
-            }
+            
 
             .content {
                 padding: 25px 20px 40px;
@@ -842,13 +835,9 @@
                 min-height: auto;
             }
 
-            .main-wrapper {
-                margin-left: 0;
-            }
+            
 
-            .admin-layout {
-                display: block;
-            }
+            
 
             .sidebar-menu {
                 padding: 12px 15px;
@@ -1121,9 +1110,7 @@
                 max-width: 265px !important;
             }
 
-            aside.sidebar ~ .main-wrapper {
-                margin-left: 265px !important;
-            }
+            aside.sidebar ~ 
 
             aside.sidebar > .brand,
             aside.sidebar > .sidebar-brand {
@@ -1299,7 +1286,6 @@
     </style>
 @endpush
 
-<<<<<<< HEAD
 <body>
 
 @php
@@ -1311,9 +1297,7 @@
         (request('search') || request('period') || request('date') || request('status') || request('payment_status'));
 @endphp
 
-<div class="admin-layout">
-
-    {{-- SIDEBAR --}}
+{{-- SIDEBAR --}}
     <aside class="sidebar">
 
         {{-- BRAND --}}
@@ -1456,9 +1440,7 @@
     </aside>
 
     {{-- MAIN CONTENT --}}
-    <div class="main-wrapper">
-
-        {{-- TOPBAR --}}
+    {{-- TOPBAR --}}
         <header class="topbar">
 
             <div class="topbar-title"></div>
@@ -1484,9 +1466,7 @@
         </header>
 
         <main class="content">
-=======
 @section('content')
->>>>>>> 2fefd15 (Samakan tampilan dan interaksi sidebar halaman admin)
 
             {{-- PAGE HEADING --}}
             <div class="page-heading">
@@ -1834,12 +1814,9 @@
 
             </section>
 
-<<<<<<< HEAD
         </main>
 
-    </div>
 
-</div>
 
 {{-- POPUP KONFIRMASI LOGOUT --}}
 <div class="logout-modal"
@@ -1931,6 +1908,4 @@
 
 </body>
 </html>
-=======
 @endsection
->>>>>>> 2fefd15 (Samakan tampilan dan interaksi sidebar halaman admin)
