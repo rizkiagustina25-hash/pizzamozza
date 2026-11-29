@@ -1,24 +1,10 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.admin')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'Laporan Penjualan')
+@section('page-title', 'Laporan Penjualan')
 
-    <title>Laporan Penjualan - PizzaMozza</title>
-
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <style>
+@push('styles')
+<style>
         * {
             margin: 0;
             padding: 0;
@@ -801,191 +787,414 @@
                 height: 300px;
             }
         }
+
+        aside.sidebar,
+        aside.sidebar *,
+        aside.sidebar *::before,
+        aside.sidebar *::after {
+            box-sizing: border-box;
+            transition: none !important;
+            animation: none !important;
+        }
+
+        aside.sidebar > .brand,
+        aside.sidebar > .sidebar-brand {
+            height: 76px !important;
+            min-height: 76px !important;
+            max-height: 76px !important;
+            padding: 15px 22px !important;
+            gap: 12px !important;
+            flex-shrink: 0;
+        }
+
+        aside.sidebar .brand-icon {
+            width: 42px !important;
+            height: 42px !important;
+            flex: 0 0 42px;
+        }
+
+        aside.sidebar .brand-icon i {
+            width: 20px !important;
+            height: 20px !important;
+            font-size: 19px !important;
+            line-height: 20px !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        aside.sidebar .brand h1,
+        aside.sidebar .brand h2,
+        aside.sidebar .brand-name {
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 19px !important;
+            font-weight: 700 !important;
+            line-height: 22px !important;
+        }
+
+        aside.sidebar .brand p,
+        aside.sidebar .brand-subtitle {
+            margin: 4px 0 0 !important;
+            padding: 0 !important;
+            font-size: 10px !important;
+            line-height: 12px !important;
+        }
+
+        aside.sidebar nav,
+        aside.sidebar .sidebar-menu {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            padding: 24px 12px !important;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        aside.sidebar .menu-title {
+            height: 14px !important;
+            margin: 0 13px 14px !important;
+            font-size: 10px !important;
+            line-height: 14px !important;
+        }
+
+        aside.sidebar .menu-list {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 6px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        aside.sidebar .menu-list > li {
+            height: 44px !important;
+            min-height: 44px !important;
+            max-height: 44px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            flex-shrink: 0;
+        }
+
+        aside.sidebar nav a {
+            height: 44px !important;
+            min-height: 44px !important;
+            max-height: 44px !important;
+            margin: 0 !important;
+            padding: 0 14px !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            line-height: 44px !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            border-radius: 9px !important;
+            white-space: nowrap !important;
+        }
+
+        aside.sidebar nav a + a {
+            margin-top: 6px !important;
+        }
+
+        aside.sidebar .menu-icon,
+        aside.sidebar nav a i {
+            width: 20px !important;
+            min-width: 20px !important;
+            max-width: 20px !important;
+            height: 20px !important;
+            min-height: 20px !important;
+            max-height: 20px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 16px !important;
+            line-height: 20px !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        aside.sidebar .sidebar-bottom {
+            padding: 18px 14px !important;
+            margin: auto 0 0 !important;
+            flex-shrink: 0;
+        }
+
+        aside.sidebar .admin-profile {
+            min-height: 38px !important;
+            gap: 10px !important;
+            padding: 0 7px !important;
+            margin: 0 0 14px !important;
+        }
+
+        aside.sidebar .admin-info,
+        aside.sidebar .profile-info {
+            min-width: 0 !important;
+        }
+
+        aside.sidebar .admin-info strong,
+        aside.sidebar .profile-info strong {
+            display: block !important;
+            margin: 0 !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            line-height: 14px !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        aside.sidebar .admin-info span,
+        aside.sidebar .profile-info span {
+            display: block !important;
+            margin: 4px 0 0 !important;
+            font-size: 10px !important;
+            line-height: 12px !important;
+        }
+
+        aside.sidebar .admin-avatar,
+        aside.sidebar .profile-avatar {
+            width: 38px !important;
+            min-width: 38px !important;
+            max-width: 38px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            max-height: 38px !important;
+            padding: 0 !important;
+            flex-shrink: 0;
+        }
+
+        aside.sidebar .admin-avatar i,
+        aside.sidebar .profile-avatar i {
+            width: 18px !important;
+            height: 18px !important;
+            font-size: 16px !important;
+            line-height: 18px !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        aside.sidebar .logout-button {
+            width: 100% !important;
+            height: 40px !important;
+            min-height: 40px !important;
+            max-height: 40px !important;
+            margin: 0 !important;
+            padding: 0 12px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+        }
+
+        aside.sidebar .logout-button i {
+            width: 16px !important;
+            height: 16px !important;
+            font-size: 15px !important;
+            line-height: 16px !important;
+            color: #941919 !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        @media (min-width: 701px) {
+            aside.sidebar {
+                width: 265px !important;
+                min-width: 265px !important;
+                max-width: 265px !important;
+            }
+
+            aside.sidebar ~ .main-wrapper {
+                margin-left: 265px !important;
+            }
+
+            aside.sidebar > .brand,
+            aside.sidebar > .sidebar-brand {
+                height: 76px !important;
+                min-height: 76px !important;
+                max-height: 76px !important;
+                padding: 15px 22px !important;
+                margin: 0 !important;
+                gap: 12px !important;
+                flex-shrink: 0;
+            }
+
+            aside.sidebar .brand-icon {
+                width: 42px !important;
+                height: 42px !important;
+                flex: 0 0 42px;
+                padding: 0 !important;
+            }
+
+            aside.sidebar .brand-icon i {
+                width: 20px !important;
+                height: 20px !important;
+                font-size: 19px !important;
+                line-height: 20px !important;
+                color: #ffffff !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            aside.sidebar nav,
+            aside.sidebar .sidebar-menu {
+                flex: 1 1 auto !important;
+                min-height: 0 !important;
+                padding: 24px 12px !important;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            aside.sidebar .menu-title {
+                height: 14px !important;
+                margin: 0 13px 14px !important;
+                font-size: 10px !important;
+                line-height: 14px !important;
+            }
+
+            aside.sidebar .menu-list {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 6px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            aside.sidebar .menu-list > li {
+                height: 44px !important;
+                min-height: 44px !important;
+                max-height: 44px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                flex-shrink: 0;
+            }
+
+            aside.sidebar nav a {
+                height: 44px !important;
+                min-height: 44px !important;
+                max-height: 44px !important;
+                margin: 0 !important;
+                padding: 0 14px !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 12px !important;
+                line-height: 44px !important;
+                font-size: 12px !important;
+                font-weight: 600 !important;
+                border-radius: 9px !important;
+                white-space: nowrap !important;
+            }
+
+            aside.sidebar nav a + a {
+                margin-top: 6px !important;
+            }
+
+            aside.sidebar .menu-icon,
+            aside.sidebar nav a i {
+                width: 20px !important;
+                min-width: 20px !important;
+                max-width: 20px !important;
+                height: 20px !important;
+                min-height: 20px !important;
+                max-height: 20px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                font-size: 16px !important;
+                line-height: 20px !important;
+                text-align: center;
+                color: #ffffff !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                flex-shrink: 0;
+            }
+
+            aside.sidebar .sidebar-bottom {
+                padding: 18px 14px !important;
+                margin: auto 0 0 !important;
+                flex-shrink: 0;
+            }
+
+            aside.sidebar .admin-profile {
+                min-height: 38px !important;
+                gap: 10px !important;
+                padding: 0 7px !important;
+                margin: 0 0 14px !important;
+            }
+
+            aside.sidebar .admin-avatar,
+            aside.sidebar .profile-avatar {
+                width: 38px !important;
+                min-width: 38px !important;
+                max-width: 38px !important;
+                height: 38px !important;
+                min-height: 38px !important;
+                max-height: 38px !important;
+                padding: 0 !important;
+                flex-shrink: 0;
+            }
+
+            aside.sidebar .admin-avatar i,
+            aside.sidebar .profile-avatar i {
+                width: 18px !important;
+                height: 18px !important;
+                font-size: 16px !important;
+                line-height: 18px !important;
+                color: #ffffff !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            aside.sidebar .logout-button {
+                width: 100% !important;
+                height: 40px !important;
+                min-height: 40px !important;
+                max-height: 40px !important;
+                margin: 0 !important;
+                padding: 0 12px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 8px !important;
+            }
+
+            aside.sidebar .logout-button i {
+                width: 16px !important;
+                height: 16px !important;
+                font-size: 15px !important;
+                line-height: 16px !important;
+                color: #941919 !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+        }
     </style>
-</head>
+@endpush
 
-<body>
-
-    <!-- =========================
-         SIDEBAR
-    ========================== -->
-
-    <aside class="sidebar">
-
-        <div class="brand">
-
-            <div class="brand-icon">
-                <i class="fa-solid fa-pizza-slice"></i>
-            </div>
-
-            <div>
-                <h1>PizzaMozza</h1>
-                <p>Admin Dashboard</p>
-            </div>
-
-        </div>
-
-        <nav class="sidebar-menu">
-
-            <div class="menu-title">
-                Main Menu
-            </div>
-
-            <ul class="menu-list">
-
-                <li class="menu-item">
-                    <a href="{{ route('admin.dashboard') }}"
-                        class="menu-link">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-grid-1x2"></i>
-                        </span>
-
-                        Dashboard
-                    </a>
-                </li>
-
-                <li class="menu-item">
-                    <a href="{{ route('admin.employees.index') }}"
-                        class="menu-link">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-people"></i>
-                        </span>
-
-                        Data Karyawan
-                    </a>
-                </li>
-
-                <li class="menu-item">
-                    <a href="{{ route('admin.customers.index') }}"
-                        class="menu-link">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-people"></i>
-                        </span>
-
-                        Data Pelanggan
-                    </a>
-                </li>
-
-                <li class="menu-item">
-                    <a href="{{ route('admin.products.index') }}"
-                        class="menu-link">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-box-seam"></i>
-                        </span>
-
-                        Data Produk
-                    </a>
-                </li>
-
-                <li class="menu-item">
-                    <a href="{{ route('admin.orders.index') }}"
-                        class="menu-link">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-receipt"></i>
-                        </span>
-
-                        Pesanan
-                    </a>
-                </li>
-
-                <li class="menu-item">
-                    <a href="{{ route('admin.sales-report.index') }}"
-                        class="menu-link active">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-bar-chart-line"></i>
-                        </span>
-
-                        Laporan Penjualan
-                    </a>
-                </li>
-
-            </ul>
-
-        </nav>
-
-        <!-- PROFIL ADMIN -->
-
-        <div class="sidebar-bottom">
-
-            <div class="admin-profile">
-
-                <div class="admin-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
-
-                <div class="admin-info">
-
-                    <strong>
-                        {{ auth()->user()->name ?? 'Admin PizzaMozza' }}
-                    </strong>
-
-                    <span>Administrator</span>
-
-                </div>
-
-            </div>
-
-            <form action="{{ route('logout') }}"
-                method="POST"
-                id="logoutForm">
-
-                @csrf
-
-                <button type="button"
-                    class="logout-button"
-                    onclick="openLogoutModal()">
-
-                    <i class="bi bi-box-arrow-right"></i>
-                    Keluar
-                </button>
-
-            </form>
-
-        </div>
-
-    </aside>
-
-    <!-- =========================
-         MAIN CONTENT
-    ========================== -->
-
-    <div class="main-wrapper">
-
-        <!-- TOPBAR -->
-
-        <header class="topbar">
-
-            <div class="topbar-title">
-               
-            </div>
-
-            <div class="topbar-admin">
-
-                <div class="topbar-info">
-
-                    <strong>
-                        {{ auth()->user()->name ?? 'Admin PizzaMozza' }}
-                    </strong>
-
-                    <span>Administrator</span>
-
-                </div>
-
-                <div class="topbar-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
-
-            </div>
-
-        </header>
-
-        <main class="content">
+@section('content')
 
             <!-- JUDUL HALAMAN -->
 
@@ -1384,48 +1593,9 @@
 
             </section>
 
-        </main>
+@endsection
 
-    </div>
-
-    <!-- MODAL LOGOUT -->
-
-    <div class="logout-modal" id="logoutModal">
-
-        <div class="logout-box">
-
-            <h3>Keluar dari Akun?</h3>
-
-            <p>
-                Apakah kamu yakin ingin keluar dari dashboard PizzaMozza?
-            </p>
-
-            <div class="logout-actions">
-
-                <button type="button"
-                    class="cancel-logout"
-                    onclick="closeLogoutModal()">
-
-                    Tidak
-
-                </button>
-
-                <button type="button"
-                    class="confirm-logout"
-                    onclick="confirmLogout()">
-
-                    Ya, Keluar
-
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- JAVASCRIPT -->
-
+@push('scripts')
     <script>
         /*
         |--------------------------------------------------------------------------
@@ -1544,42 +1714,5 @@
             });
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | MODAL LOGOUT
-        |--------------------------------------------------------------------------
-        */
-
-        function openLogoutModal() {
-            document.getElementById('logoutModal')
-                .classList.add('show');
-        }
-
-        function closeLogoutModal() {
-            document.getElementById('logoutModal')
-                .classList.remove('show');
-        }
-
-        function confirmLogout() {
-            document.getElementById('logoutForm').submit();
-        }
-
-        document.getElementById('logoutModal').addEventListener(
-            'click',
-            function(event) {
-                if (event.target === this) {
-                    closeLogoutModal();
-                }
-            }
-        );
-
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeLogoutModal();
-            }
-        });
     </script>
-
-</body>
-
-</html>
+@endpush
