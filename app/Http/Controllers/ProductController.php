@@ -4,13 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Topping;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
+    // Menampilkan daftar produk
     public function index(Request $request)
     {
-        $query = Product::with(['variants', 'ratings']);
+        $query = Product::with('variants');
+
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
 
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->search . '%');
@@ -18,14 +25,25 @@ class ProductController extends Controller
 
         $products = $query->latest()->get();
 
-        $heroProduct = $products->first();
+        // Menyiapkan data pesanan
+        $orders = collect();
 
-        return view('products.index', compact('products', 'heroProduct'));
+        $user = Auth::user();
+
+        if ($user instanceof User) {
+            $orders = $user->orders()
+                ->with(['items.product', 'items.variant'])
+                ->latest()
+                ->get();
+        }
+
+        return view('dashboard', compact('products', 'orders'));
     }
 
-    public function show($id)
+    // Menampilkan detail produk
+    public function show(int $id)
     {
-        $product = Product::with(['variants', 'ratings.user'])->findOrFail($id);
+        $product = Product::with('variants')->findOrFail($id);
 
         $toppings = Topping::where('active', true)
             ->orderBy('name')

@@ -323,6 +323,126 @@
             font-size: 14px;
         }
 
+
+
+        /* =========================================
+           WELCOME BANNER PIZZAMOZZA
+        ========================================= */
+
+        .welcome-banner {
+            position: relative;
+            min-height: 205px;
+            margin: -3px 0 28px;
+            padding: 30px 38px;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(105deg, #8f1118 0%, #a71920 55%, #c42d25 100%);
+            box-shadow: 0 10px 25px rgba(148, 25, 25, .12);
+            isolation: isolate;
+        }
+
+        .welcome-banner::before,
+        .welcome-banner::after {
+            content: '';
+            position: absolute;
+            border: 2px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .welcome-banner::before {
+            width: 230px;
+            height: 230px;
+            right: 25%;
+            top: -145px;
+        }
+
+        .welcome-banner::after {
+            width: 170px;
+            height: 170px;
+            left: 35%;
+            bottom: -125px;
+        }
+
+        .welcome-banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 58%;
+            color: #fff;
+        }
+
+        .welcome-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            color: #ffe3a5;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .welcome-banner h3 {
+            max-width: 570px;
+            margin: 0 0 10px;
+            color: #fff;
+            font-size: clamp(23px, 2.5vw, 34px);
+            line-height: 1.15;
+            font-weight: 800;
+        }
+
+        .welcome-banner h3 span {
+            color: #ffd477;
+        }
+
+        .welcome-banner p {
+            max-width: 470px;
+            color: rgba(255,255,255,.88);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .welcome-banner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 17px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            background: #ffe2a2;
+            color: #7d1717;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .welcome-banner-image {
+            position: absolute;
+            z-index: 1;
+            top: 0;
+            right: 0;
+            width: 46%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: .96;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 18%, #000 48%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 18%, #000 48%);
+        }
+
+        .welcome-banner-decoration {
+            position: absolute;
+            z-index: 2;
+            right: 42%;
+            bottom: 23px;
+            color: #ffd477;
+            font-size: 28px;
+            transform: rotate(-18deg);
+            opacity: .9;
+        }
+
         .btn-primary {
             display: inline-flex;
             align-items: center;
@@ -362,6 +482,40 @@
             padding: 24px 22px;
             border: 1px solid var(--pm-border);
             position: relative;
+        }
+
+        /* Kartu statistik dapat diklik untuk membuka pesanan sesuai status */
+        .stat-card-link {
+            display: block;
+            color: inherit;
+            border-radius: 15px;
+            outline: none;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+
+        .stat-card-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(90, 35, 20, .10);
+            border-color: rgba(148, 25, 25, .35);
+        }
+
+        .stat-card-link:focus-visible {
+            outline: 3px solid rgba(181, 45, 45, .35);
+            outline-offset: 4px;
+        }
+
+        .stat-card-link:active {
+            transform: translateY(-1px);
+        }
+
+        .stat-card-link .stat-description-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            color: var(--pm-maroon);
+            font-size: 11px;
+            font-weight: 700;
         }
 
         .stat-card.red,
@@ -724,6 +878,14 @@
         ========================================= */
 
         @media (max-width: 1100px) {
+            .welcome-banner {
+                min-height: 190px;
+                padding: 26px 28px;
+            }
+
+            .welcome-banner-content {
+                max-width: 62%;
+            }
             .stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -752,6 +914,37 @@
         }
 
         @media (max-width: 650px) {
+            .welcome-banner {
+                min-height: 250px;
+                padding: 25px 22px;
+                align-items: flex-start;
+            }
+
+            .welcome-banner-content {
+                max-width: 100%;
+            }
+
+            .welcome-banner h3 {
+                max-width: 75%;
+                font-size: 23px;
+            }
+
+            .welcome-banner p {
+                max-width: 75%;
+                font-size: 12px;
+            }
+
+            .welcome-banner-image {
+                width: 58%;
+                opacity: .42;
+                -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 75%);
+                mask-image: linear-gradient(to right, transparent 0%, #000 75%);
+            }
+
+            .welcome-banner-badge {
+                max-width: 90%;
+                font-size: 10px;
+            }
             .sidebar {
                 position: relative;
                 width: 100%;
@@ -1016,7 +1209,7 @@
         <header class="topbar">
 
             <div class="topbar-left">
-               
+                Management System / Dashboard
             </div>
 
             <div class="topbar-right">
@@ -1076,113 +1269,84 @@
 
             </div>
 
-            <!-- STATISTICS -->
-
-            <div class="stats-grid">
-
-                <!-- TOTAL PRODUK -->
-
-                <div class="stat-card red">
-
-                    <div class="stat-top">
-
-                        <div class="stat-title">
-                            Total Produk
-                        </div>
-
-                        <div class="stat-icon">
-                            <i class="bi bi-box-seam"></i>
-                        </div>
-
+            <!-- BANNER SAMBUTAN KARYAWAN -->
+            <section class="welcome-banner" aria-label="Sambutan karyawan PizzaMozza">
+                <div class="welcome-banner-content">
+                    <div class="welcome-kicker">
+                        <i class="fa-solid fa-star"></i>
+                        Selamat datang di PizzaMozza
                     </div>
-
-                    <div class="stat-number">
-                        {{ $totalProduk }}
+                    <h3>Selamat Datang,<br><span>{{ $user->name }}!</span></h3>
+                    <p>Bersama, kita sajikan pizza lezat dan pelayanan terbaik untuk setiap pelanggan.</p>
+                    <div class="welcome-banner-badge">
+                        <i class="fa-solid fa-pizza-slice"></i>
+                        Semangat bekerja, sajikan yang terbaik!
                     </div>
-
-                    <div class="stat-description">
-                        Menu yang tersedia
-                    </div>
-
                 </div>
+                <i class="fa-solid fa-pizza-slice welcome-banner-decoration" aria-hidden="true"></i>
+                <img
+                    class="welcome-banner-image"
+                    src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=85"
+                    alt="Pizza dengan topping segar"
+                    loading="lazy"
+                >
+            </section>
 
-                <!-- READY STOCK -->
+            <!-- RINGKASAN PESANAN BERDASARKAN STATUS -->
 
-                <div class="stat-card blue">
+            <div class="stats-grid" aria-label="Ringkasan status pesanan">
 
+                <!-- PESANAN MENUNGGU -->
+                <a href="{{ route('karyawan.orders.index') }}?status=pending"
+                   class="stat-card-link stat-card red"
+                   aria-label="Lihat {{ $pesananPending }} pesanan yang menunggu">
                     <div class="stat-top">
-
-                        <div class="stat-title">
-                            Ready Stock
-                        </div>
-
-                        <div class="stat-icon">
-                            <i class="bi bi-check-lg"></i>
-                        </div>
-
+                        <div class="stat-title">Pesanan Menunggu</div>
+                        <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
                     </div>
+                    <div class="stat-number">{{ $pesananPending }}</div>
+                    <div class="stat-description">Menunggu konfirmasi atau diproses</div>
+                    <span class="stat-description-action">Lihat pesanan <i class="bi bi-arrow-right"></i></span>
+                </a>
 
-                    <div class="stat-number">
-                        {{ $readyStock }}
-                    </div>
-
-                    <div class="stat-description">
-                        Produk siap dijual
-                    </div>
-
-                </div>
-
-                <!-- TOTAL PESANAN -->
-
-                <div class="stat-card orange">
-
+                <!-- PESANAN DIPROSES -->
+                <a href="{{ route('karyawan.orders.index') }}?status=processing"
+                   class="stat-card-link stat-card blue"
+                   aria-label="Lihat {{ $pesananProcessing }} pesanan yang sedang diproses">
                     <div class="stat-top">
-
-                        <div class="stat-title">
-                            Total Pesanan
-                        </div>
-
-                        <div class="stat-icon">
-                            <i class="bi bi-cart3"></i>
-                        </div>
-
+                        <div class="stat-title">Sedang Diproses</div>
+                        <div class="stat-icon"><i class="bi bi-gear-wide-connected"></i></div>
                     </div>
+                    <div class="stat-number">{{ $pesananProcessing }}</div>
+                    <div class="stat-description">Pesanan sedang disiapkan</div>
+                    <span class="stat-description-action">Lihat pesanan <i class="bi bi-arrow-right"></i></span>
+                </a>
 
-                    <div class="stat-number">
-                        {{ $totalPesanan }}
-                    </div>
-
-                    <div class="stat-description">
-                        Semua pesanan masuk
-                    </div>
-
-                </div>
-
-                <!-- PENDING -->
-
-                <div class="stat-card green">
-
+                <!-- PESANAN DIKIRIM -->
+                <a href="{{ route('karyawan.orders.index') }}?status=shipped"
+                   class="stat-card-link stat-card orange"
+                   aria-label="Lihat {{ $pesananShipped }} pesanan yang sedang dikirim">
                     <div class="stat-top">
-
-                        <div class="stat-title">
-                            Pesanan Pending
-                        </div>
-
-                        <div class="stat-icon">
-                            <i class="bi bi-hourglass-split"></i>
-                        </div>
-
+                        <div class="stat-title">Dalam Pengiriman</div>
+                        <div class="stat-icon"><i class="bi bi-truck"></i></div>
                     </div>
+                    <div class="stat-number">{{ $pesananShipped }}</div>
+                    <div class="stat-description">Pesanan dalam proses pengantaran</div>
+                    <span class="stat-description-action">Lihat pesanan <i class="bi bi-arrow-right"></i></span>
+                </a>
 
-                    <div class="stat-number">
-                        {{ $pesananPending }}
+                <!-- PESANAN SELESAI -->
+                <a href="{{ route('karyawan.orders.index') }}?status=completed"
+                   class="stat-card-link stat-card green"
+                   aria-label="Lihat {{ $pesananSelesai }} pesanan yang sudah selesai">
+                    <div class="stat-top">
+                        <div class="stat-title">Pesanan Selesai</div>
+                        <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
                     </div>
-
-                    <div class="stat-description">
-                        Perlu segera diproses
-                    </div>
-
-                </div>
+                    <div class="stat-number">{{ $pesananSelesai }}</div>
+                    <div class="stat-description">Pesanan telah diselesaikan</div>
+                    <span class="stat-description-action">Lihat pesanan <i class="bi bi-arrow-right"></i></span>
+                </a>
 
             </div>
 
@@ -1534,7 +1698,7 @@
                                     <td>
 
                                         <a href="{{ route(
-                                            'admin.orders.show',
+                                            'karyawan.orders.show',
                                             $order->id
                                         ) }}"
                                            class="detail-link">

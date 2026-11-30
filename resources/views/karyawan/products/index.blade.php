@@ -757,7 +757,7 @@
         <header class="topbar">
 
             <div class="topbar-title">
-               
+                Management System / Data Produk
             </div>
 
             <div class="topbar-admin">
@@ -795,6 +795,12 @@
                         Lihat informasi produk dan varian PizzaMozza.
                     </p>
                 </div>
+
+                <button type="button" onclick="openProductModal()"
+                        class="filter-button" style="min-height:46px; padding:0 20px;">
+                    <i class="bi bi-plus-lg"></i>
+                    Tambah Produk
+                </button>
 
             </div>
 
@@ -887,6 +893,7 @@
 
                         <thead>
                             <tr>
+                                <th>Foto</th>
                                 <th>Produk</th>
                                 <th>Kategori</th>
                                 <th>Harga</th>
@@ -900,6 +907,23 @@
                             @forelse ($products as $product)
 
                                 <tr>
+
+                                    {{-- FOTO PRODUK --}}
+                                    <td>
+                                        @if ($product->image)
+                                            <img src="{{ asset('image/' . basename($product->image)) }}"
+                                                 alt="{{ $product->name }}"
+                                                 style="width:58px;height:58px;object-fit:cover;border-radius:10px;"
+                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                            <span style="display:none;width:58px;height:58px;border-radius:10px;background:#fce8e8;color:#941919;align-items:center;justify-content:center;">
+                                                <i class="bi bi-image"></i>
+                                            </span>
+                                        @else
+                                            <span style="display:flex;width:58px;height:58px;border-radius:10px;background:#fce8e8;color:#941919;align-items:center;justify-content:center;">
+                                                <i class="bi bi-image"></i>
+                                            </span>
+                                        @endif
+                                    </td>
 
                                     {{-- NAMA PRODUK --}}
                                     <td>
@@ -973,7 +997,7 @@
                             @empty
 
                                 <tr>
-                                    <td colspan="5" class="empty-state">
+                                    <td colspan="6" class="empty-state">
 
                                         <i class="bi bi-box-seam"></i>
 
@@ -1007,6 +1031,77 @@
             </footer>
 
         </main>
+    </div>
+
+    {{-- MODAL TAMBAH PRODUK --}}
+    <div id="productModal" class="modal-overlay" style="z-index:1000;">
+        <div class="modal-box" style="max-width:760px;max-height:90vh;overflow-y:auto;text-align:left;" onclick="event.stopPropagation()">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                <div>
+                    <h3 style="font-size:21px;margin:0;">Tambah Produk Baru</h3>
+                    <p style="margin:5px 0 0;color:#888;font-size:13px;">Lengkapi informasi produk PizzaMozza.</p>
+                </div>
+                <button type="button" onclick="closeProductModal()" style="border:0;background:#f3f4f6;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:20px;">&times;</button>
+            </div>
+
+            <form action="{{ route('karyawan.products.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                    <div style="grid-column:1/-1;">
+                        <label class="block text-sm font-semibold mb-1">Nama Produk <span style="color:#b91c1c">*</span></label>
+                        <input name="name" value="{{ old('name') }}" required maxlength="255" class="w-full border rounded-lg px-3 py-2" placeholder="Contoh: Pizza Mozzarella">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Kategori <span style="color:#b91c1c">*</span></label>
+                        <select name="category" required class="w-full border rounded-lg px-3 py-2">
+                            <option value="">Pilih kategori</option>
+                            <option value="Pizza" @selected(old('category') == 'Pizza')>Pizza</option>
+                            <option value="Snack" @selected(old('category') == 'Snack')>Snack</option>
+                            <option value="Paket" @selected(old('category') == 'Paket')>Paket Hemat</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Harga Dasar (Rp) <span style="color:#b91c1c">*</span></label>
+                        <input type="number" name="price" value="{{ old('price') }}" min="0" step="1" required class="w-full border rounded-lg px-3 py-2" placeholder="30000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Stok <span style="color:#b91c1c">*</span></label>
+                        <input type="number" name="stock" value="{{ old('stock', 0) }}" min="0" required class="w-full border rounded-lg px-3 py-2" placeholder="10">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Foto Produk</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="w-full border rounded-lg px-3 py-2">
+                        <small style="color:#888;">JPG, PNG, WEBP. Maksimal 2 MB.</small>
+                    </div>
+                    <div style="grid-column:1/-1;">
+                        <label class="block text-sm font-semibold mb-1">Deskripsi</label>
+                        <textarea name="description" rows="3" class="w-full border rounded-lg px-3 py-2" placeholder="Deskripsi singkat produk">{{ old('description') }}</textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top:20px;padding-top:16px;border-top:1px solid #eee;">
+                    <h4 style="font-weight:700;color:#333;margin-bottom:5px;">Varian Produk (Opsional)</h4>
+                    <p style="font-size:12px;color:#888;margin-bottom:12px;">Isi nama dan harga varian jika produk memiliki pilihan ukuran atau paket.</p>
+                    <div id="variantRows" style="display:grid;gap:10px;">
+                        <div class="variant-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                            <input name="variants[0][name]" class="w-full border rounded-lg px-3 py-2" placeholder="Nama varian, contoh: Medium">
+                            <input type="number" name="variants[0][price]" min="0" step="1" class="w-full border rounded-lg px-3 py-2" placeholder="Harga varian (Rp)">
+                        </div>
+                        <div class="variant-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                            <input name="variants[1][name]" class="w-full border rounded-lg px-3 py-2" placeholder="Nama varian, contoh: Large">
+                            <input type="number" name="variants[1][price]" min="0" step="1" class="w-full border rounded-lg px-3 py-2" placeholder="Harga varian (Rp)">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:24px;">
+                    <button type="button" onclick="closeProductModal()" class="cancel-button">Batal</button>
+                    <button type="submit" class="confirm-button" style="padding:11px 20px;">
+                        <i class="bi bi-save mr-1"></i> Simpan Produk
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 
     {{-- MODAL KONFIRMASI LOGOUT --}}
@@ -1053,6 +1148,25 @@
     {{-- JAVASCRIPT --}}
     <script>
         const logoutModal = document.getElementById('logoutModal');
+        const productModal = document.getElementById('productModal');
+
+        @if ($errors->any())
+            openProductModal();
+        @endif
+
+        function openProductModal() {
+            productModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            productModal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        productModal.addEventListener('click', function(event) {
+            if (event.target === productModal) closeProductModal();
+        });
 
         function openLogoutModal() {
             logoutModal.classList.add('show');
@@ -1071,9 +1185,9 @@
         });
 
         document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape' &&
-                logoutModal.classList.contains('show')) {
-                closeLogoutModal();
+            if (event.key === 'Escape') {
+                if (productModal.classList.contains('show')) closeProductModal();
+                if (logoutModal.classList.contains('show')) closeLogoutModal();
             }
         });
     </script>

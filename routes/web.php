@@ -261,9 +261,13 @@ Route::middleware(['auth', 'role:karyawan'])
             return view('karyawan.dashboard');
         })->name('dashboard');
 
-        // Data Produk Karyawan
+        // Menampilkan Data Produk Karyawan
         Route::get('/products', [KaryawanProductController::class, 'index'])
             ->name('products.index');
+
+        // Menyimpan Produk Baru Karyawan
+        Route::post('/products', [KaryawanProductController::class, 'store'])
+            ->name('products.store');
 
         // Kelola Pesanan Karyawan
         Route::get('/orders', [AdminOrderController::class, 'index'])
@@ -277,7 +281,13 @@ Route::middleware(['auth', 'role:karyawan'])
 
     });
 
-// Notifikasi pembayaran Midtrans
+
+/*
+|--------------------------------------------------------------------------
+| MIDTRANS NOTIFICATION
+|--------------------------------------------------------------------------
+*/
+
 Route::post('/midtrans/notification', [
     PaymentController::class,
     'notification'
