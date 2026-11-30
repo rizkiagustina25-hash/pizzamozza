@@ -1441,30 +1441,6 @@
 
     {{-- MAIN CONTENT --}}
     {{-- TOPBAR --}}
-        <header class="topbar">
-
-            <div class="topbar-title"></div>
-
-            <div class="topbar-admin">
-
-                <div class="topbar-admin-info">
-                    <strong>
-                        {{ auth()->user()->name ?? 'Pengguna PizzaMozza' }}
-                    </strong>
-
-                    <span>
-                        {{ $isAdmin ? 'Administrator' : 'Karyawan' }}
-                    </span>
-                </div>
-
-                <div class="topbar-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
-
-            </div>
-
-        </header>
-
         <main class="content">
 @section('content')
 
