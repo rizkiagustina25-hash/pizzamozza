@@ -22,6 +22,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class User extends Authenticatable
 {
+public function reviews()
+{
+    return $this->hasMany(ProductReview::class);
+}
+
     use HasFactory, Notifiable;
 
     protected function casts(): array
@@ -37,4 +42,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class);
     }
+public function addresses()
+{
+    return $this->hasMany(UserAddress::class)->orderByDesc('is_primary')->latest();
 }
+    }

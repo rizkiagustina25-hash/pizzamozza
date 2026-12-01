@@ -3,33 +3,29 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class ProductRating extends Model
+class ProductReview extends Model
 {
     protected $fillable = [
         'user_id',
+        'order_id',
         'product_id',
         'rating',
-        'review',
+        'comment',
     ];
 
-    public function user(): BelongsTo
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    public function product(): BelongsTo
+    public function order()
+    {
+        return $this->belongsTo(Order::class);
+    }
+
+    public function product()
     {
         return $this->belongsTo(Product::class);
     }
-    public function ratings()
-{
-    return $this->hasMany(ProductRating::class);
-}
-
-public function getAverageRatingAttribute(): float
-{
-    return round((float) ($this->ratings()->avg('rating') ?? 0), 1);
-}
 }

@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Order extends Model
 {
+
+public function reviews()
+{
+    return $this->hasMany(ProductReview::class);
+}
     protected $fillable = [
     'user_id',
     'total_price',

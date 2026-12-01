@@ -26,7 +26,12 @@ class Product extends Model
 
     public function ratings(): HasMany
     {
-        return $this->hasMany(ProductRating::class);
+        return $this->hasMany(ProductReview::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
     }
 
     public function getAverageRatingAttribute(): float

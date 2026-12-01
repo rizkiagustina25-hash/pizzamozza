@@ -214,7 +214,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 20px;
-            margin-bottom: 26px;
+            margin-bottom: 22px;
             flex-wrap: wrap;
         }
 
@@ -322,35 +322,153 @@
             display: none;
         }
 
-        /* ================= ALERTS ================= */
+        /* ================= POPUP NOTIFIKASI ================= */
 
-        .success-message,
-        .error-message {
-            padding: 14px 16px;
-            border-radius: 12px;
-            margin-bottom: 22px;
-            font-size: 14.5px;
-            line-height: 1.5;
-        }
-
-        .success-message {
-            background: #eaf8ef;
-            border: 1px solid #bfe6cd;
-            color: #16794c;
+        .notif-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(35, 15, 15, 0.55);
+            backdrop-filter: blur(2px);
+            animation: overlayFadeIn 0.2s ease;
         }
 
-        .error-message {
-            background: #fff0f0;
-            border: 1px solid #f5c2c2;
+        .notif-modal.hide {
+            display: none;
+        }
+
+        .notif-dialog {
+            position: relative;
+            width: 100%;
+            max-width: 410px;
+            padding: 30px 26px 26px;
+            text-align: center;
+            background: #fffaf3;
+            border: 1px solid #f0e1d5;
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+            animation: popupSlideUp 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .notif-close-x {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: #f5ebe2;
+            color: #5c433b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .notif-close-x:hover {
+            background: #ead9cc;
+        }
+
+        .notif-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .notif-icon.success {
+            background: #e5f8ee;
+            color: #16834c;
+            box-shadow: 0 8px 20px rgba(22, 131, 76, 0.16);
+        }
+
+        .notif-icon.error {
+            background: #fdeaea;
+            color: #c52828;
+            box-shadow: 0 8px 20px rgba(197, 40, 40, 0.16);
+        }
+
+        .notif-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 8px;
+        }
+
+        .notif-text {
+            font-size: 15px;
+            color: #77655c;
+            line-height: 1.55;
+            margin-bottom: 22px;
+        }
+
+        .notif-error-list {
+            text-align: left;
+            background: #fff1f1;
+            border: 1px solid #f5c6c6;
+            border-radius: 12px;
+            padding: 12px 16px 12px 30px;
+            margin-bottom: 22px;
             color: #a81c1c;
+            font-size: 14px;
+            line-height: 1.55;
         }
 
-        .error-message ul {
-            margin-top: 6px;
-            padding-left: 20px;
+        .notif-btn {
+            width: 100%;
+            height: 44px;
+            border: none;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .notif-btn.success {
+            background: #16834c;
+            box-shadow: 0 6px 16px rgba(22, 131, 76, 0.22);
+        }
+
+        .notif-btn.success:hover {
+            background: #126b3e;
+        }
+
+        .notif-btn.error {
+            background: var(--red);
+            box-shadow: 0 6px 16px rgba(148, 25, 25, 0.22);
+        }
+
+        .notif-btn.error:hover {
+            background: var(--red-hover);
+        }
+
+        @keyframes overlayFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popupSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         /* ================= FORM GRID & INPUTS ================= */
@@ -358,7 +476,7 @@
         .section-divider {
             height: 1px;
             background: #f3e7de;
-            margin: 0 0 24px;
+            margin: 0 0 22px;
         }
 
         .form-grid {
@@ -410,6 +528,7 @@
         }
 
         .form-input,
+        .form-select,
         .form-textarea {
             width: 100%;
             border: 1.5px solid #e6d6ca;
@@ -423,20 +542,33 @@
             transition: all 0.2s ease;
         }
 
+        .form-select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            padding-right: 36px;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%238b776d' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
         .form-input::placeholder,
         .form-textarea::placeholder {
             color: #b4a39a;
         }
 
         .form-input:hover,
+        .form-select:hover,
         .form-textarea:hover {
             border-color: #d4beb0;
         }
 
         .form-input:focus,
+        .form-select:focus,
         .form-textarea:focus {
             border-color: var(--red);
-            background: #ffffff;
+            background-color: #ffffff;
             box-shadow: 0 0 0 4px rgba(148, 25, 25, 0.08);
         }
 
@@ -445,7 +577,7 @@
         }
 
         .form-textarea {
-            min-height: 112px;
+            min-height: 92px;
             resize: vertical;
             line-height: 1.55;
         }
@@ -454,6 +586,109 @@
             margin-top: 6px;
             font-size: 12.5px;
             color: var(--muted);
+        }
+
+        /* ================= MULTI-ADDRESS CARDS ================= */
+
+        .address-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .add-address-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--red);
+            background: #fff6f4;
+            color: var(--red);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-address-btn:hover {
+            background: var(--red);
+            color: #ffffff;
+        }
+
+        .address-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .address-item-card {
+            padding: 16px 18px;
+            border: 1.5px solid #e6d6ca;
+            border-radius: 14px;
+            background: #fffcf8;
+            transition: border-color 0.2s ease;
+        }
+
+        .address-item-card.is-primary {
+            border-color: var(--red);
+            background: #fff8f6;
+        }
+
+        .address-item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .primary-radio-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--red);
+            cursor: pointer;
+        }
+
+        .primary-radio-label input[type="radio"] {
+            accent-color: var(--red);
+            width: 16px;
+            height: 16px;
+        }
+
+        .remove-address-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid #f2c2c2;
+            background: #fff0f0;
+            color: #b91c1c;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .remove-address-btn:hover {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .address-subgrid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
         /* ================= BUTTON AREA ================= */
@@ -582,9 +817,10 @@
                 align-items: flex-start;
             }
 
-            .form-grid {
+            .form-grid,
+            .address-subgrid {
                 grid-template-columns: 1fr;
-                gap: 16px;
+                gap: 12px;
             }
 
             .button-area {
@@ -595,14 +831,6 @@
             .save-button,
             .cancel-button {
                 width: 100%;
-            }
-        }
-
-        @media (max-width: 460px) {
-            .avatar-left {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
             }
         }
     </style>
@@ -624,11 +852,37 @@
                 $fotoUrl = asset('profile/' . $cleanFoto);
             }
         }
+
+        $savedAddresses = old('addresses');
+        if (is_null($savedAddresses)) {
+            if ($user->relationLoaded('addresses') ? $user->addresses->count() : $user->addresses()->count()) {
+                $savedAddresses = $user->addresses->map(fn($a) => [
+                    'label' => $a->label,
+                    'recipient_name' => $a->recipient_name,
+                    'phone' => $a->phone,
+                    'address' => $a->address,
+                    'is_primary' => $a->is_primary,
+                ])->toArray();
+            } else {
+                $savedAddresses = [[
+                    'label' => 'Rumah',
+                    'recipient_name' => $user->name,
+                    'phone' => $user->no_hp,
+                    'address' => $user->address ?? '',
+                    'is_primary' => true,
+                ]];
+            }
+        }
+
+        $primarySelected = old('primary_address');
+        if (is_null($primarySelected)) {
+            $foundPrimary = collect($savedAddresses)->search(fn($a) => !empty($a['is_primary']));
+            $primarySelected = $foundPrimary !== false ? $foundPrimary : 0;
+        }
     @endphp
 
     {{-- HEADER --}}
     <header class="header">
-
         <a href="{{ route('dashboard') }}" class="brand">
             <div class="brand-icon">
                 <i class="fa-solid fa-pizza-slice"></i>
@@ -640,7 +894,6 @@
         </a>
 
         <div class="header-links">
-
             <a href="{{ route('dashboard') }}?menu=profile" class="back-button">
                 <i class="bi bi-arrow-left"></i>
                 <span>Back</span>
@@ -653,9 +906,7 @@
                     <span>Logout</span>
                 </button>
             </form>
-
         </div>
-
     </header>
 
     {{-- MAIN --}}
@@ -671,7 +922,6 @@
 
         <div class="profile-card">
 
-            {{-- BANNER ATAS KARTU --}}
             <div class="card-banner">
                 <span class="banner-badge">
                     <i class="bi bi-person-badge"></i>
@@ -681,34 +931,12 @@
 
             <div class="card-body">
 
-                {{-- ERROR VALIDASI --}}
-                @if ($errors->any())
-                    <div class="error-message">
-                        <strong><i class="bi bi-exclamation-circle"></i> Periksa kembali data berikut:</strong>
-                        <ul>
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                {{-- PESAN SUKSES --}}
-                @if (session('success'))
-                    <div class="success-message">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>{{ session('success') }}</span>
-                    </div>
-                @endif
-
-                {{-- FORM --}}
                 <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
                     {{-- AVATAR & UPLOAD --}}
                     <div class="avatar-row">
-
                         <div class="avatar-left">
                             <div class="avatar-wrapper" id="avatarContainer">
                                 @if ($fotoUrl)
@@ -738,7 +966,7 @@
 
                             <div class="avatar-title-wrap">
                                 <h1 class="title">Edit Profile</h1>
-                                <p class="subtitle">Perbarui informasi akun dan alamat pengirimanmu.</p>
+                                <p class="subtitle">Perbarui informasi akun dan daftar alamat pengirimanmu.</p>
                             </div>
                         </div>
 
@@ -760,7 +988,6 @@
                             <span class="file-name-preview" id="fileNamePreview"></span>
                             <span class="photo-info">JPG, JPEG, PNG, WEBP • Maks. 2 MB</span>
                         </div>
-
                     </div>
 
                     <div class="section-divider"></div>
@@ -768,7 +995,6 @@
                     {{-- GRID INPUT --}}
                     <div class="form-grid">
 
-                        {{-- NAMA --}}
                         <div class="form-group">
                             <label for="name" class="form-label">
                                 Nama Lengkap <span class="required-dot">*</span>
@@ -788,7 +1014,6 @@
                             </div>
                         </div>
 
-                        {{-- NO HP --}}
                         <div class="form-group">
                             <label for="no_hp" class="form-label">
                                 Nomor HP / WhatsApp
@@ -808,7 +1033,6 @@
                             </div>
                         </div>
 
-                        {{-- EMAIL --}}
                         <div class="form-group full-width">
                             <label for="email" class="form-label">
                                 Alamat Email <span class="required-dot">*</span>
@@ -823,34 +1047,105 @@
                                     class="form-input"
                                     value="{{ old('email', $user->email) }}"
                                     placeholder="nama@email.com"
+                                    pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                                    title="Masukkan alamat email yang lengkap, contoh: pelanggan0@gmail.com"
                                     required
                                 >
                             </div>
+                            <span class="field-hint">
+                                Gunakan format email lengkap dengan domain (contoh: nama@gmail.com).
+                            </span>
                         </div>
 
-                        {{-- ALAMAT --}}
+                        {{-- DAFTAR MULTI ALAMAT --}}
                         <div class="form-group full-width">
-                            <label for="address" class="form-label">
-                                Alamat Pengiriman
-                            </label>
+                            <div class="address-section-header">
+                                <label class="form-label" style="margin-bottom: 0;">
+                                    <i class="bi bi-geo-alt-fill" style="color: var(--red);"></i>
+                                    Daftar Alamat Pengiriman
+                                </label>
 
-                            <div class="input-wrapper textarea-wrap">
-                                <i class="bi bi-geo-alt input-icon"></i>
-                                <textarea
-                                    id="address"
-                                    name="address"
-                                    class="form-textarea"
-                                    placeholder="Masukkan alamat lengkap (jalan, nomor rumah, desa/kelurahan, kecamatan)..."
-                                >{{ old('address', $user->address) }}</textarea>
+                                <button type="button" class="add-address-btn" onclick="addAddressCard()">
+                                    <i class="bi bi-plus-circle"></i>
+                                    <span>Tambah Alamat</span>
+                                </button>
                             </div>
+
+                            <div class="address-list" id="addressList">
+                                @foreach ($savedAddresses as $index => $addr)
+                                    @php
+                                        $currentLabel = ucfirst(strtolower(trim($addr['label'] ?? 'Rumah')));
+                                    @endphp
+                                    <div class="address-item-card {{ (int)$primarySelected === $index ? 'is-primary' : '' }}">
+                                        <div class="address-item-top">
+                                            <label class="primary-radio-label">
+                                                <input
+                                                    type="radio"
+                                                    name="primary_address"
+                                                    value="{{ $index }}"
+                                                    {{ (int)$primarySelected === $index ? 'checked' : '' }}
+                                                    onchange="highlightPrimaryCard(this)"
+                                                >
+                                                <span>Jadikan Alamat Utama</span>
+                                            </label>
+
+                                            <button type="button" class="remove-address-btn" onclick="removeAddressCard(this)">
+                                                <i class="bi bi-trash"></i> Hapus
+                                            </button>
+                                        </div>
+
+                                        <div class="address-subgrid">
+                                            <div class="input-wrapper">
+                                                <i class="bi bi-tag input-icon"></i>
+                                                <select name="addresses[{{ $index }}][label]" class="form-select">
+                                                    <option value="Rumah" {{ $currentLabel === 'Rumah' ? 'selected' : '' }}>Rumah</option>
+                                                    <option value="Kantor" {{ $currentLabel === 'Kantor' ? 'selected' : '' }}>Kantor</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="input-wrapper">
+                                                <i class="bi bi-person input-icon"></i>
+                                                <input
+                                                    type="text"
+                                                    name="addresses[{{ $index }}][recipient_name]"
+                                                    class="form-input"
+                                                    value="{{ $addr['recipient_name'] ?? $user->name }}"
+                                                    placeholder="Nama Penerima"
+                                                >
+                                            </div>
+
+                                            <div class="input-wrapper">
+                                                <i class="bi bi-telephone input-icon"></i>
+                                                <input
+                                                    type="text"
+                                                    name="addresses[{{ $index }}][phone]"
+                                                    class="form-input"
+                                                    value="{{ $addr['phone'] ?? $user->no_hp }}"
+                                                    placeholder="No. HP Penerima"
+                                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        <div class="input-wrapper textarea-wrap">
+                                            <i class="bi bi-geo-alt input-icon"></i>
+                                            <textarea
+                                                name="addresses[{{ $index }}][address]"
+                                                class="form-textarea"
+                                                placeholder="Masukkan alamat lengkap (jalan, nomor rumah, kelurahan, kecamatan)..."
+                                            >{{ $addr['address'] ?? '' }}</textarea>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+
                             <span class="field-hint">
-                                Alamat ini akan digunakan sebagai tujuan pengiriman pesanan PizzaMozza kamu.
+                                Kamu bisa menyimpan lebih dari satu alamat pengiriman. Alamat utama akan dipilih otomatis saat checkout.
                             </span>
                         </div>
 
                     </div>
 
-                    {{-- BUTTON --}}
                     <div class="button-area">
                         <a href="{{ route('dashboard') }}?menu=profile" class="cancel-button">
                             Batal
@@ -870,11 +1165,88 @@
 
     </main>
 
+    {{-- POPUP NOTIFIKASI SUKSES --}}
+    @if (session('success'))
+        <div class="notif-modal" id="notifModal" data-auto-close="true">
+            <div class="notif-dialog" role="dialog" aria-modal="true" aria-labelledby="notifSuccessTitle">
+                <button type="button" class="notif-close-x" onclick="closeNotifModal()" aria-label="Tutup">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+                <div class="notif-icon success">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+                <h3 class="notif-title" id="notifSuccessTitle">Berhasil Disimpan!</h3>
+                <p class="notif-text">{{ session('success') }}</p>
+
+                <button type="button" class="notif-btn success" onclick="closeNotifModal()">
+                    Oke, Mengerti
+                </button>
+            </div>
+        </div>
+    @endif
+
+    {{-- POPUP NOTIFIKASI ERROR VALIDASI --}}
+    @if ($errors->any())
+        <div class="notif-modal" id="notifModal">
+            <div class="notif-dialog" role="dialog" aria-modal="true" aria-labelledby="notifErrorTitle">
+                <button type="button" class="notif-close-x" onclick="closeNotifModal()" aria-label="Tutup">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+                <div class="notif-icon error">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                </div>
+
+                <h3 class="notif-title" id="notifErrorTitle">Periksa Kembali Data</h3>
+
+                <ul class="notif-error-list">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+
+                <button type="button" class="notif-btn error" onclick="closeNotifModal()">
+                    Perbaiki Sekarang
+                </button>
+            </div>
+        </div>
+    @endif
+
     <footer class="footer">
         © {{ date('Y') }} PizzaMozza. All Rights Reserved.
     </footer>
 
     <script>
+        function closeNotifModal() {
+            const modal = document.getElementById('notifModal');
+            if (modal) {
+                modal.classList.add('hide');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('notifModal');
+            if (modal) {
+                modal.addEventListener('click', function(event) {
+                    if (event.target === modal) {
+                        closeNotifModal();
+                    }
+                });
+
+                if (modal.dataset.autoClose === 'true') {
+                    setTimeout(closeNotifModal, 3500);
+                }
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeNotifModal();
+            }
+        });
+
         function previewProfilePhoto(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -896,6 +1268,93 @@
             if (fileNameText) {
                 fileNameText.textContent = 'File dipilih: ' + file.name;
                 fileNameText.style.display = 'block';
+            }
+        }
+
+        function reindexAddresses() {
+            const cards = document.querySelectorAll('#addressList .address-item-card');
+            cards.forEach((card, index) => {
+                const radio = card.querySelector('input[type="radio"][name="primary_address"]');
+                if (radio) radio.value = index;
+
+                card.querySelectorAll('input, select, textarea').forEach(field => {
+                    if (field.name && field.name.startsWith('addresses[')) {
+                        field.name = field.name.replace(/addresses\[\d+\]/, `addresses[${index}]`);
+                    }
+                });
+            });
+        }
+
+        function highlightPrimaryCard(radio) {
+            document.querySelectorAll('#addressList .address-item-card').forEach(card => {
+                card.classList.remove('is-primary');
+            });
+            const parentCard = radio.closest('.address-item-card');
+            if (parentCard) parentCard.classList.add('is-primary');
+        }
+
+        function addAddressCard() {
+            const list = document.getElementById('addressList');
+            const index = list.querySelectorAll('.address-item-card').length;
+            const defaultName = document.getElementById('name')?.value || '';
+            const defaultPhone = document.getElementById('no_hp')?.value || '';
+
+            const card = document.createElement('div');
+            card.className = 'address-item-card' + (index === 0 ? ' is-primary' : '');
+            card.innerHTML = `
+                <div class="address-item-top">
+                    <label class="primary-radio-label">
+                        <input type="radio" name="primary_address" value="${index}" ${index === 0 ? 'checked' : ''} onchange="highlightPrimaryCard(this)">
+                        <span>Jadikan Alamat Utama</span>
+                    </label>
+                    <button type="button" class="remove-address-btn" onclick="removeAddressCard(this)">
+                        <i class="bi bi-trash"></i> Hapus
+                    </button>
+                </div>
+                <div class="address-subgrid">
+                    <div class="input-wrapper">
+                        <i class="bi bi-tag input-icon"></i>
+                        <select name="addresses[${index}][label]" class="form-select">
+                            <option value="Rumah" ${index === 0 ? 'selected' : ''}>Rumah</option>
+                            <option value="Kantor" ${index > 0 ? 'selected' : ''}>Kantor</option>
+                        </select>
+                    </div>
+                    <div class="input-wrapper">
+                        <i class="bi bi-person input-icon"></i>
+                        <input type="text" name="addresses[${index}][recipient_name]" class="form-input" value="${defaultName}" placeholder="Nama Penerima">
+                    </div>
+                    <div class="input-wrapper">
+                        <i class="bi bi-telephone input-icon"></i>
+                        <input type="text" name="addresses[${index}][phone]" class="form-input" value="${defaultPhone}" placeholder="No. HP Penerima" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                </div>
+                <div class="input-wrapper textarea-wrap">
+                    <i class="bi bi-geo-alt input-icon"></i>
+                    <textarea name="addresses[${index}][address]" class="form-textarea" placeholder="Masukkan alamat lengkap (jalan, nomor rumah, kelurahan, kecamatan)..."></textarea>
+                </div>
+            `;
+            list.appendChild(card);
+            reindexAddresses();
+        }
+
+        function removeAddressCard(button) {
+            const list = document.getElementById('addressList');
+            const cards = list.querySelectorAll('.address-item-card');
+            if (cards.length <= 1) {
+                alert('Minimal harus ada 1 form alamat.');
+                return;
+            }
+            const card = button.closest('.address-item-card');
+            const wasPrimary = card.querySelector('input[type="radio"]')?.checked;
+            card.remove();
+            reindexAddresses();
+
+            if (wasPrimary) {
+                const firstRadio = list.querySelector('input[type="radio"][name="primary_address"]');
+                if (firstRadio) {
+                    firstRadio.checked = true;
+                    highlightPrimaryCard(firstRadio);
+                }
             }
         }
     </script>

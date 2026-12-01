@@ -157,6 +157,9 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::get('/pesanan/{id}', [CustomerOrderController::class, 'show'])
         ->name('customer.orders.show');
 
+    Route::post('/reviews', [\App\Http\Controllers\ReviewController::class, 'store'])
+        ->name('reviews.store');
+
 });
 
 
