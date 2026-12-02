@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class SalesReportController extends Controller
 {
@@ -14,13 +16,9 @@ class SalesReportController extends Controller
     public function index(Request $request)
     {
         $period = $this->getPeriod($request);
-
         $orders = $this->getCompletedOrders($period);
-
         $summary = $this->calculateSummary($orders);
-
         $chart = $this->generateChart($orders, $period);
-
         $products = $this->generateBestSellingProducts($orders);
 
         return view('reports.sales', [
@@ -41,31 +39,25 @@ class SalesReportController extends Controller
     public function refresh(Request $request)
     {
         $period = $this->getPeriod($request);
-
         $orders = $this->getCompletedOrders($period);
-
         $summary = $this->calculateSummary($orders);
-
         $chart = $this->generateChart($orders, $period);
-
         $products = $this->generateBestSellingProducts($orders);
 
-        $history = $orders->map(function ($order) {
+        $history = $orders->map(function (Order $order): array {
             return [
                 'id' => $order->id,
                 'customer' => $order->user->name ?? 'Pelanggan',
                 'email' => $order->user->email ?? '-',
-
-                'products' => $order->items->map(function ($item) {
+                'products' => $order->items->map(function ($item): string {
                     return $item->product->name ?? 'Produk dihapus';
                 })->values(),
-
-                'quantity' => $order->items->sum('quantity'),
+                'quantity' => (int) $order->items->sum('quantity'),
                 'total' => (float) $order->total_price,
                 'payment_status' => $order->payment_status,
                 'status' => $order->status,
-                'date' => $order->created_at->format('d/m/Y'),
-                'time' => $order->created_at->format('H:i'),
+                'date' => $order->created_at?->format('d/m/Y') ?? '-',
+                'time' => $order->created_at?->format('H:i') ?? '-',
             ];
         })->values();
 
@@ -86,7 +78,7 @@ class SalesReportController extends Controller
      */
     private function getPeriod(Request $request): string
     {
-        $period = $request->query('period', 'week');
+        $period = (string) $request->query('period', 'week');
 
         $allowedPeriods = [
             'today',
@@ -102,6 +94,8 @@ class SalesReportController extends Controller
 
     /**
      * Menentukan rentang tanggal laporan.
+     *
+     * @return array{0: \Illuminate\Support\Carbon, 1: \Illuminate\Support\Carbon}
      */
     private function getDateRange(string $period): array
     {
@@ -112,22 +106,18 @@ class SalesReportController extends Controller
                 $now->copy()->startOfDay(),
                 $now->copy()->endOfDay(),
             ],
-
             'week' => [
                 $now->copy()->subDays(6)->startOfDay(),
                 $now->copy()->endOfDay(),
             ],
-
             'month' => [
                 $now->copy()->subDays(29)->startOfDay(),
                 $now->copy()->endOfDay(),
             ],
-
             'year' => [
                 $now->copy()->startOfYear(),
                 $now->copy()->endOfYear(),
             ],
-
             default => [
                 $now->copy()->subDays(6)->startOfDay(),
                 $now->copy()->endOfDay(),
@@ -137,8 +127,10 @@ class SalesReportController extends Controller
 
     /**
      * Mengambil pesanan yang selesai dan sudah dibayar.
+     *
+     * @return EloquentCollection<int, Order>
      */
-    private function getCompletedOrders(string $period)
+    private function getCompletedOrders(string $period): EloquentCollection
     {
         [$startDate, $endDate] = $this->getDateRange($period);
 
@@ -162,24 +154,28 @@ class SalesReportController extends Controller
 
     /**
      * Menghitung ringkasan penjualan.
+     *
+     * @param  EloquentCollection<int, Order>  $orders
+     * @return array{totalSales: float, totalTransactions: int, totalProducts: int}
      */
-    private function calculateSummary($orders): array
+    private function calculateSummary(EloquentCollection $orders): array
     {
         return [
             'totalSales' => (float) $orders->sum('total_price'),
-
             'totalTransactions' => $orders->count(),
-
-            'totalProducts' => (int) $orders->sum(function ($order) {
-                return $order->items->sum('quantity');
+            'totalProducts' => (int) $orders->sum(function (Order $order): int {
+                return (int) $order->items->sum('quantity');
             }),
         ];
     }
 
     /**
      * Membuat data grafik penjualan.
+     *
+     * @param  EloquentCollection<int, Order>  $orders
+     * @return array{labels: array<int, string>, values: array<int, float|int>}
      */
-    private function generateChart($orders, string $period): array
+    private function generateChart(EloquentCollection $orders, string $period): array
     {
         [$startDate, $endDate] = $this->getDateRange($period);
 
@@ -187,50 +183,40 @@ class SalesReportController extends Controller
         $values = [];
 
         if ($period === 'year') {
-
             $monthlyTotals = $orders
-                ->groupBy(function ($order) {
+                ->filter(fn (Order $order): bool => $order->created_at !== null)
+                ->groupBy(function (Order $order): string {
                     return $order->created_at->format('Y-m');
                 })
-                ->map(function ($items) {
+                ->map(function ($items): float {
                     return (float) $items->sum('total_price');
                 });
 
             $cursor = $startDate->copy()->startOfMonth();
 
             while ($cursor->lte($endDate)) {
-
                 $key = $cursor->format('Y-m');
-
                 $labels[] = $cursor->translatedFormat('M');
-
                 $values[] = $monthlyTotals->get($key, 0);
-
                 $cursor->addMonth();
             }
-
         } else {
-
             $dailyTotals = $orders
-                ->groupBy(function ($order) {
+                ->filter(fn (Order $order): bool => $order->created_at !== null)
+                ->groupBy(function (Order $order): string {
                     return $order->created_at->format('Y-m-d');
                 })
-                ->map(function ($items) {
+                ->map(function ($items): float {
                     return (float) $items->sum('total_price');
                 });
 
             $cursor = $startDate->copy()->startOfDay();
-
             $lastDay = $endDate->copy()->startOfDay();
 
             while ($cursor->lte($lastDay)) {
-
                 $key = $cursor->format('Y-m-d');
-
                 $labels[] = $cursor->format('d M');
-
                 $values[] = $dailyTotals->get($key, 0);
-
                 $cursor->addDay();
             }
         }
@@ -243,23 +229,22 @@ class SalesReportController extends Controller
 
     /**
      * Mengambil lima produk terlaris.
+     *
+     * @param  EloquentCollection<int, Order>  $orders
+     * @return Collection<int, array{name: string, quantity: int}>
      */
-    private function generateBestSellingProducts($orders)
+    private function generateBestSellingProducts(EloquentCollection $orders): Collection
     {
         return $orders
-            ->flatMap(function ($order) {
+            ->flatMap(function (Order $order) {
                 return $order->items;
             })
             ->groupBy('product_id')
-            ->map(function ($items) {
-
+            ->map(function ($items): array {
                 return [
-                    'name' => $items->first()->product->name
-                        ?? 'Produk dihapus',
-
+                    'name' => $items->first()->product->name ?? 'Produk dihapus',
                     'quantity' => (int) $items->sum('quantity'),
                 ];
-
             })
             ->sortByDesc('quantity')
             ->take(5)

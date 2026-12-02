@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -66,7 +65,7 @@
                             {{ $product->category }}
                         </span>
 
-                        <h2 class="text-3xl font-bold text-gray-800 mt-3 break-words">
+                        <h2 class="text-3xl font-bold text-gray-800 mt-3 wrap-break-word">
                             {{ $product->name }}
                         </h2>
 
@@ -113,7 +112,7 @@
                             Deskripsi
                         </p>
 
-                        <p class="text-gray-700 mt-2 leading-relaxed whitespace-pre-line break-words">
+                        <p class="text-gray-700 mt-2 leading-relaxed whitespace-pre-line wrap-break-word">
                             {{ $product->description ?: 'Tidak ada deskripsi produk.' }}
                         </p>
 
@@ -194,7 +193,7 @@
                 <form
                     action="{{ route('admin.products.destroy', $product) }}"
                     method="POST"
-                    onsubmit="return confirm('Yakin ingin menghapus produk ' + {{ Illuminate\Support\Js::from($product->name) }} + '?')"
+                    onsubmit="return confirm({{ Illuminate\Support\Js::from('Yakin ingin menghapus produk ' . $product->name . '?') }})"
                 >
                     @csrf
                     @method('DELETE')

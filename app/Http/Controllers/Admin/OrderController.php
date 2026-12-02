@@ -9,11 +9,13 @@ use Illuminate\Http\Request;
 class OrderController extends Controller
 {
     /**
-     * Menampilkan semua pesanan (dengan batas 1 bulan terakhir untuk karyawan).
+     * Menampilkan semua pesanan.
+     * Karyawan hanya dapat melihat pesanan 1 bulan terakhir.
      */
     public function index(Request $request)
     {
-        $isKaryawan = auth()->user()?->role === 'karyawan';$minKaryawanDate = now()->subMonth()->startOfDay();
+        $isKaryawan = $request->user()?->role === 'karyawan';
+        $minKaryawanDate = now()->subMonth()->startOfDay();
 
         $query = Order::with([
             'user',
@@ -21,68 +23,71 @@ class OrderController extends Controller
             'items.variant',
         ]);
 
-        // Pembatasan hak akses karyawan: hanya dapat melihat pesanan 1 bulan terakhir
+        // Pembatasan hak akses karyawan.
         if ($isKaryawan) {
-            $query->where('created_at', '>=',$minKaryawanDate);
+            $query->where('created_at', '>=', $minKaryawanDate);
         }
 
-        // Filter cepat periode (Penjualan Hari Ini)
-        if ($request->period === 'today') {$query->whereDate('created_at', today());
+        // Filter pesanan hari ini.
+        if ($request->period === 'today') {
+            $query->whereDate('created_at', today());
         }
 
-        // Filter tanggal dari kalender
+        // Filter berdasarkan tanggal.
         if ($request->filled('date')) {
-            $query->whereDate('created_at',$request->date);
+            $query->whereDate('created_at', $request->date);
         }
 
-        // Filter status pesanan
+        // Filter berdasarkan status pesanan.
         if ($request->filled('status')) {
-            $query->where('status',$request->status);
+            $query->where('status', $request->status);
         }
 
-        // Filter status pembayaran
+        // Filter berdasarkan status pembayaran.
         if ($request->filled('payment_status')) {
-            $query->where('payment_status',$request->payment_status);
+            $query->where('payment_status', $request->payment_status);
         }
 
-        // Pencarian nama pelanggan / ID pesanan
+        // Pencarian nama pelanggan atau ID pesanan.
         if ($request->filled('search')) {
             $search = trim($request->search);
-            $numericId = preg_replace('/[^0-9]/', '',$search);
+            $numericId = preg_replace('/[^0-9]/', '', $search);
 
-            $query->where(function ($q) use ($search,$numericId) {
-                $q->where('id',$search);
+            $query->where(function ($q) use ($search, $numericId) {
+
+                $q->where('id', $search);
 
                 if ($numericId !== '') {
-                    $q->orWhere('id', (int)$numericId);
+                    $q->orWhere('id', (int) $numericId);
                 }
 
                 $q->orWhereHas('user', function ($userQuery) use ($search) {
-                    $userQuery->where('name', 'like', '\%' .$search . '%');
+                    $userQuery->where('name', 'like', '%' . $search . '%');
                 });
             });
         }
 
-        $orders =$query
+        $orders = $query
             ->latest()
             ->get();
 
-        return view(
-            'admin.orders.index',
-            compact('orders')
-        );
+        return view('admin.orders.index', compact('orders'));
     }
 
     /**
      * Menampilkan detail pesanan.
      */
-    public function show(Order $order)
+    public function show(Request $request, Order $order)
     {
         if (
-            auth()->user()?->role === 'karyawan' &&
-            $order->created_at &&$order->created_at->lt(now()->subMonth()->startOfDay())
+            $request->user()?->role === 'karyawan' &&
+            $order->created_at &&
+            $order->created_at->lt(now()->subMonth()->startOfDay())
         ) {
-            abort(403, 'Karyawan hanya dapat mengakses data pesanan 1 bulan terakhir.');
+            abort(
+                403,
+                'Karyawan hanya dapat mengakses data pesanan 1 bulan terakhir.'
+            );
         }
 
         $order->load([
@@ -91,16 +96,13 @@ class OrderController extends Controller
             'items.variant',
         ]);
 
-        return view(
-            'admin.orders.show',
-            compact('order')
-        );
+        return view('admin.orders.show', compact('order'));
     }
 
     /**
      * Mengubah status pesanan.
      */
-    public function updateStatus(Request $request, Order$order)
+    public function updateStatus(Request $request, Order $order)
     {
         $request->validate([
             'status' => 'required|in:pending,processing,shipped,completed,cancelled',
@@ -112,6 +114,7 @@ class OrderController extends Controller
 
         $order->update([
             'status' => $request->status,
+
             'cancellation_reason' => $request->status === 'cancelled'
                 ? $request->cancellation_reason
                 : null,

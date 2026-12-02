@@ -1713,9 +1713,8 @@
          MODAL LOGOUT
     ====================================== --}}
 
-    <div id="logoutModal"
-        class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/50 p-5">
-
+   <div id="logoutModal"
+    class="fixed inset-0 z-9999 hidden items-center justify-center bg-black/50 p-5">
         <div class="w-full max-w-sm rounded-2xl bg-white p-7 text-center shadow-2xl">
 
             <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-2xl text-red-800">

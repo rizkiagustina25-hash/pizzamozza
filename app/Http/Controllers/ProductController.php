@@ -4,43 +4,48 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Topping;
-use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
-    // Menampilkan daftar produk
+    /**
+     * Menampilkan halaman daftar produk pelanggan.
+     */
     public function index(Request $request)
     {
         $query = Product::with('variants');
 
+        // Filter berdasarkan kategori.
         if ($request->filled('category')) {
             $query->where('category', $request->category);
         }
 
+        // Pencarian berdasarkan nama produk.
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
         $products = $query->latest()->get();
 
-        // Menyiapkan data pesanan
-        $orders = collect();
+        // Daftar kategori untuk pilihan filter pada halaman produk.
+        $categories = Product::query()
+            ->whereNotNull('category')
+            ->select('category')
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category');
 
-        $user = Auth::user();
-
-        if ($user instanceof User) {
-            $orders = $user->orders()
-                ->with(['items.product', 'items.variant'])
-                ->latest()
-                ->get();
-        }
-
-        return view('dashboard', compact('products', 'orders'));
+        // Penting: route /produk harus menampilkan halaman produk,
+        // bukan dashboard pelanggan.
+        return view('products.index', compact(
+            'products',
+            'categories'
+        ));
     }
 
-    // Menampilkan detail produk
+    /**
+     * Menampilkan detail produk.
+     */
     public function show(int $id)
     {
         $product = Product::with('variants')->findOrFail($id);
@@ -49,6 +54,9 @@ class ProductController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('products.show', compact('product', 'toppings'));
+        return view('products.show', compact(
+            'product',
+            'toppings'
+        ));
     }
 }

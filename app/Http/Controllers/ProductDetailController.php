@@ -7,12 +7,16 @@ use App\Models\Topping;
 
 class ProductDetailController extends Controller
 {
-    public function show($id)
+    /**
+     * Menampilkan detail produk beserta varian dan topping.
+     */
+    public function show(int|string $id)
     {
         $product = Product::with('variants')
             ->findOrFail($id);
 
-        $toppings = Topping::where('active', true)->get();
+        $toppings = Topping::where('active', true)
+            ->get();
 
         return view(
             'products.detail',

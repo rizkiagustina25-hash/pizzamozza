@@ -958,167 +958,167 @@
         aside.sidebar *::before,
         aside.sidebar *::after {
             box-sizing: border-box;
-            transition: none !important;
-            animation: none !important;
+            transition: none;
+            animation: none;
         }
 
         aside.sidebar > .brand,
         aside.sidebar > .sidebar-brand {
-            height: 76px !important;
-            min-height: 76px !important;
-            max-height: 76px !important;
-            padding: 15px 22px !important;
-            gap: 12px !important;
+            height: 76px;
+            min-height: 76px;
+            max-height: 76px;
+            padding: 15px 22px;
+            gap: 12px;
             flex-shrink: 0;
         }
 
         aside.sidebar .brand-icon {
-            width: 42px !important;
-            height: 42px !important;
+            width: 42px;
+            height: 42px;
             flex: 0 0 42px;
         }
 
         aside.sidebar .brand-icon i {
-            width: 20px !important;
-            height: 20px !important;
-            font-size: 19px !important;
-            line-height: 20px !important;
-            color: #ffffff !important;
-            opacity: 1 !important;
-            visibility: visible !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
+            width: 20px;
+            height: 20px;
+            font-size: 19px;
+            line-height: 20px;
+            color: #ffffff;
+            opacity: 1;
+            visibility: visible;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         aside.sidebar .brand h1,
         aside.sidebar .brand h2,
         aside.sidebar .brand-name {
-            margin: 0 !important;
-            padding: 0 !important;
-            font-size: 19px !important;
-            font-weight: 700 !important;
-            line-height: 22px !important;
+            margin: 0;
+            padding: 0;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 22px;
         }
 
         aside.sidebar .brand p,
         aside.sidebar .brand-subtitle {
-            margin: 4px 0 0 !important;
-            padding: 0 !important;
-            font-size: 10px !important;
-            line-height: 12px !important;
+            margin: 4px 0 0;
+            padding: 0;
+            font-size: 10px;
+            line-height: 12px;
         }
 
         aside.sidebar nav,
         aside.sidebar .sidebar-menu {
-            flex: 1 1 auto !important;
-            min-height: 0 !important;
-            padding: 24px 12px !important;
+            flex: 1 1 auto;
+            min-height: 0;
+            padding: 24px 12px;
             overflow-x: hidden;
             overflow-y: auto;
         }
 
         aside.sidebar .menu-title {
-            height: 14px !important;
-            margin: 0 13px 14px !important;
-            font-size: 10px !important;
-            line-height: 14px !important;
+            height: 14px;
+            margin: 0 13px 14px;
+            font-size: 10px;
+            line-height: 14px;
         }
 
         aside.sidebar .menu-list {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 6px !important;
-            margin: 0 !important;
-            padding: 0 !important;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
         }
 
         aside.sidebar .menu-list > li {
-            height: 44px !important;
-            min-height: 44px !important;
-            max-height: 44px !important;
-            margin: 0 !important;
-            padding: 0 !important;
+            height: 44px;
+            min-height: 44px;
+            max-height: 44px;
+            margin: 0;
+            padding: 0;
             flex-shrink: 0;
         }
 
         aside.sidebar nav a {
-            height: 44px !important;
-            min-height: 44px !important;
-            max-height: 44px !important;
-            margin: 0 !important;
-            padding: 0 14px !important;
-            display: flex !important;
-            align-items: center !important;
-            gap: 12px !important;
-            line-height: 44px !important;
-            font-size: 12px !important;
-            font-weight: 600 !important;
-            border-radius: 9px !important;
-            white-space: nowrap !important;
+            height: 44px;
+            min-height: 44px;
+            max-height: 44px;
+            margin: 0;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 44px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 9px;
+            white-space: nowrap;
         }
 
         aside.sidebar nav a:hover,
         aside.sidebar nav a.active,
         aside.sidebar nav a.active:hover {
-            background: rgba(255, 255, 255, .18) !important;
-            border: 0 !important;
-            box-shadow: none !important;
-            color: #ffffff !important;
-            transform: none !important;
+            background: rgba(255, 255, 255, .18);
+            border: 0;
+            box-shadow: none;
+            color: #ffffff;
+            transform: none;
         }
 
         aside.sidebar nav a + a {
-            margin-top: 6px !important;
+            margin-top: 6px;
         }
 
         aside.sidebar .menu-icon,
         aside.sidebar nav a i {
-            width: 20px !important;
-            min-width: 20px !important;
-            max-width: 20px !important;
-            height: 20px !important;
-            min-height: 20px !important;
-            max-height: 20px !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            font-size: 16px !important;
-            line-height: 20px !important;
-            color: #ffffff !important;
-            opacity: 1 !important;
-            visibility: visible !important;
+            width: 20px;
+            min-width: 20px;
+            max-width: 20px;
+            height: 20px;
+            min-height: 20px;
+            max-height: 20px;
+            margin: 0;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            line-height: 20px;
+            color: #ffffff;
+            opacity: 1;
+            visibility: visible;
             text-align: center;
             flex-shrink: 0;
         }
 
         aside.sidebar .sidebar-bottom {
-            padding: 18px 14px !important;
-            margin: auto 0 0 !important;
+            padding: 18px 14px;
+            margin: auto 0 0;
             flex-shrink: 0;
         }
 
         aside.sidebar .admin-profile {
-            min-height: 38px !important;
-            gap: 10px !important;
-            padding: 0 7px !important;
-            margin: 0 0 14px !important;
+            min-height: 38px;
+            gap: 10px;
+            padding: 0 7px;
+            margin: 0 0 14px;
         }
 
         aside.sidebar .admin-info,
         aside.sidebar .profile-info {
-            min-width: 0 !important;
+            min-width: 0;
         }
 
         aside.sidebar .admin-info strong,
         aside.sidebar .profile-info strong {
-            display: block !important;
-            margin: 0 !important;
-            font-size: 11px !important;
-            font-weight: 700 !important;
-            line-height: 14px !important;
+            display: block;
+            margin: 0;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 14px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -1126,245 +1126,245 @@
 
         aside.sidebar .admin-info span,
         aside.sidebar .profile-info span {
-            display: block !important;
-            margin: 4px 0 0 !important;
-            font-size: 10px !important;
-            line-height: 12px !important;
+            display: block;
+            margin: 4px 0 0;
+            font-size: 10px;
+            line-height: 12px;
         }
 
         aside.sidebar .admin-avatar,
         aside.sidebar .profile-avatar {
-            width: 38px !important;
-            min-width: 38px !important;
-            max-width: 38px !important;
-            height: 38px !important;
-            min-height: 38px !important;
-            max-height: 38px !important;
-            padding: 0 !important;
+            width: 38px;
+            min-width: 38px;
+            max-width: 38px;
+            height: 38px;
+            min-height: 38px;
+            max-height: 38px;
+            padding: 0;
             flex-shrink: 0;
         }
 
         aside.sidebar .admin-avatar i,
         aside.sidebar .profile-avatar i {
-            width: 18px !important;
-            height: 18px !important;
-            font-size: 16px !important;
-            line-height: 18px !important;
-            color: #ffffff !important;
-            opacity: 1 !important;
-            visibility: visible !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
+            width: 18px;
+            height: 18px;
+            font-size: 16px;
+            line-height: 18px;
+            color: #ffffff;
+            opacity: 1;
+            visibility: visible;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         aside.sidebar .logout-button {
-            width: 100% !important;
-            height: 40px !important;
-            min-height: 40px !important;
-            max-height: 40px !important;
-            margin: 0 !important;
-            padding: 0 12px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 8px !important;
+            width: 100%;
+            height: 40px;
+            min-height: 40px;
+            max-height: 40px;
+            margin: 0;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         aside.sidebar .logout-button i {
-            width: 16px !important;
-            height: 16px !important;
-            font-size: 15px !important;
-            line-height: 16px !important;
-            color: #941919 !important;
-            opacity: 1 !important;
-            visibility: visible !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
+            width: 16px;
+            height: 16px;
+            font-size: 15px;
+            line-height: 16px;
+            color: #941919;
+            opacity: 1;
+            visibility: visible;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         @media (min-width: 701px) {
             aside.sidebar {
-                width: 265px !important;
-                min-width: 265px !important;
-                max-width: 265px !important;
+                width: 265px;
+                min-width: 265px;
+                max-width: 265px;
             }
 
             aside.sidebar ~ .main {
-                width: calc(100% - 265px) !important;
-                margin-left: 265px !important;
+                width: calc(100% - 265px);
+                margin-left: 265px;
             }
 
             aside.sidebar > .brand,
             aside.sidebar > .sidebar-brand {
-                height: 76px !important;
-                min-height: 76px !important;
-                max-height: 76px !important;
-                padding: 15px 22px !important;
-                margin: 0 !important;
-                gap: 12px !important;
+                height: 76px;
+                min-height: 76px;
+                max-height: 76px;
+                padding: 15px 22px;
+                margin: 0;
+                gap: 12px;
                 flex-shrink: 0;
             }
 
             aside.sidebar .brand-icon {
-                width: 42px !important;
-                height: 42px !important;
+                width: 42px;
+                height: 42px;
                 flex: 0 0 42px;
-                padding: 0 !important;
+                padding: 0;
             }
 
             aside.sidebar .brand-icon i {
-                width: 20px !important;
-                height: 20px !important;
-                font-size: 19px !important;
-                line-height: 20px !important;
-                color: #ffffff !important;
-                opacity: 1 !important;
-                visibility: visible !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                justify-content: center !important;
+                width: 20px;
+                height: 20px;
+                font-size: 19px;
+                line-height: 20px;
+                color: #ffffff;
+                opacity: 1;
+                visibility: visible;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
             }
 
             aside.sidebar nav,
             aside.sidebar .sidebar-menu {
-                flex: 1 1 auto !important;
-                min-height: 0 !important;
-                padding: 24px 12px !important;
+                flex: 1 1 auto;
+                min-height: 0;
+                padding: 24px 12px;
                 overflow-x: hidden;
                 overflow-y: auto;
             }
 
             aside.sidebar .menu-title {
-                height: 14px !important;
-                margin: 0 13px 14px !important;
-                font-size: 10px !important;
-                line-height: 14px !important;
+                height: 14px;
+                margin: 0 13px 14px;
+                font-size: 10px;
+                line-height: 14px;
             }
 
             aside.sidebar .menu-list {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 6px !important;
-                margin: 0 !important;
-                padding: 0 !important;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                margin: 0;
+                padding: 0;
             }
 
             aside.sidebar .menu-list > li {
-                height: 44px !important;
-                min-height: 44px !important;
-                max-height: 44px !important;
-                margin: 0 !important;
-                padding: 0 !important;
+                height: 44px;
+                min-height: 44px;
+                max-height: 44px;
+                margin: 0;
+                padding: 0;
                 flex-shrink: 0;
             }
 
             aside.sidebar nav a {
-                height: 44px !important;
-                min-height: 44px !important;
-                max-height: 44px !important;
-                margin: 0 !important;
-                padding: 0 14px !important;
-                display: flex !important;
-                align-items: center !important;
-                gap: 12px !important;
-                line-height: 44px !important;
-                font-size: 12px !important;
-                font-weight: 600 !important;
-                border-radius: 9px !important;
-                white-space: nowrap !important;
+                height: 44px;
+                min-height: 44px;
+                max-height: 44px;
+                margin: 0;
+                padding: 0 14px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                line-height: 44px;
+                font-size: 12px;
+                font-weight: 600;
+                border-radius: 9px;
+                white-space: nowrap;
             }
 
             aside.sidebar nav a + a {
-                margin-top: 6px !important;
+                margin-top: 6px;
             }
 
             aside.sidebar .menu-icon,
             aside.sidebar nav a i {
-                width: 20px !important;
-                min-width: 20px !important;
-                max-width: 20px !important;
-                height: 20px !important;
-                min-height: 20px !important;
-                max-height: 20px !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                font-size: 16px !important;
-                line-height: 20px !important;
+                width: 20px;
+                min-width: 20px;
+                max-width: 20px;
+                height: 20px;
+                min-height: 20px;
+                max-height: 20px;
+                margin: 0;
+                padding: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                line-height: 20px;
                 text-align: center;
-                color: #ffffff !important;
-                opacity: 1 !important;
-                visibility: visible !important;
+                color: #ffffff;
+                opacity: 1;
+                visibility: visible;
                 flex-shrink: 0;
             }
 
             aside.sidebar .sidebar-bottom {
-                padding: 18px 14px !important;
-                margin: auto 0 0 !important;
+                padding: 18px 14px;
+                margin: auto 0 0;
                 flex-shrink: 0;
             }
 
             aside.sidebar .admin-profile {
-                min-height: 38px !important;
-                gap: 10px !important;
-                padding: 0 7px !important;
-                margin: 0 0 14px !important;
+                min-height: 38px;
+                gap: 10px;
+                padding: 0 7px;
+                margin: 0 0 14px;
             }
 
             aside.sidebar .admin-avatar,
             aside.sidebar .profile-avatar {
-                width: 38px !important;
-                min-width: 38px !important;
-                max-width: 38px !important;
-                height: 38px !important;
-                min-height: 38px !important;
-                max-height: 38px !important;
-                padding: 0 !important;
+                width: 38px;
+                min-width: 38px;
+                max-width: 38px;
+                height: 38px;
+                min-height: 38px;
+                max-height: 38px;
+                padding: 0;
                 flex-shrink: 0;
             }
 
             aside.sidebar .admin-avatar i,
             aside.sidebar .profile-avatar i {
-                width: 18px !important;
-                height: 18px !important;
-                font-size: 16px !important;
-                line-height: 18px !important;
-                color: #ffffff !important;
-                opacity: 1 !important;
-                visibility: visible !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                justify-content: center !important;
+                width: 18px;
+                height: 18px;
+                font-size: 16px;
+                line-height: 18px;
+                color: #ffffff;
+                opacity: 1;
+                visibility: visible;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
             }
 
             aside.sidebar .logout-button {
-                width: 100% !important;
-                height: 40px !important;
-                min-height: 40px !important;
-                max-height: 40px !important;
-                margin: 0 !important;
-                padding: 0 12px !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                gap: 8px !important;
+                width: 100%;
+                height: 40px;
+                min-height: 40px;
+                max-height: 40px;
+                margin: 0;
+                padding: 0 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
             }
 
             aside.sidebar .logout-button i {
-                width: 16px !important;
-                height: 16px !important;
-                font-size: 15px !important;
-                line-height: 16px !important;
-                color: #941919 !important;
-                opacity: 1 !important;
-                visibility: visible !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                justify-content: center !important;
+                width: 16px;
+                height: 16px;
+                font-size: 15px;
+                line-height: 16px;
+                color: #941919;
+                opacity: 1;
+                visibility: visible;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
             }
         }
     </style>

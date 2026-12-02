@@ -18,6 +18,7 @@ class AuthController extends Controller
     // Proses login
     public function login(Request $request)
     {
+        // Validasi input login
         $credentials = $request->validate([
             'email' => [
                 'required',
@@ -26,7 +27,9 @@ class AuthController extends Controller
                 'regex:/^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$/',
                 'max:255',
             ],
-            'password' => ['required'],
+            'password' => [
+                'required',
+            ],
         ], [
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
@@ -35,27 +38,48 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
+        // Memeriksa email dan password
         if (Auth::attempt($credentials)) {
+
+            // Regenerasi session setelah login
             $request->session()->regenerate();
 
+            // Mengambil pengguna yang sedang login
             $user = Auth::user();
 
+            // Jika pengguna adalah admin
             if ($user->role === 'admin') {
                 return redirect()->route('admin.dashboard');
             }
 
+            // Jika pengguna adalah karyawan
             if ($user->role === 'karyawan') {
                 return redirect()->route('karyawan.dashboard');
             }
 
-            return redirect()->route('products.index');
+            // Jika pengguna adalah pelanggan
+            if ($user->role === 'pelanggan') {
+                return redirect()->route('dashboard');
+            }
+
+            // Jika role tidak dikenali
+            Auth::logout();
+
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')
+                ->withErrors([
+                    'email' => 'Role akun tidak dikenali. Silakan hubungi admin.',
+                ]);
         }
 
+        // Jika email atau password salah
         return back()
             ->withErrors([
                 'email' => 'Email atau password salah.',
             ])
-            ->withInput();
+            ->withInput($request->only('email'));
     }
 
     // Menampilkan halaman registrasi
@@ -64,7 +88,7 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    // Proses registrasi
+    // Proses registrasi pelanggan
     public function register(Request $request)
     {
         $data = $request->validate([
@@ -124,10 +148,13 @@ class AuthController extends Controller
             'status' => 'active',
         ]);
 
+        // Login otomatis setelah registrasi
         Auth::login($user);
 
+        // Regenerasi session
         $request->session()->regenerate();
 
+        // Mengarahkan pelanggan ke dashboard
         return redirect()->route('dashboard');
     }
 
@@ -157,7 +184,7 @@ class AuthController extends Controller
             'password.min' => 'Password baru minimal 8 karakter.',
         ]);
 
-        // Mengambil data pengguna yang sedang login
+        // Mengambil pengguna yang sedang login
         $user = User::findOrFail(Auth::id());
 
         // Memperbarui password
@@ -172,12 +199,16 @@ class AuthController extends Controller
     // Proses logout
     public function logout(Request $request)
     {
+        // Mengeluarkan pengguna
         Auth::logout();
 
+        // Menghapus session
         $request->session()->invalidate();
 
+        // Membuat token CSRF baru
         $request->session()->regenerateToken();
 
-        return redirect()->route('dashboard');
+        // Kembali ke halaman login
+        return redirect()->route('login');
     }
 }
