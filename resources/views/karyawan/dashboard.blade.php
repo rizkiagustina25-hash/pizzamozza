@@ -16,7 +16,7 @@
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -52,7 +52,7 @@
         }
 
         /* =========================================
-           SIDEBAR - SAMA DENGAN DASHBOARD ADMIN
+           SIDEBAR - KONSISTEN & TERKUNCI
         ========================================= */
 
         .sidebar {
@@ -62,10 +62,18 @@
             bottom: 0;
             width: 265px;
             background: var(--pm-maroon);
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
             border-right: none;
-            z-index: 100;
+            z-index: 1000;
             display: flex;
             flex-direction: column;
+            user-select: none;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: inherit;
         }
 
         /* BRAND */
@@ -74,82 +82,113 @@
             height: 88px;
             padding: 18px 24px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .brand-logo {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 3px;
+            gap: 12px;
+            flex-shrink: 0;
         }
 
-        .brand-logo .pizza-icon {
+        .brand-icon {
             width: 38px;
             height: 38px;
+            flex-shrink: 0;
             border-radius: 50%;
-            background: #ffffff;
+            background: var(--pm-maroon-hover);
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--pm-maroon);
             font-size: 19px;
         }
 
-        .brand-logo h1 {
+        .brand-text {
+            min-width: 0;
+        }
+
+        .brand-name {
+            margin: 0;
             font-size: 22px;
+            line-height: 1.15;
             font-weight: 700;
             color: #ffffff;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.3px;
         }
 
         .brand-subtitle {
+            margin-top: 3px;
             font-size: 11px;
+            line-height: 1.2;
             color: #f2cccc;
-            margin-left: 48px;
         }
 
         /* MENU */
 
         .sidebar-menu {
             padding: 24px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            overflow-y: auto;
         }
 
         .menu-title {
             font-size: 10px;
             font-weight: 700;
+            line-height: 1.2;
             color: #e8bcbc;
             letter-spacing: 0.8px;
-            margin: 0 0 12px 12px;
+            text-transform: uppercase;
+            margin: 0 0 6px 12px;
         }
 
         .menu-item {
             display: flex;
             align-items: center;
             gap: 12px;
-            min-height: 45px;
+            width: 100%;
+            height: 45px;
             padding: 0 14px;
-            margin-bottom: 6px;
+            margin: 0;
+            border: none;
             border-radius: 8px;
+            background: transparent;
             color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 13px;
             font-weight: 600;
-            transition: .2s;
+            line-height: 1;
+            transition: background-color 0.15s ease;
         }
 
-        .menu-item:hover {
+        .menu-item:hover,
+        .menu-item.active,
+        .menu-item:focus,
+        .menu-item:active {
             background: var(--pm-maroon-hover);
             color: #ffffff;
-        }
-
-        .menu-item.active {
-            background: var(--pm-maroon-hover);
-            color: #ffffff;
+            padding: 0 14px;
+            font-size: 13px;
+            font-weight: 600;
+            transform: none;
+            outline: none;
         }
 
         .menu-icon {
             width: 20px;
-            text-align: center;
+            height: 20px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             font-size: 16px;
+            line-height: 1;
+        }
+
+        .menu-label {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* PROFIL DAN LOGOUT */
@@ -158,6 +197,7 @@
             margin-top: auto;
             border-top: 1px solid rgba(255, 255, 255, 0.15);
             padding: 18px 16px;
+            flex-shrink: 0;
         }
 
         .sidebar-user-inner {
@@ -171,8 +211,8 @@
             height: 40px;
             flex-shrink: 0;
             border-radius: 50%;
-            background: #ffffff;
-            color: var(--pm-maroon);
+            background: var(--pm-maroon-hover);
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -186,6 +226,7 @@
         .user-name {
             font-size: 12px;
             font-weight: 700;
+            line-height: 1.3;
             color: #ffffff;
             white-space: nowrap;
             overflow: hidden;
@@ -194,18 +235,25 @@
 
         .user-role {
             font-size: 10px;
+            line-height: 1.2;
             color: #e8bcbc;
             margin-top: 3px;
+        }
+
+        .sidebar-user form {
+            margin: 0;
         }
 
         .sidebar-user form button {
             width: 100%;
             height: 38px;
             margin-top: 15px;
+            padding: 0 12px;
             border: 1px solid #ffffff;
             border-radius: 8px;
             background: #ffffff;
             color: var(--pm-maroon);
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
@@ -213,7 +261,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: .2s;
+            transition: background-color 0.15s ease;
         }
 
         .sidebar-user form button:hover {
@@ -322,8 +370,6 @@
             color: var(--pm-muted);
             font-size: 14px;
         }
-
-
 
         /* =========================================
            WELCOME BANNER PIZZAMOZZA
@@ -484,7 +530,6 @@
             position: relative;
         }
 
-        /* Kartu statistik dapat diklik untuk membuka pesanan sesuai status */
         .stat-card-link {
             display: block;
             color: inherit;
@@ -886,6 +931,7 @@
             .welcome-banner-content {
                 max-width: 62%;
             }
+
             .stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -945,6 +991,7 @@
                 max-width: 90%;
                 font-size: 10px;
             }
+
             .sidebar {
                 position: relative;
                 width: 100%;
@@ -1009,72 +1056,25 @@
 <body>
 
 @php
-
     use App\Models\Product;
     use App\Models\Order;
-    use App\Models\User;
-
-    /*
-    |--------------------------------------------------------------------------
-    | DATA DASHBOARD KARYAWAN
-    |--------------------------------------------------------------------------
-    */
 
     $user = auth()->user();
 
     $totalProduk = Product::count();
-
-    /*
-    |--------------------------------------------------------------------------
-    | READY STOCK
-    |--------------------------------------------------------------------------
-    */
-
     $readyStock = Product::count();
-
     $totalPesanan = Order::count();
 
-    $pesananPending = Order::where(
-        'status',
-        'pending'
-    )->count();
-
-    $pesananProcessing = Order::where(
-        'status',
-        'processing'
-    )->count();
-
-    $pesananShipped = Order::where(
-        'status',
-        'shipped'
-    )->count();
-
-    $pesananSelesai = Order::where(
-        'status',
-        'completed'
-    )->count();
-
-    $pesananDibatalkan = Order::where(
-        'status',
-        'cancelled'
-    )->count();
-
-    /*
-    |--------------------------------------------------------------------------
-    | PRODUK TERBARU
-    |--------------------------------------------------------------------------
-    */
+    $pesananPending = Order::where('status', 'pending')->count();
+    $pesananProcessing = Order::where('status', 'processing')->count();
+    $pesananShipped = Order::where('status', 'shipped')->count();
+    $pesananSelesai = Order::where('status', 'completed')->count();
+    $pesananDibatalkan = Order::where('status', 'cancelled')->count();
 
     $produkTerbaru = Product::with('variants')
         ->latest()
         ->take(5)
         ->get();
-
-    /*
-    |--------------------------------------------------------------------------
-    | PESANAN TERBARU
-    |--------------------------------------------------------------------------
-    */
 
     $pesananTerbaru = Order::with([
         'user',
@@ -1084,7 +1084,6 @@
         ->latest()
         ->take(5)
         ->get();
-
 @endphp
 
 <div class="dashboard-wrapper">
@@ -1096,104 +1095,65 @@
     <aside class="sidebar">
 
         <!-- BRAND -->
-
         <div class="sidebar-brand">
-
-            <div class="brand-logo">
-
-                <span class="pizza-icon">
-                    <i class="fa-solid fa-pizza-slice"></i>
-                </span>
-
-                <h1>PizzaMozza</h1>
-
+            <div class="brand-icon">
+                <i class="fa-solid fa-pizza-slice"></i>
             </div>
 
-            <div class="brand-subtitle">
-                Karyawan Dashboard
+            <div class="brand-text">
+                <div class="brand-name">PizzaMozza</div>
+                <div class="brand-subtitle">Karyawan Dashboard</div>
             </div>
-
         </div>
 
         <!-- MENU -->
-
         <nav class="sidebar-menu">
-
-            <div class="menu-title">
-                MAIN MENU
-            </div>
-
-            <!-- DASHBOARD -->
+            <div class="menu-title">MAIN MENU</div>
 
             <a href="{{ route('karyawan.dashboard') }}"
-               class="menu-item active">
-
+               class="menu-item {{ request()->routeIs('karyawan.dashboard') ? 'active' : '' }}">
                 <span class="menu-icon">
                     <i class="bi bi-grid-fill"></i>
                 </span>
-
-                <span>Dashboard</span>
-
+                <span class="menu-label">Dashboard</span>
             </a>
 
-            <!-- DATA PRODUK -->
-
-            <a href="{{ route('karyawan.products.index') }}" class="menu-item">
-    <i class="bi bi-box-seam"></i>
-    <span>Data Produk</span>
-</a>
-
-            <!-- PESANAN -->
+            <a href="{{ route('karyawan.products.index') }}"
+               class="menu-item {{ request()->routeIs('karyawan.products.*') ? 'active' : '' }}">
+                <span class="menu-icon">
+                    <i class="bi bi-box-seam"></i>
+                </span>
+                <span class="menu-label">Data Produk</span>
+            </a>
 
             <a href="{{ route('karyawan.orders.index') }}"
-               class="menu-item">
-
+               class="menu-item {{ request()->routeIs('karyawan.orders.*') ? 'active' : '' }}">
                 <span class="menu-icon">
                     <i class="bi bi-bag-check"></i>
                 </span>
-
-                <span>Pesanan</span>
-
+                <span class="menu-label">Pesanan</span>
             </a>
-
         </nav>
 
         <!-- PROFIL DAN LOGOUT -->
-
         <div class="sidebar-user">
-
             <div class="sidebar-user-inner">
-
                 <div class="user-avatar">
                     <i class="bi bi-person-fill"></i>
                 </div>
-
                 <div class="user-info">
-
-                    <div class="user-name">
-                        {{ $user->name }}
-                    </div>
-
-                    <div class="user-role">
-                        Karyawan
-                    </div>
-
+                    <div class="user-name">{{ $user->name }}</div>
+                    <div class="user-role">Karyawan</div>
                 </div>
-
             </div>
-
-            <!-- LOGOUT -->
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-
                 <button type="submit">
                     <i class="bi bi-box-arrow-right"></i>
                     <span>Keluar</span>
                 </button>
-
             </form>
-
         </div>
 
     </aside>
@@ -1205,68 +1165,39 @@
     <main class="main-content">
 
         <!-- TOPBAR -->
-
         <header class="topbar">
-
             <div class="topbar-left">
-                Management System / Dashboard
+
             </div>
 
             <div class="topbar-right">
-
                 <div class="topbar-user">
-
-                    <div class="topbar-user-name">
-                        {{ $user->name }}
-                    </div>
-
-                    <div class="topbar-user-role">
-                        Karyawan
-                    </div>
-
+                    <div class="topbar-user-name">{{ $user->name }}</div>
+                    <div class="topbar-user-role">Karyawan</div>
                 </div>
-
                 <div class="topbar-avatar">
                     <i class="bi bi-person"></i>
                 </div>
-
             </div>
-
         </header>
 
         <!-- PAGE -->
-
         <div class="page">
 
             <!-- PAGE HEADER -->
-
             <div class="page-heading">
-
                 <div>
-
-                    <div class="heading-label">
-                        Overview
-                    </div>
-
+                    <div class="heading-label">Overview</div>
                     <h2>Dashboard</h2>
-
                     <div class="page-description">
                         Kelola operasional Pizza Mozza dari satu tempat.
                     </div>
-
                 </div>
 
-                <!-- TAMBAH PRODUK -->
-
-                <a href="{{ route('karyawan.products.index') }}"
-                   class="btn-primary">
-
+                <a href="{{ route('karyawan.products.index') }}" class="btn-primary">
                     <span>+</span>
-
                     <span>Lihat Data Produk</span>
-
                 </a>
-
             </div>
 
             <!-- BANNER SAMBUTAN KARYAWAN -->
@@ -1293,7 +1224,6 @@
             </section>
 
             <!-- RINGKASAN PESANAN BERDASARKAN STATUS -->
-
             <div class="stats-grid" aria-label="Ringkasan status pesanan">
 
                 <!-- PESANAN MENUNGGU -->
@@ -1305,444 +1235,216 @@
                         <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
                     </div>
                     <div class="stat-number">{{ $pesananPending }}</div>
-                    <div class="stat-description">Menunggu konfirmasi atau diproses</div>
-                    <span class="stat-description-action">Lihat pesanan <i class="bi bi-arrow-right"></i></span>
+                    <div class="stat-description">Menunggu diproses</div>
+                    <div class="stat-description-action">
+                        Lihat detail <i class="bi bi-arrow-right"></i>
+                    </div>
                 </a>
 
                 <!-- PESANAN DIPROSES -->
                 <a href="{{ route('karyawan.orders.index') }}?status=processing"
-                   class="stat-card-link stat-card blue"
-                   aria-label="Lihat {{ $pesananProcessing }} pesanan yang sedang diproses">
+                   class="stat-card-link stat-card orange"
+                   aria-label="Lihat {{ $pesananProcessing }} pesanan yang diproses">
                     <div class="stat-top">
                         <div class="stat-title">Sedang Diproses</div>
-                        <div class="stat-icon"><i class="bi bi-gear-wide-connected"></i></div>
+                        <div class="stat-icon"><i class="bi bi-fire"></i></div>
                     </div>
                     <div class="stat-number">{{ $pesananProcessing }}</div>
-                    <div class="stat-description">Pesanan sedang disiapkan</div>
-                    <span class="stat-description-action">Lihat pesanan <i class="bi bi-arrow-right"></i></span>
+                    <div class="stat-description">Sedang disiapkan dapur</div>
+                    <div class="stat-description-action">
+                        Lihat detail <i class="bi bi-arrow-right"></i>
+                    </div>
                 </a>
 
                 <!-- PESANAN DIKIRIM -->
                 <a href="{{ route('karyawan.orders.index') }}?status=shipped"
-                   class="stat-card-link stat-card orange"
-                   aria-label="Lihat {{ $pesananShipped }} pesanan yang sedang dikirim">
+                   class="stat-card-link stat-card blue"
+                   aria-label="Lihat {{ $pesananShipped }} pesanan yang dikirim">
                     <div class="stat-top">
-                        <div class="stat-title">Dalam Pengiriman</div>
+                        <div class="stat-title">Sedang Dikirim</div>
                         <div class="stat-icon"><i class="bi bi-truck"></i></div>
                     </div>
                     <div class="stat-number">{{ $pesananShipped }}</div>
-                    <div class="stat-description">Pesanan dalam proses pengantaran</div>
-                    <span class="stat-description-action">Lihat pesanan <i class="bi bi-arrow-right"></i></span>
+                    <div class="stat-description">Dalam perjalanan ke pelanggan</div>
+                    <div class="stat-description-action">
+                        Lihat detail <i class="bi bi-arrow-right"></i>
+                    </div>
                 </a>
 
                 <!-- PESANAN SELESAI -->
                 <a href="{{ route('karyawan.orders.index') }}?status=completed"
                    class="stat-card-link stat-card green"
-                   aria-label="Lihat {{ $pesananSelesai }} pesanan yang sudah selesai">
+                   aria-label="Lihat {{ $pesananSelesai }} pesanan yang selesai">
                     <div class="stat-top">
                         <div class="stat-title">Pesanan Selesai</div>
                         <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
                     </div>
                     <div class="stat-number">{{ $pesananSelesai }}</div>
-                    <div class="stat-description">Pesanan telah diselesaikan</div>
-                    <span class="stat-description-action">Lihat pesanan <i class="bi bi-arrow-right"></i></span>
+                    <div class="stat-description">Berhasil diterima pelanggan</div>
+                    <div class="stat-description-action">
+                        Lihat detail <i class="bi bi-arrow-right"></i>
+                    </div>
                 </a>
 
             </div>
 
-            <!-- PRODUK DAN QUICK ACTION -->
-
+            <!-- CONTENT GRID -->
             <div class="content-grid">
 
                 <!-- PRODUK TERBARU -->
-
-                <section class="panel">
-
+                <div class="panel">
                     <div class="panel-header">
-
                         <div>
-
-                            <div class="panel-title">
-                                Produk Terbaru
-                            </div>
-
-                            <div class="panel-subtitle">
-                                Menu yang terakhir ditambahkan
-                            </div>
-
+                            <div class="panel-title">Produk Terbaru</div>
+                            <div class="panel-subtitle">Daftar menu Pizza Mozza yang tersedia</div>
                         </div>
-
-                        <a href="{{ route('karyawan.products.index') }}"
-                           class="panel-link">
-                            Lihat semua
+                        <a href="{{ route('karyawan.products.index') }}" class="panel-link">
+                            Lihat Semua
                         </a>
-
                     </div>
 
-                    @forelse($produkTerbaru as $product)
-
+                    @forelse ($produkTerbaru as $produk)
+                        @php
+                            $hargaTampil = $produk->variants->min('price') ?? $produk->price ?? 0;
+                        @endphp
                         <div class="product-item">
-
                             <div class="product-left">
-
                                 <div class="product-image">
-
-                                    @if(!empty($product->image))
-
-                                        <img
-                                            src="{{ asset('storage/' . $product->image) }}"
-                                            alt="{{ $product->name }}"
-                                        >
-
+                                    @if (!empty($produk->image))
+                                        <img src="{{ asset('storage/' . $produk->image) }}" alt="{{ $produk->name }}">
                                     @else
-
-                                        <i class="fa-solid fa-pizza-slice"></i>
-
+                                        <i class="fa-solid fa-pizza-slice" style="color: var(--pm-maroon);"></i>
                                     @endif
-
                                 </div>
-
                                 <div>
-
-                                    <div class="product-name">
-                                        {{ $product->name }}
-                                    </div>
-
+                                    <div class="product-name">{{ $produk->name }}</div>
                                     <div class="product-category">
-                                        {{ ucfirst($product->category ?? 'Pizza') }}
+                                        {{ $produk->category->name ?? 'Menu Pizza' }}
                                     </div>
-
                                 </div>
-
                             </div>
-
                             <div class="product-right">
-
-                                @php
-
-                                    $hargaProduk = null;
-
-                                    if (
-                                        isset($product->variants) &&
-                                        $product->variants->count()
-                                    ) {
-                                        $hargaProduk = $product->variants
-                                            ->min('price');
-                                    }
-
-                                @endphp
-
                                 <div class="product-price">
-
-                                    @if($hargaProduk !== null)
-
-                                        Rp {{ number_format(
-                                            $hargaProduk,
-                                            0,
-                                            ',',
-                                            '.'
-                                        ) }}
-
-                                    @else
-
-                                        -
-
-                                    @endif
-
+                                    Rp {{ number_format($hargaTampil, 0, ',', '.') }}
                                 </div>
-
-                                <div class="product-status">
-                                    Pre-order
-                                </div>
-
+                                <div class="product-status">Tersedia</div>
                             </div>
-
                         </div>
-
                     @empty
-
                         <div class="empty-state">
-
-                            <div class="empty-icon">
-                                <i class="bi bi-egg-fried"></i>
-                            </div>
-
-                            Belum ada produk.
-
+                            <div class="empty-icon"><i class="bi bi-box-seam"></i></div>
+                            Belum ada data produk.
                         </div>
-
                     @endforelse
+                </div>
 
-                </section>
-
-                <!-- QUICK ACTIONS -->
-
-                <section class="panel">
-
+                <!-- AKSI CEPAT -->
+                <div class="panel">
                     <div class="panel-header">
-
                         <div>
-
-                            <div class="panel-title">
-                                Quick Actions
-                            </div>
-
-                            <div class="panel-subtitle">
-                                Akses cepat pengelolaan data
-                            </div>
-
+                            <div class="panel-title">Aksi Cepat</div>
+                            <div class="panel-subtitle">Akses cepat operasional harian</div>
                         </div>
-
                     </div>
 
-                    <!-- TAMBAH PRODUK -->
-
-                    <a href="{{ route('karyawan.products.index') }}"
-                       class="quick-action">
-
+                    <a href="{{ route('karyawan.products.index') }}" class="quick-action">
                         <div class="quick-icon">
-                            <i class="bi bi-plus-lg"></i>
+                            <i class="bi bi-box-seam"></i>
                         </div>
-
                         <div class="quick-content">
-
-                            <div class="quick-title">
-                                Lihat Data Produk
-                            </div>
-
-                            <div class="quick-description">
-                                Lihat dan periksa data produk
-                            </div>
-
+                            <div class="quick-title">Kelola Data Produk</div>
+                            <div class="quick-description">Lihat & perbarui ketersediaan menu</div>
                         </div>
-
                     </a>
 
-                    <!-- KELOLA PESANAN -->
-
-                    <a href="{{ route('karyawan.orders.index') }}"
-                       class="quick-action">
-
+                    <a href="{{ route('karyawan.orders.index') }}" class="quick-action">
                         <div class="quick-icon">
                             <i class="bi bi-bag-check"></i>
                         </div>
-
                         <div class="quick-content">
-
-                            <div class="quick-title">
-                                Kelola Pesanan
-                            </div>
-
-                            <div class="quick-description">
-                                Lihat dan proses pesanan
-                            </div>
-
+                            <div class="quick-title">Semua Pesanan</div>
+                            <div class="quick-description">Pantau dan proses pesanan masuk</div>
                         </div>
-
                     </a>
 
-                    <!-- PESANAN PENDING -->
-
-                    <a href="{{ route('karyawan.orders.index') }}?status=pending"
-                       class="quick-action">
-
+                    <a href="{{ route('karyawan.orders.index') }}?status=pending" class="quick-action">
                         <div class="quick-icon">
-                            <i class="bi bi-hourglass-split"></i>
+                            <i class="bi bi-clock-history"></i>
                         </div>
-
                         <div class="quick-content">
-
-                            <div class="quick-title">
-                                Pesanan Pending
-                            </div>
-
-                            <div class="quick-description">
-                                {{ $pesananPending }}
-                                pesanan menunggu diproses
-                            </div>
-
+                            <div class="quick-title">Konfirmasi Pesanan Baru</div>
+                            <div class="quick-description">{{ $pesananPending }} pesanan menunggu konfirmasi</div>
                         </div>
-
                     </a>
-
-                </section>
+                </div>
 
             </div>
 
             <!-- PESANAN TERBARU -->
-
-            <section class="panel orders-section">
-
-                <div class="panel-header">
-
-                    <div>
-
-                        <div class="panel-title">
-                            Pesanan Terbaru
+            <section class="orders-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <div class="panel-title">Pesanan Terbaru</div>
+                            <div class="panel-subtitle">5 transaksi pelanggan terakhir</div>
                         </div>
-
-                        <div class="panel-subtitle">
-                            Pesanan pelanggan yang terbaru masuk
-                        </div>
-
+                        <a href="{{ route('karyawan.orders.index') }}" class="panel-link">
+                            Semua Pesanan
+                        </a>
                     </div>
 
-                    <a href="{{ route('karyawan.orders.index') }}"
-                       class="panel-link">
-                        Lihat semua
-                    </a>
-
-                </div>
-
-                <div class="orders-table-wrapper">
-
-                    <table class="orders-table">
-
-                        <thead>
-
-                            <tr>
-                                <th>Pesanan</th>
-                                <th>Pelanggan</th>
-                                <th>Total</th>
-                                <th>Status</th>
-                                <th>Aksi</th>
-                            </tr>
-
-                        </thead>
-
-                        <tbody>
-
-                            @forelse($pesananTerbaru as $order)
-
-                                @php
-
-                                    $statusClass = match ($order->status) {
-                                        'pending' => 'pending',
-                                        'processing' => 'processing',
-                                        'shipped' => 'shipped',
-                                        'completed' => 'completed',
-                                        'cancelled' => 'cancelled',
-                                        default => 'pending',
-                                    };
-
-                                    $statusText = match ($order->status) {
-                                        'pending' => 'Pending',
-                                        'processing' => 'Diproses',
-                                        'shipped' => 'Dikirim',
-                                        'completed' => 'Selesai',
-                                        'cancelled' => 'Dibatalkan',
-                                        default => ucfirst($order->status),
-                                    };
-
-                                @endphp
-
+                    <div class="orders-table-wrapper">
+                        <table class="orders-table">
+                            <thead>
                                 <tr>
-
-                                    <!-- ORDER -->
-
-                                    <td>
-
-                                        <div class="order-id">
-                                            #{{ $order->id }}
-                                        </div>
-
-                                        <div style="
-                                            margin-top:4px;
-                                            color:#9aa0a6;
-                                            font-size:10px;
-                                        ">
-                                            {{ $order->created_at?->format('d M Y H:i') }}
-                                        </div>
-
-                                    </td>
-
-                                    <!-- CUSTOMER -->
-
-                                    <td>
-
-                                        <div class="customer-name">
-                                            {{ $order->user->name ?? 'Pelanggan' }}
-                                        </div>
-
-                                    </td>
-
-                                    <!-- TOTAL -->
-
-                                    <td>
-
-                                        <div class="order-total">
-
-                                            Rp {{ number_format(
-                                                $order->total_price,
-                                                0,
-                                                ',',
-                                                '.'
-                                            ) }}
-
-                                        </div>
-
-                                    </td>
-
-                                    <!-- STATUS -->
-
-                                    <td>
-
-                                        <span class="status {{ $statusClass }}">
-                                            {{ $statusText }}
-                                        </span>
-
-                                    </td>
-
-                                    <!-- DETAIL -->
-
-                                    <td>
-
-                                        <a href="{{ route(
-                                            'karyawan.orders.show',
-                                            $order->id
-                                        ) }}"
-                                           class="detail-link">
-                                            Detail
-                                        </a>
-
-                                    </td>
-
+                                    <th>ID Pesanan</th>
+                                    <th>Pelanggan</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Waktu</th>
+                                    <th>Aksi</th>
                                 </tr>
-
-                            @empty
-
-                                <tr>
-
-                                    <td colspan="5" class="empty-state">
-
-                                        <div class="empty-icon">
-                                            <i class="bi bi-bag-check"></i>
-                                        </div>
-
-                                        Belum ada pesanan.
-
-                                    </td>
-
-                                </tr>
-
-                            @endforelse
-
-                        </tbody>
-
-                    </table>
-
+                            </thead>
+                            <tbody>
+                                @forelse ($pesananTerbaru as $order)
+                                    <tr>
+                                        <td class="order-id">#{{ $order->id }}</td>
+                                        <td class="customer-name">{{ $order->user->name ?? 'Pelanggan' }}</td>
+                                        <td class="order-total">
+                                            Rp {{ number_format($order->total_price ?? $order->total ?? 0, 0, ',', '.') }}
+                                        </td>
+                                        <td>
+                                            <span class="status {{ $order->status }}">
+                                                {{ ucfirst($order->status) }}
+                                            </span>
+                                        </td>
+                                        <td>{{ $order->created_at?->format('d M Y, H:i') }}</td>
+                                        <td>
+                                            <a href="{{ route('karyawan.orders.show', $order->id) }}"
+                                               class="detail-link">
+                                                Detail
+                                            </a>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="6">
+                                            <div class="empty-state">
+                                                <div class="empty-icon"><i class="bi bi-receipt"></i></div>
+                                                Belum ada pesanan masuk.
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-
             </section>
 
             <!-- FOOTER -->
-
             <footer class="footer">
-
-                © {{ date('Y') }}
-                PizzaMozza.
-                Semua hak dilindungi.
-
+                © {{ date('Y') }} PizzaMozza — Karyawan Dashboard.
             </footer>
 
         </div>
