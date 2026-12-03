@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="D:\SEMESTER 3\PBL ATAU IT PROJECT\WebPizzaMozza_3Role (5)\pizzamozza\phpunit.xml" tests="7" assertions="13" errors="0" failures="0" skipped="0" time="1.436961">
+    <testsuite name="Feature" tests="7" assertions="13" errors="0" failures="0" skipped="0" time="1.436961">
+      <testsuite name="Tests\Feature\ProductCrudTest" file="D:\SEMESTER 3\PBL ATAU IT PROJECT\WebPizzaMozza_3Role (5)\pizzamozza\tests\Feature\ProductCrudTest.php" tests="7" assertions="13" errors="0" failures="0" skipped="0" time="1.436961">
+        <testcase name="test_admin_can_open_product_index" file="D:\SEMESTER 3\PBL ATAU IT PROJECT\WebPizzaMozza_3Role (5)\pizzamozza\tests\Feature\ProductCrudTest.php" line="24" class="Tests\Feature\ProductCrudTest" classname="Tests.Feature.ProductCrudTest" assertions="1" time="0.952301">
+          <system-out>
+
+
+</system-out>
+        </testcase>
+        <testcase name="test_admin_can_open_product_create_page" file="D:\SEMESTER 3\PBL ATAU IT PROJECT\WebPizzaMozza_3Role (5)\pizzamozza\tests\Feature\ProductCrudTest.php" line="36" class="Tests\Feature\ProductCrudTest" classname="Tests.Feature.ProductCrudTest" assertions="1" time="0.056817">
+          <system-out>
+</system-out>
+        </testcase>
+        <testcase name="test_admin_can_store_product" file="D:\SEMESTER 3\PBL ATAU IT PROJECT\WebPizzaMozza_3Role (5)\pizzamozza\tests\Feature\ProductCrudTest.php" line="48" class="Tests\Feature\ProductCrudTest" classname="Tests.Feature.ProductCrudTest" assertions="3" time="0.069280">
+          <system-out>
+</system-out>
+        </testcase>
+        <testcase name="test_admin_can_view_product_detail" file="D:\SEMESTER 3\PBL ATAU IT PROJECT\WebPizzaMozza_3Role (5)\pizzamozza\tests\Feature\ProductCrudTest.php" line="71" class="Tests\Feature\ProductCrudTest" classname="Tests.Feature.ProductCrudTest" assertions="1" time="0.095460">
+          <system-out>
+</system-out>
+        </testcase>
+        <testcase name="test_admin_can_open_product_edit_page" file="D:\SEMESTER 3\PBL ATAU IT PROJECT\WebPizzaMozza_3Role (5)\pizzamozza\tests\Feature\ProductCrudTest.php" line="91" class="Tests\Feature\ProductCrudTest" classname="Tests.Feature.ProductCrudTest" assertions="1" time="0.121985">
+          <system-out>
+</system-out>
+        </testcase>
+        <testcase name="test_admin_can_update_product" file="D:\SEMESTER 3\PBL ATAU IT PROJECT\WebPizzaMozza_3Role (5)\pizzamozza\tests\Feature\ProductCrudTest.php" line="111" class="Tests\Feature\ProductCrudTest" classname="Tests.Feature.ProductCrudTest" assertions="3" time="0.089794">
+          <system-out>
+</system-out>
+        </testcase>
+        <testcase name="test_admin_can_delete_product" file="D:\SEMESTER 3\PBL ATAU IT PROJECT\WebPizzaMozza_3Role (5)\pizzamozza\tests\Feature\ProductCrudTest.php" line="143" class="Tests\Feature\ProductCrudTest" classname="Tests.Feature.ProductCrudTest" assertions="3" time="0.051324">
+          <system-out>
+</system-out>
+        </testcase>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>
