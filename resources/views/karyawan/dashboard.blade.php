@@ -1187,7 +1187,7 @@
             <!-- PAGE HEADER -->
             <div class="page-heading">
                 <div>
-                    <div class="heading-label">Overview</div>
+                   
                     <h2>Dashboard</h2>
                     <div class="page-description">
                         Kelola operasional Pizza Mozza dari satu tempat.

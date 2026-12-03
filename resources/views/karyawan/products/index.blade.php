@@ -831,7 +831,7 @@
             <div class="page-heading">
                 <div>
                     <div class="heading-label">
-                        Management
+                        
                     </div>
 
                     <h1>Data Produk</h1>
