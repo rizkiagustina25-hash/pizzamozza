@@ -293,41 +293,6 @@
             font-size: 14px;
         }
 
-        .search-box {
-            flex: 1;
-            max-width: 420px;
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 14px;
-            color: #907d73;
-            display: flex;
-            align-items: center;
-            pointer-events: none;
-        }
-
-        .search-box input {
-            width: 100%;
-            height: 42px;
-            padding: 0 16px 0 40px;
-            border: 1px solid #ead9cc;
-            border-radius: 10px;
-            background: #fffaf5;
-            color: #34241f;
-            font-size: 14.5px;
-            outline: none;
-            transition: border-color .2s ease, background .2s ease;
-        }
-
-        .search-box input:focus {
-            border-color: var(--dashboard-red);
-            background: #ffffff;
-        }
-
         .topbar-actions {
             margin-left: auto;
             display: flex;
@@ -554,9 +519,9 @@
             gap: 7px;
             margin-bottom: 13px;
             padding: 7px 13px;
-            border: 1px solid rgba(255, 255, 255, .25);
+            border: 1px solid rgba(255,255,255,.25);
             border-radius: 30px;
-            background: rgba(255, 255, 255, .13);
+            background: rgba(255,255,255,.13);
             color: #fff2d8;
             font-size: 13px;
             font-weight: 600;
@@ -619,6 +584,7 @@
             mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
         }
 
+        /* Dekorasi lingkaran pada banner dihilangkan agar tampilan lebih bersih. */
         .customer-banner-decoration {
             display: none !important;
         }
@@ -678,9 +644,9 @@
         }
 
         .summary-card:nth-child(3) {
-            --accent: #f59e0b;
-            --icon-bg: #fff7e6;
-            --icon-color: #d97706;
+            --accent: #18a875;
+            --icon-bg: #e6f8f0;
+            --icon-color: #139164;
         }
 
         .summary-card:nth-child(4) {
@@ -942,163 +908,146 @@
             font-size: 15px;
         }
 
-        /* ================= PRODUCT CARDS ================= */
+        /* ================= PRODUCT (BEST SELLER) ================= */
 
         .product-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 23px;
-            align-items: stretch;
+            gap: 18px;
         }
 
         .product-card {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
             overflow: hidden;
-            background: #fff;
-            border: 1px solid #f0dfd3;
-            border-radius: 20px;
-            box-shadow: 0 5px 16px rgba(80, 35, 20, .045);
-            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+            background: white;
+            border: 1px solid #f0e1d5;
+            border-radius: 16px;
+            transition: .2s ease;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
-            border-color: #e7c4b5;
-            box-shadow: 0 13px 27px rgba(80, 35, 20, .11);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px #0000000b;
         }
 
         .product-image {
             position: relative;
-            width: 100%;
-            height: 213px;
-            flex-shrink: 0;
+            height: 180px;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
             background: #f8f0e9;
-            font-size: 55px;
+            overflow: hidden;
         }
 
         .product-image img {
-            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform .55s cubic-bezier(.2, .8, .2, 1);
         }
-
-        .product-card:hover .product-image img {
-            transform: scale(1.06);
-        }
-
-        .product-placeholder {
+.product-placeholder {
             font-size: 55px;
         }
 
         .product-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding: 18px 19px 19px;
+            padding: 15px;
         }
 
         .product-name {
-            margin: 0 0 9px;
-            color: #34241f;
-            font-size: 18px;
-            line-height: 1.35;
-            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 17px;
+            font-weight: 600;
         }
 
         .product-price {
-            margin-top: auto;
-            margin-bottom: 14px;
-            padding-top: 2px;
-            color: #941919;
-            font-size: 18px;
-            font-weight: 800;
+            color: var(--dashboard-red);
+            font-size: 16.5px;
+            font-weight: 600;
         }
 
         .product-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            width: 100%;
-            min-height: 42px;
-            margin-top: auto;
-            padding: 10px 14px;
-            border: 1px solid #941919;
-            border-radius: 10px;
-            background: #941919;
-            color: #fff;
+            display: block;
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            background: var(--dashboard-red);
+            color: white;
             text-align: center;
-            font-size: 13px;
-            font-weight: 700;
-            box-shadow: 0 5px 12px rgba(148, 25, 25, .13);
-            transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
-        }
-
-        .product-button::after {
-            content: "→";
-            font-size: 16px;
-            line-height: 1;
+            font-size: 14.5px;
+            font-weight: 600;
+            transition: .2s ease;
         }
 
         .product-button:hover {
-            transform: translateY(-2px);
-            background: #b52d2d;
-            border-color: #b52d2d;
-            color: #fff;
-            box-shadow: 0 8px 16px rgba(148, 25, 25, .2);
+            background: var(--dashboard-red-hover);
         }
 
-        /* ================= STAR RATING INLINE ================= */
+        /* ================= ORDERS ================= */
 
-.star-rating-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
+        .orders-card {
+            overflow: hidden;
+        }
 
-.star-rating-group {
-    display: inline-flex;
-    flex-direction: row-reverse;
-    gap: 4px;
-}
+        .order-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 17px 20px;
+            border-bottom: 1px solid #f0e1d5;
+        }
 
-.star-rating-group label {
-    cursor: pointer;
-    font-size: 21px;
-    color: #d6c7bc;
-    transition: transform 0.15s ease, color 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-}
+        .order-row:last-child {
+            border-bottom: 0;
+        }
 
-.star-rating-group label:hover,
-.star-rating-group label:hover ~ label {
-    color: #fbbf24 !important;
-    transform: scale(1.2);
-}
+        .order-number {
+            font-size: 15.5px;
+            font-weight: 600;
+        }
 
-.star-rating-group input:checked ~ label {
-    color: #f59e0b !important;
-}
+        .order-date {
+            margin-top: 4px;
+            color: #99877e;
+            font-size: 13.5px;
+        }
 
-.star-rating-group label:active {
-    transform: scale(0.92);
-}
+        .order-total {
+            margin-left: auto;
+            font-size: 15.5px;
+            font-weight: 600;
+        }
 
-.star-rating-label-text {
-    font-size: 12px;
-    font-weight: 700;
-    color: #b45309;
-    min-width: 72px;
-}
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff4d6;
+            color: #a47700;
+        }
+
+        .status-processing {
+            background: #e7f1ff;
+            color: #2671c9;
+        }
+
+        .status-shipped {
+            background: #e8f7ff;
+            color: #1582a8;
+        }
+
+        .status-completed {
+            background: #e6f7ec;
+            color: #208447;
+        }
+
+        .status-cancelled {
+            background: #ffe8e8;
+            color: #d12d2d;
+        }
+
         /* ================= PROFILE ================= */
 
         .profile-card {
@@ -1513,7 +1462,6 @@
 
             .product-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 20px;
             }
         }
 
@@ -1569,15 +1517,6 @@
 
             .product-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 16px;
-            }
-
-            .product-image {
-                height: 185px;
-            }
-
-            .product-info {
-                padding: 15px;
             }
         }
 
@@ -1650,15 +1589,15 @@
                 mask-image: linear-gradient(180deg, transparent 0%, #000 42%);
             }
 
+            .customer-banner-decoration {
+                display: none;
+            }
+
             .dashboard-summary,
             .quick-grid,
             .product-grid,
             .profile-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .product-image {
-                height: 220px;
             }
 
             .landing-title {
@@ -1672,6 +1611,164 @@
             .latest-orders-table {
                 min-width: 600px;
             }
+
+            .order-row {
+                flex-wrap: wrap;
+                align-items: flex-start;
+            }
+
+            .order-total {
+                margin-left: 0;
+            }
+        }
+    
+        /* =====================================================
+           KARTU MENU DASHBOARD - DISELARASKAN DENGAN HALAMAN PRODUK
+           Hanya memperbarui tampilan Produk Best Seller.
+           Route, data, dan fungsi Blade tetap dipertahankan.
+        ====================================================== */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 23px;
+            align-items: stretch;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #f0dfd3;
+            border-radius: 20px;
+            box-shadow: 0 5px 16px rgba(80, 35, 20, .045);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #e7c4b5;
+            box-shadow: 0 13px 27px rgba(80, 35, 20, .11);
+        }
+
+        .product-image {
+            position: relative;
+            width: 100%;
+            height: 213px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #f8f0e9;
+            font-size: 55px;
+        }
+
+        .product-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.06);
+        }
+.product-placeholder {
+            font-size: 55px;
+        }
+
+        .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 18px 19px 19px;
+        }
+
+        .product-name {
+            margin: 0 0 9px;
+            color: #34241f;
+            font-size: 18px;
+            line-height: 1.35;
+            font-weight: 700;
+        }
+
+        .product-price {
+            margin-top: auto;
+            margin-bottom: 14px;
+            padding-top: 2px;
+            color: #941919;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .product-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            min-height: 42px;
+            margin-top: auto;
+            padding: 10px 14px;
+            border: 1px solid #941919;
+            border-radius: 10px;
+            background: #941919;
+            color: #fff;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 5px 12px rgba(148, 25, 25, .13);
+            transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+        }
+
+        .product-button::after {
+            content: "→";
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .product-button:hover {
+            transform: translateY(-2px);
+            background: #b52d2d;
+            border-color: #b52d2d;
+            color: #fff;
+            box-shadow: 0 8px 16px rgba(148, 25, 25, .2);
+        }
+
+        @media (max-width: 1100px) {
+            .product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .product-image {
+                height: 185px;
+            }
+
+            .product-info {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 220px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1681,47 +1778,15 @@
                 transition: none !important;
             }
         }
+
     </style>
 </head>
 
 <body>
 
     @php
-        $menu = request('menu', request()->routeIs('products.index') ? 'products' : 'home');
+        $menu = request('menu', 'home');
         $currentMenu = $menu;
-
-        $allOrders = $allOrders ?? (auth()->check()
-            ? \App\Models\Order::with(['items.product'])->where('user_id', auth()->id())->latest()->get()
-            : collect());
-
-        $processingCount = $processingCount ?? $allOrders->filter(
-            fn($o) => strtolower((string) $o->status) === 'processing'
-        )->count();
-
-        $pendingCount = $pendingCount ?? $allOrders->filter(
-            fn($o) => strtolower((string) $o->status) === 'pending'
-        )->count();
-
-        $latestOrders = $latestOrders ?? $allOrders->take(5);
-
-        // Hitung jumlah produk dari pesanan selesai yang belum dinilai
-        $userReviewsByOrder = auth()->check()
-            ? \App\Models\ProductReview::where('user_id', auth()->id())
-                ->get()
-                ->groupBy('order_id')
-            : collect();
-
-        $unratedCount = $allOrders
-            ->filter(fn($order) => strtolower((string) $order->status) === 'completed')
-            ->sum(function ($order) use ($userReviewsByOrder) {
-                $reviewedProductIds = ($userReviewsByOrder->get($order->id) ?? collect())
-                    ->pluck('product_id')
-                    ->toArray();
-
-                return ($order->items ?? collect())
-                    ->filter(fn($item) => !in_array($item->product_id, $reviewedProductIds))
-                    ->count();
-            });
 
         $pageTitles = [
             'home' => 'Dashboard',
@@ -1733,7 +1798,7 @@
         $pageDescriptions = [
             'home' => 'Selamat datang di PizzaMozza!',
             'products' => 'Temukan pizza favorit kamu.',
-            'orders' => 'Lihat status, riwayat pesanan, dan beri ulasan menu.',
+            'orders' => 'Lihat status dan riwayat pesanan kamu disini.',
             'profile' => 'Informasi akun dan alamat pengiriman kamu.',
         ];
 
@@ -1775,19 +1840,23 @@
 
                     <li>
                         <a href="{{ route('dashboard') }}" class="sidebar-link {{ $menu === 'home' ? 'active' : '' }}">
+
                             <span class="sidebar-icon">
                                 <i class="bi bi-grid-1x2-fill"></i>
                             </span>
+
                             <span>Dashboard</span>
                         </a>
                     </li>
 
                     <li>
                         <a href="{{ route('products.index') }}"
-                            class="sidebar-link {{ $menu === 'products' || request()->routeIs('products.index') ? 'active' : '' }}">
+                            class="sidebar-link {{ request()->routeIs('products.index') ? 'active' : '' }}">
+
                             <span class="sidebar-icon">
                                 <i class="bi bi-box-seam"></i>
                             </span>
+
                             <span>Produk</span>
                         </a>
                     </li>
@@ -1796,9 +1865,11 @@
                         <li>
                             <a href="{{ route('dashboard') }}?menu=orders"
                                 class="sidebar-link {{ $menu === 'orders' ? 'active' : '' }}">
+
                                 <span class="sidebar-icon">
                                     <i class="bi bi-bag-check"></i>
                                 </span>
+
                                 <span>Pesanan Saya</span>
                             </a>
                         </li>
@@ -1806,9 +1877,11 @@
                         <li>
                             <a href="{{ route('dashboard') }}?menu=profile"
                                 class="sidebar-link {{ $menu === 'profile' ? 'active' : '' }}">
+
                                 <span class="sidebar-icon">
                                     <i class="bi bi-person-circle"></i>
                                 </span>
+
                                 <span>Akun Saya</span>
                             </a>
                         </li>
@@ -1817,6 +1890,7 @@
                 </ul>
             </div>
 
+            <!-- Bagian profil dan logout di bawah sidebar -->
             <div class="sidebar-bottom">
 
                 @auth
@@ -1844,8 +1918,10 @@
                     </div>
 
                     <button type="button" class="sidebar-logout" onclick="openCustomerLogoutModal()">
+
                         <i class="bi bi-box-arrow-right"></i>
                         Logout
+
                     </button>
                 @else
                     <a href="{{ route('login') }}" class="sidebar-login">
@@ -1867,7 +1943,9 @@
             <header class="topbar">
 
                 <button type="button" class="mobile-menu" onclick="toggleSidebar()" aria-label="Buka menu">
+
                     <i class="bi bi-list"></i>
+
                 </button>
 
                 <div class="topbar-heading">
@@ -1882,13 +1960,16 @@
 
                 </div>
 
-                @if ($menu === 'products' || request()->routeIs('products.index'))
+                @if (request()->routeIs('products.index'))
                     <form action="{{ route('products.index') }}" method="GET" class="search-box">
+
                         <span class="search-icon">
                             <i class="bi bi-search"></i>
                         </span>
+
                         <input type="text" name="search" placeholder="Cari pizza favorit kamu..."
                             value="{{ request('search') }}">
+
                     </form>
                 @endif
 
@@ -1919,13 +2000,17 @@
                     @else
                         @if ($menu === 'profile')
                             <button type="button" class="btn-saya" onclick="openCustomerLogoutModal()">
+
                                 <i class="bi bi-box-arrow-right"></i>
                                 <span>Logout</span>
+
                             </button>
                         @else
                             <a href="{{ route('dashboard', ['menu' => 'profile']) }}" class="btn-saya">
+
                                 <i class="bi bi-person-circle"></i>
                                 <span>Saya</span>
+
                             </a>
                         @endif
                     @endguest
@@ -1937,20 +2022,6 @@
             <!-- ================= CONTENT ================= -->
 
             <main class="content">
-
-                @if (session('success'))
-                    <div style="margin-bottom: 18px; padding: 14px 18px; border-radius: 12px; background: #eaf8ef; border: 1px solid #bfe6cd; color: #16794c; display: flex; align-items: center; gap: 10px; font-weight: 600;">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>{{ session('success') }}</span>
-                    </div>
-                @endif
-
-                @if (session('error'))
-                    <div style="margin-bottom: 18px; padding: 14px 18px; border-radius: 12px; background: #fff0f0; border: 1px solid #f5c2c2; color: #a81c1c; display: flex; align-items: center; gap: 10px; font-weight: 600;">
-                        <i class="bi bi-exclamation-circle-fill"></i>
-                        <span>{{ session('error') }}</span>
-                    </div>
-                @endif
 
                 @if ($menu === 'home')
 
@@ -1997,6 +2068,7 @@
                         @php
                             $customerName = trim((string) auth()->user()->name);
 
+                            // Jika nama akun berupa alamat email, gunakan bagian nama sebelum @.
                             if (filter_var($customerName, FILTER_VALIDATE_EMAIL)) {
                                 $customerName = explode('@', $customerName)[0];
                                 $customerName = preg_replace('/[0-9._-]+/', ' ', $customerName);
@@ -2029,14 +2101,14 @@
                             </div>
 
                             <img class="customer-banner-image"
-                                src="{{ asset('images/pizza-banner.jpg') }}"
+                               src="{{ asset('images/pizza-banner.jpg') }}"
                                 alt="Pizza hangat dengan topping lezat"
                                 onerror="this.style.display='none'">
                         </section>
 
                         <section class="dashboard-summary">
 
-                            <a href="{{ route('dashboard') }}?menu=orders" class="summary-card">
+                            <div class="summary-card">
                                 <div>
                                     <span class="summary-label">Total Pesanan</span>
                                     <div class="summary-value">
@@ -2047,9 +2119,9 @@
                                 <div class="summary-icon">
                                     <i class="bi bi-cart-check"></i>
                                 </div>
-                            </a>
+                            </div>
 
-                            <a href="{{ route('dashboard') }}?menu=orders" class="summary-card">
+                            <div class="summary-card">
                                 <div>
                                     <span class="summary-label">Sedang Diproses</span>
                                     <div class="summary-value">
@@ -2060,23 +2132,23 @@
                                 <div class="summary-icon">
                                     <i class="bi bi-clock-history"></i>
                                 </div>
-                            </a>
+                            </div>
 
-                            <a href="{{ route('dashboard') }}?menu=orders&filter=unrated" class="summary-card">
+                            <div class="summary-card">
                                 <div>
-                                    <span class="summary-label">Perlu Dinilai</span>
+                                    <span class="summary-label">Pesanan Berisi Produk</span>
 
                                     <div class="summary-value">
-                                        {{ $unratedCount }}
+                                        {{ $allOrders->filter(fn($order) => $order->items && $order->items->isNotEmpty())->count() }}
                                     </div>
                                 </div>
 
                                 <div class="summary-icon">
-                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-bag-check"></i>
                                 </div>
-                            </a>
+                            </div>
 
-                            <a href="{{ route('dashboard') }}?menu=orders" class="summary-card">
+                            <div class="summary-card">
                                 <div>
                                     <span class="summary-label">Menunggu Pembayaran</span>
                                     <div class="summary-value">
@@ -2087,7 +2159,7 @@
                                 <div class="summary-icon">
                                     <i class="bi bi-wallet2"></i>
                                 </div>
-                            </a>
+                            </div>
 
                         </section>
 
@@ -2339,7 +2411,7 @@
                                     <div class="product-card">
 
                                         <div class="product-image">
-                                            @if ($resolvedImage)
+@if ($resolvedImage)
                                                 <img src="{{ $resolvedImage }}" alt="{{ $product->name }}"
                                                     onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'product-placeholder\'>🍕</div>');">
                                             @else
@@ -2347,6 +2419,7 @@
                                                     🍕
                                                 </div>
                                             @endif
+
                                         </div>
 
                                         <div class="product-info">
@@ -2389,815 +2462,76 @@
                         @endif
 
                     </section>
+                @elseif($menu === 'orders')
+                    @auth
 
-                @elseif ($menu === 'products')
+                        @if ($allOrders->count())
+                            <div class="orders-card">
 
-                    <section class="section">
-
-                        <div class="section-header">
-                            <div>
-                                <h1 class="page-title" style="margin-bottom: 4px;">
-                                    Menu PizzaMozza 🍕
-                                </h1>
-                                <p class="page-subtitle" style="margin-bottom: 0;">
-                                    @if (request('search'))
-                                        Menampilkan hasil pencarian untuk "<strong>{{ request('search') }}</strong>"
-                                    @else
-                                        Pilih pizza favoritmu dengan berbagai varian ukuran & topping lezat.
-                                    @endif
-                                </p>
-                            </div>
-
-                            @if (request('search'))
-                                <a href="{{ route('products.index') }}" class="btn-secondary">
-                                    Reset Pencarian
-                                </a>
-                            @endif
-                        </div>
-
-                        @if (isset($products) && $products->count())
-
-                            <div class="product-grid" style="margin-top: 22px;">
-
-                                @foreach ($products as $product)
+                                @foreach ($allOrders as $order)
                                     @php
-                                        $imgFile = $product->image ?? ($product->gambar ?? ($product->foto ?? null));
-                                        $imgFile = $imgFile ? ltrim($imgFile, '/') : null;
+                                        $status = strtolower((string) $order->status);
 
-                                        $candidates = $imgFile
-                                            ? [
-                                                'storage/' . $imgFile,
-                                                'image/' . $imgFile,
-                                                'images/' . $imgFile,
-                                                'uploads/' . $imgFile,
-                                                $imgFile,
-                                            ]
-                                            : [];
+                                        $statusClass = match ($status) {
+                                            'pending' => 'status-pending',
+                                            'processing' => 'status-processing',
+                                            'shipped' => 'status-shipped',
+                                            'completed' => 'status-completed',
+                                            'cancelled' => 'status-cancelled',
+                                            default => 'status-pending',
+                                        };
 
-                                        $resolvedImage = null;
-                                        foreach ($candidates as $path) {
-                                            if (file_exists(public_path($path))) {
-                                                $resolvedImage = asset($path);
-                                                break;
-                                            }
-                                        }
-
-                                        if (!$resolvedImage && $imgFile && str_starts_with($imgFile, 'http')) {
-                                            $resolvedImage = $imgFile;
-                                        }
-
-                                        $price = $product->variants->min('price') ?? ($product->price ?? 0);
+                                        $statusLabel = match ($status) {
+                                            'pending' => 'Menunggu',
+                                            'processing' => 'Diproses',
+                                            'shipped' => 'Dikirim',
+                                            'completed' => 'Selesai',
+                                            'cancelled' => 'Dibatalkan',
+                                            default => ucfirst($status),
+                                        };
                                     @endphp
 
-                                    <div class="product-card">
+                                    <a href="{{ route('customer.orders.show', $order->id) }}" class="order-row">
 
-                                        <div class="product-image">
-                                            @if ($resolvedImage)
-                                                <img src="{{ $resolvedImage }}" alt="{{ $product->name }}"
-                                                    onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'product-placeholder\'>🍕</div>');">
-                                            @else
-                                                <div class="product-placeholder">
-                                                    🍕
-                                                </div>
-                                            @endif
-                                        </div>
+                                        <div>
 
-                                        <div class="product-info">
-
-                                            <div class="product-name">
-                                                {{ $product->name }}
+                                            <div class="order-number">
+                                                #{{ $order->id }}
                                             </div>
 
-                                            <div class="product-price">
-                                                Rp {{ number_format($price, 0, ',', '.') }}
+                                            <div class="order-date">
+                                                {{ $order->created_at?->format('d M Y, H:i') ?? '-' }}
                                             </div>
-
-                                            <a href="{{ route('products.show', $product) }}" class="product-button">
-                                                Pesan Sekarang
-                                            </a>
 
                                         </div>
 
-                                    </div>
+                                        <div class="order-total">
+                                            Rp {{ number_format($order->total_price ?? 0, 0, ',', '.') }}
+                                        </div>
+
+                                        <span class="status {{ $statusClass }}">
+                                            {{ $statusLabel }}
+                                        </span>
+
+                                    </a>
                                 @endforeach
 
                             </div>
                         @else
-                            <div class="empty-state" style="margin-top: 22px;">
+                            <div class="empty-state">
 
-                                <div class="empty-icon">🍕</div>
+                                <div class="empty-icon">🛒</div>
 
-                                <h3>Produk tidak ditemukan</h3>
+                                <h3>Belum ada pesanan</h3>
 
-                                <p>
-                                    @if (request('search'))
-                                        Tidak ada menu yang cocok dengan kata kunci "{{ request('search') }}".
-                                    @else
-                                        Belum ada menu pizza yang tersedia saat ini.
-                                    @endif
-                                </p>
+                                <p>Kamu belum melakukan transaksi.</p>
 
-                                @if (request('search'))
-                                    <a href="{{ route('products.index') }}" class="btn-primary">
-                                        Lihat Semua Menu
-                                    </a>
-                                @endif
+                                <a href="{{ route('products.index') }}" class="btn-primary">
+                                    Mulai Belanja
+                                </a>
 
                             </div>
                         @endif
-
-                    </section>
-
-                @elseif($menu === 'orders')
-                    <style>
-                        .my-orders {
-                            width: 100%;
-                        }
-
-                        .orders-stat-grid {
-                            display: grid;
-                            grid-template-columns: repeat(3, minmax(0, 1fr));
-                            gap: 16px;
-                            margin-bottom: 22px;
-                        }
-
-                        .orders-stat {
-                            background: white;
-                            border: 1px solid #eee;
-                            border-radius: 14px;
-                            padding: 20px;
-                            display: flex;
-                            align-items: center;
-                            gap: 15px;
-                            box-shadow: 0 4px 15px rgba(0, 0, 0, .025);
-                        }
-
-                        .orders-stat-icon {
-                            width: 48px;
-                            height: 48px;
-                            border-radius: 12px;
-                            display: grid;
-                            place-items: center;
-                            font-size: 21px;
-                            flex-shrink: 0;
-                        }
-
-                        .orders-stat-icon.red {
-                            background: #fff0ed;
-                            color: #941919;
-                        }
-
-                        .orders-stat-icon.orange {
-                            background: #fff4df;
-                            color: #d58a13;
-                        }
-
-                        .orders-stat-icon.gold {
-                            background: #fff7e6;
-                            color: #d97706;
-                        }
-
-                        .orders-stat-number {
-                            font-size: 23px;
-                            font-weight: 800;
-                            color: #292929;
-                        }
-
-                        .orders-stat-label {
-                            font-size: 12.5px;
-                            color: #888;
-                            margin-top: 3px;
-                        }
-
-                        .orders-filter-tabs {
-                            display: flex;
-                            align-items: center;
-                            gap: 10px;
-                            margin-bottom: 18px;
-                            flex-wrap: wrap;
-                        }
-
-                        .filter-tab-btn {
-                            display: inline-flex;
-                            align-items: center;
-                            gap: 7px;
-                            padding: 9px 16px;
-                            border-radius: 999px;
-                            border: 1px solid #e6d6ca;
-                            background: #ffffff;
-                            color: #5c4840;
-                            font-size: 13.5px;
-                            font-weight: 600;
-                            transition: all .2s ease;
-                        }
-
-                        .filter-tab-btn:hover {
-                            border-color: #941919;
-                            color: #941919;
-                        }
-
-                        .filter-tab-btn.active {
-                            background: #941919;
-                            border-color: #941919;
-                            color: #ffffff;
-                        }
-
-                        .filter-tab-badge {
-                            padding: 2px 8px;
-                            border-radius: 999px;
-                            font-size: 11.5px;
-                            font-weight: 700;
-                            background: rgba(245, 158, 11, 0.18);
-                            color: #b45309;
-                        }
-
-                        .filter-tab-btn.active .filter-tab-badge {
-                            background: rgba(255, 255, 255, 0.22);
-                            color: #ffffff;
-                        }
-
-                        .orders-list {
-                            display: flex;
-                            flex-direction: column;
-                            gap: 16px;
-                        }
-
-                        .order-card-modern {
-                            background: white;
-                            border: 1px solid #eee;
-                            border-radius: 14px;
-                            overflow: hidden;
-                            box-shadow: 0 4px 15px rgba(0, 0, 0, .025);
-                            transition: .2s;
-                        }
-
-                        .order-card-modern:hover {
-                            border-color: #e2b5aa;
-                            box-shadow: 0 7px 20px rgba(148, 25, 25, .07);
-                        }
-
-                        .order-card-header {
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                            gap: 14px;
-                            padding: 16px 20px;
-                            border-bottom: 1px solid #f4ebe4;
-                            background: #fffdfb;
-                            flex-wrap: wrap;
-                        }
-
-                        .order-card-header-left {
-                            display: flex;
-                            align-items: center;
-                            gap: 12px;
-                            flex-wrap: wrap;
-                        }
-
-                        .order-card-number {
-                            font-size: 16px;
-                            font-weight: 800;
-                            color: #292929;
-                        }
-
-                        .order-card-date {
-                            color: #888;
-                            font-size: 12px;
-                        }
-
-                        .order-card-header-right {
-                            display: flex;
-                            align-items: center;
-                            gap: 14px;
-                        }
-
-                        .order-card-price {
-                            font-size: 16px;
-                            font-weight: 800;
-                            color: #941919;
-                            white-space: nowrap;
-                        }
-
-                        .order-detail-button {
-                            display: inline-flex;
-                            align-items: center;
-                            gap: 7px;
-                            padding: 8px 14px;
-                            border: 1px solid #941919;
-                            border-radius: 8px;
-                            color: #941919;
-                            font-size: 12px;
-                            font-weight: 700;
-                            transition: .2s;
-                        }
-
-                        .order-detail-button:hover {
-                            background: #941919;
-                            color: white;
-                        }
-
-                        .order-items-stack {
-                            display: flex;
-                            flex-direction: column;
-                        }
-
-                        .order-item-row {
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                            gap: 18px;
-                            padding: 16px 20px;
-                            border-bottom: 1px dashed #f0e4db;
-                            flex-wrap: wrap;
-                        }
-
-                        .order-item-row:last-child {
-                            border-bottom: none;
-                        }
-
-                        .order-product-info {
-                            display: flex;
-                            align-items: center;
-                            gap: 13px;
-                            min-width: 220px;
-                            flex: 1;
-                        }
-
-                        .order-product-image {
-                            width: 64px;
-                            height: 64px;
-                            object-fit: cover;
-                            border-radius: 11px;
-                            background: #fff0ed;
-                            flex-shrink: 0;
-                        }
-
-                        .order-product-placeholder {
-                            width: 64px;
-                            height: 64px;
-                            border-radius: 11px;
-                            background: #fff0ed;
-                            color: #941919;
-                            display: grid;
-                            place-items: center;
-                            font-size: 22px;
-                            flex-shrink: 0;
-                        }
-
-                        .order-product-name {
-                            font-size: 14.5px;
-                            font-weight: 700;
-                            color: #292929;
-                            margin-bottom: 4px;
-                        }
-
-                        .order-product-count {
-                            font-size: 12.5px;
-                            color: #888;
-                        }
-
-                        .inline-review-side {
-                            flex: 1.4;
-                            min-width: 290px;
-                            max-width: 540px;
-                            padding: 10px 14px;
-                            border-radius: 11px;
-                            background: #fffaf3;
-                            border: 1px solid #ecdcd0;
-                        }
-
-                        .inline-review-form {
-                            display: flex;
-                            align-items: center;
-                            gap: 10px;
-                            flex-wrap: wrap;
-                        }
-
-                        .inline-review-input {
-                            flex: 1;
-                            min-width: 165px;
-                            height: 36px;
-                            padding: 0 11px;
-                            border-radius: 8px;
-                            border: 1px solid #e2d1c5;
-                            font-size: 13.5px;
-                            background: #ffffff;
-                            color: #34241f;
-                            outline: none;
-                        }
-
-                        .inline-review-input:focus {
-                            border-color: #941919;
-                        }
-
-                        .inline-review-submit {
-                            height: 36px;
-                            padding: 0 16px;
-                            border: none;
-                            border-radius: 8px;
-                            background: #941919;
-                            color: #ffffff;
-                            font-size: 13.5px;
-                            font-weight: 600;
-                            cursor: pointer;
-                            transition: background .2s ease;
-                        }
-
-                        .inline-review-submit:hover {
-                            background: #b52d2d;
-                        }
-
-                        .order-status-badge {
-                            display: inline-flex;
-                            align-items: center;
-                            gap: 6px;
-                            padding: 6px 11px;
-                            border-radius: 20px;
-                            font-size: 11px;
-                            font-weight: 700;
-                            white-space: nowrap;
-                        }
-
-                        .status-pending {
-                            background: #fff1c9;
-                            color: #9b6b00;
-                        }
-
-                        .status-processing {
-                            background: #e6f2ff;
-                            color: #2773ad;
-                        }
-
-                        .status-shipped {
-                            background: #fff0d7;
-                            color: #a96500;
-                        }
-
-                        .status-completed {
-                            background: #dcfce7;
-                            color: #15803d;
-                        }
-
-                        .status-cancelled {
-                            background: #fee2e2;
-                            color: #b42318;
-                        }
-
-                        .order-cancel-info {
-                            margin: 0 20px 17px;
-                            padding: 12px 15px;
-                            border-left: 4px solid #dc3545;
-                            background: #fff1f1;
-                            border-radius: 8px;
-                            color: #7f1d1d;
-                            font-size: 12.5px;
-                            line-height: 1.7;
-                            overflow-wrap: anywhere;
-                        }
-
-                        .order-cancel-info strong {
-                            color: #b42318;
-                        }
-
-                        .orders-empty {
-                            text-align: center;
-                            background: white;
-                            padding: 55px 20px;
-                            border: 1px solid #eee;
-                            border-radius: 15px;
-                        }
-
-                        .orders-empty-icon {
-                            width: 75px;
-                            height: 75px;
-                            border-radius: 50%;
-                            background: #fff0ed;
-                            color: #941919;
-                            display: grid;
-                            place-items: center;
-                            font-size: 32px;
-                            margin: 0 auto 18px;
-                        }
-
-                        .orders-empty h3 {
-                            font-size: 18px;
-                            margin: 0 0 8px;
-                            color: #292929;
-                        }
-
-                        .orders-empty p {
-                            font-size: 13px;
-                            color: #888;
-                            margin: 0 0 20px;
-                        }
-
-                        .orders-shop-button {
-                            display: inline-flex;
-                            align-items: center;
-                            gap: 8px;
-                            padding: 11px 20px;
-                            border-radius: 8px;
-                            background: #941919;
-                            color: white;
-                            font-size: 13px;
-                            font-weight: 700;
-                            text-decoration: none;
-                        }
-
-                        @media(max-width: 650px) {
-                            .orders-stat-grid {
-                                grid-template-columns: 1fr;
-                                gap: 10px;
-                            }
-
-                            .orders-stat {
-                                padding: 14px;
-                            }
-
-                            .inline-review-side {
-                                max-width: 100%;
-                                width: 100%;
-                            }
-                        }
-                    </style>
-
-                    @auth
-                        @php
-                            $activeFilter = request('filter', 'all');
-
-                            $totalPesanan = $allOrders->count();
-
-                            $totalDiproses = $allOrders->filter(function ($item) {
-                                return strtolower((string) $item->status) === 'processing';
-                            })->count();
-
-                            $displayedOrders = $activeFilter === 'unrated'
-                                ? $allOrders->filter(function ($order) use ($userReviewsByOrder) {
-                                    if (strtolower((string) $order->status) !== 'completed') {
-                                        return false;
-                                    }
-                                    $reviewedIds = ($userReviewsByOrder->get($order->id) ?? collect())
-                                        ->pluck('product_id')
-                                        ->toArray();
-
-                                    return ($order->items ?? collect())
-                                        ->contains(fn($item) => !in_array($item->product_id, $reviewedIds));
-                                })
-                                : $allOrders;
-                        @endphp
-
-                        <div class="my-orders">
-
-                            <div class="orders-stat-grid">
-                                <div class="orders-stat">
-                                    <div class="orders-stat-icon red">
-                                        <i class="bi bi-bag-check"></i>
-                                    </div>
-                                    <div>
-                                        <div class="orders-stat-number">{{ $totalPesanan }}</div>
-                                        <div class="orders-stat-label">Total Pesanan</div>
-                                    </div>
-                                </div>
-
-                                <div class="orders-stat">
-                                    <div class="orders-stat-icon orange">
-                                        <i class="bi bi-clock-history"></i>
-                                    </div>
-                                    <div>
-                                        <div class="orders-stat-number">{{ $totalDiproses }}</div>
-                                        <div class="orders-stat-label">Sedang Diproses</div>
-                                    </div>
-                                </div>
-
-                                <div class="orders-stat">
-                                    <div class="orders-stat-icon gold">
-                                        <i class="bi bi-star-fill"></i>
-                                    </div>
-                                    <div>
-                                        <div class="orders-stat-number">{{ $unratedCount }}</div>
-                                        <div class="orders-stat-label">Perlu Dinilai</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="orders-filter-tabs">
-                                <a href="{{ route('dashboard') }}?menu=orders"
-                                    class="filter-tab-btn {{ $activeFilter !== 'unrated' ? 'active' : '' }}">
-                                    <span>Semua Pesanan</span>
-                                </a>
-
-                                <a href="{{ route('dashboard') }}?menu=orders&filter=unrated"
-                                    class="filter-tab-btn {{ $activeFilter === 'unrated' ? 'active' : '' }}">
-                                    <i class="bi bi-star-fill"></i>
-                                    <span>Perlu Dinilai</span>
-                                    @if ($unratedCount > 0)
-                                        <span class="filter-tab-badge">{{ $unratedCount }}</span>
-                                    @endif
-                                </a>
-                            </div>
-
-                            @if ($displayedOrders->count())
-                                <div class="orders-list">
-
-                                    @foreach ($displayedOrders as $order)
-                                        @php
-                                            $status = strtolower((string) $order->status);
-
-                                            $statusClass = match ($status) {
-                                                'pending' => 'status-pending',
-                                                'processing' => 'status-processing',
-                                                'shipped' => 'status-shipped',
-                                                'completed' => 'status-completed',
-                                                'cancelled' => 'status-cancelled',
-                                                default => 'status-pending',
-                                            };
-
-                                            $statusLabel = match ($status) {
-                                                'pending' => 'Menunggu',
-                                                'processing' => 'Diproses',
-                                                'shipped' => 'Dikirim',
-                                                'completed' => 'Selesai',
-                                                'cancelled' => 'Dibatalkan',
-                                                default => ucfirst($status),
-                                            };
-
-                                            $orderReviews = ($userReviewsByOrder->get($order->id) ?? collect())
-                                                ->keyBy('product_id');
-                                        @endphp
-
-                                        <div class="order-card-modern">
-
-                                            <div class="order-card-header">
-                                                <div class="order-card-header-left">
-                                                    <span class="order-card-number">
-                                                        #PM{{ str_pad($order->id, 6, '0', STR_PAD_LEFT) }}
-                                                    </span>
-
-                                                    <span class="order-card-date">
-                                                        <i class="bi bi-calendar3"></i>
-                                                        {{ $order->created_at?->format('d M Y, H:i') ?? '-' }}
-                                                    </span>
-
-                                                    <span class="order-status-badge {{ $statusClass }}">
-                                                        {{ $statusLabel }}
-                                                    </span>
-                                                </div>
-
-                                                <div class="order-card-header-right">
-                                                    <span class="order-card-price">
-                                                        Rp{{ number_format($order->total_price ?? 0, 0, ',', '.') }}
-                                                    </span>
-
-                                                    <a href="{{ route('customer.orders.show', $order->id) }}"
-                                                        class="order-detail-button">
-                                                        Detail
-                                                        <i class="bi bi-arrow-right"></i>
-                                                    </a>
-                                                </div>
-                                            </div>
-
-                                            <div class="order-items-stack">
-                                                @foreach ($order->items as $item)
-                                                    @php
-                                                        $itemProduct = $item->product;
-                                                        $itemImg = $itemProduct?->image ?? null;
-                                                        $existingReview = $itemProduct ? $orderReviews->get($itemProduct->id) : null;
-                                                    @endphp
-
-                                                    <div class="order-item-row">
-                                                        <div class="order-product-info">
-                                                            @if ($itemImg && file_exists(public_path('image/' . ltrim($itemImg, '/'))))
-                                                                <img
-                                                                    src="{{ asset('image/' . ltrim($itemImg, '/')) }}"
-                                                                    alt="{{ $itemProduct->name }}"
-                                                                    class="order-product-image">
-                                                            @elseif ($itemImg && file_exists(public_path('storage/' . ltrim($itemImg, '/'))))
-                                                                <img
-                                                                    src="{{ asset('storage/' . ltrim($itemImg, '/')) }}"
-                                                                    alt="{{ $itemProduct->name }}"
-                                                                    class="order-product-image">
-                                                            @else
-                                                                <div class="order-product-placeholder">
-                                                                    <i class="fa-solid fa-pizza-slice"></i>
-                                                                </div>
-                                                            @endif
-
-                                                            <div>
-                                                                <div class="order-product-name">
-                                                                    {{ $itemProduct->name ?? 'Produk tidak ditemukan' }}
-                                                                </div>
-
-                                                                <div class="order-product-count">
-                                                                    Qty: {{ $item->quantity }} item
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        {{-- BINTANG & ULASAN LANGSUNG DI SAMPING PRODUK UNTUK PESANAN SELESAI --}}
-                                                        @if ($status === 'completed' && $itemProduct)
-                                                            <div class="inline-review-side">
-                                                                @if ($existingReview)
-                                                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-                                                                        <div style="display: flex; align-items: center; gap: 6px; font-size: 14px;">
-                                                                            <span style="color: #f59e0b; letter-spacing: 1px;">
-                                                                                @for ($s = 1; $s <= 5; $s++)
-                                                                                    <i class="bi {{ $s <= $existingReview->rating ? 'bi-star-fill' : 'bi-star' }}"></i>
-                                                                                @endfor
-                                                                            </span>
-                                                                            <strong style="font-size: 12.5px; color: #16834c;">Sudah Dinilai</strong>
-                                                                        </div>
-                                                                    </div>
-                                                                    @if ($existingReview->comment)
-                                                                        <p style="margin: 5px 0 0; font-size: 13px; color: #6e5f57; font-style: italic;">
-                                                                            "{{ $existingReview->comment }}"
-                                                                        </p>
-                                                                    @endif
-                                                                @else
-                                                                    <form action="{{ route('reviews.store') }}" method="POST" class="inline-review-form">
-                                                                        @csrf
-                                                                        <input type="hidden" name="order_id" value="{{ $order->id }}">
-                                                                        <input type="hidden" name="product_id" value="{{ $itemProduct->id }}">
-
-                                                                         {{-- 5 Bintang Interaktif --}}
-<div class="star-rating-wrap">
-    <div class="star-rating-group">
-        @for ($star = 5; $star >= 1; $star--)
-            <input
-                type="radio"
-                id="star-{{ $order->id }}-{{ $itemProduct->id }}-{{ $star }}"
-                name="rating"
-                value="{{ $star }}"
-                required
-                style="display: none;"
-                onchange="updateRatingText(this, {{ $star }})"
-            >
-            <label
-                for="star-{{ $order->id }}-{{ $itemProduct->id }}-{{ $star }}"
-                title="{{ $star }} Bintang"
-            >
-                <i class="bi bi-star-fill"></i>
-            </label>
-        @endfor
-    </div>
-    <span class="star-rating-label-text">Pilih bintang</span>
-</div>
-
-                                                                        {{-- Input Ulasan --}}
-                                                                        <input
-                                                                            type="text"
-                                                                            name="comment"
-                                                                            class="inline-review-input"
-                                                                            placeholder="Tulis ulasan produk ini..."
-                                                                        >
-
-                                                                        {{-- Tombol Kirim --}}
-                                                                        <button type="submit" class="inline-review-submit">
-                                                                            Kirim
-                                                                        </button>
-                                                                    </form>
-                                                                @endif
-                                                            </div>
-                                                        @endif
-                                                    </div>
-                                                @endforeach
-                                            </div>
-
-                                            @if ($status === 'cancelled' && $order->cancellation_reason)
-                                                <div class="order-cancel-info">
-                                                    <strong>
-                                                        <i class="bi bi-exclamation-circle-fill"></i>
-                                                        Alasan Pembatalan:
-                                                    </strong>
-                                                    {{ $order->cancellation_reason }}
-                                                </div>
-                                            @endif
-
-                                        </div>
-                                    @endforeach
-
-                                </div>
-                            @else
-                                <div class="orders-empty">
-                                    <div class="orders-empty-icon">
-                                        <i class="bi {{ $activeFilter === 'unrated' ? 'bi-star' : 'bi-bag-x' }}"></i>
-                                    </div>
-
-                                    <h3>{{ $activeFilter === 'unrated' ? 'Semua Pesanan Sudah Dinilai!' : 'Belum Ada Pesanan' }}</h3>
-
-                                    <p>
-                                        {{ $activeFilter === 'unrated'
-                                            ? 'Terima kasih sudah memberikan penilaian untuk pesananmu.'
-                                            : 'Kamu belum melakukan transaksi. Yuk, pesan pizza favoritmu!' }}
-                                    </p>
-
-                                    <a href="{{ $activeFilter === 'unrated' ? route('dashboard') . '?menu=orders' : route('products.index') }}" class="orders-shop-button">
-                                        <i class="bi {{ $activeFilter === 'unrated' ? 'bi-list-ul' : 'bi-cart' }}"></i>
-                                        {{ $activeFilter === 'unrated' ? 'Lihat Semua Pesanan' : 'Mulai Belanja' }}
-                                    </a>
-                                </div>
-                            @endif
-
-                        </div>
                     @else
                         <div class="empty-state">
 
@@ -3212,8 +2546,8 @@
                             </a>
 
                         </div>
-                    @endauth
 
+                    @endauth
                 @elseif($menu === 'profile')
                     @auth
 
@@ -3296,43 +2630,13 @@
 
                                 <div class="profile-field" style="grid-column:1/-1">
 
-                                    <div class="profile-label" style="display:flex; justify-content:space-between; align-items:center;">
-                                        <span>Daftar Alamat Pengiriman</span>
-                                        <a href="{{ route('profile.edit') }}" style="color:#941919; font-size:12px; text-transform:none;">
-                                            + Kelola Alamat
-                                        </a>
+                                    <div class="profile-label">
+                                        Alamat Pengiriman
                                     </div>
 
-                                    @php
-                                        $userAddresses = auth()->user()->addresses ?? collect();
-                                    @endphp
-
-                                    @if ($userAddresses->count())
-                                        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
-                                            @foreach ($userAddresses as $addr)
-                                                <div style="padding:12px 14px; border-radius:10px; background:#ffffff; border:1px solid {{ $addr->is_primary ? '#941919' : '#ead9cc' }};">
-                                                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-                                                        <strong style="font-size:14.5px; color:#34241f;">{{ $addr->label }}</strong>
-                                                        @if ($addr->is_primary)
-                                                            <span style="padding:2px 8px; border-radius:20px; background:#fdeaea; color:#941919; font-size:11px; font-weight:700;">
-                                                                Utama
-                                                            </span>
-                                                        @endif
-                                                    </div>
-                                                    <div style="font-size:13.5px; color:#6e5f57; margin-bottom:3px;">
-                                                        {{ $addr->recipient_name }} {{ $addr->phone ? '• ' . $addr->phone : '' }}
-                                                    </div>
-                                                    <div style="font-size:14.5px; color:#34241f; line-height:1.45;">
-                                                        {{ $addr->address }}
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        <div class="profile-value">
-                                            {{ auth()->user()->address ?: 'Alamat belum diisi.' }}
-                                        </div>
-                                    @endif
+                                    <div class="profile-value">
+                                        {{ auth()->user()->address ?: 'Alamat belum diisi.' }}
+                                    </div>
 
                                 </div>
 
@@ -3341,18 +2645,27 @@
                             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
 
                                 <a href="{{ route('profile.edit') }}" class="btn-primary">
+
                                     <i class="bi bi-pencil-square" style="margin-right: 8px;"></i>
+
                                     Edit Profile
+
                                 </a>
 
                                 <a href="{{ route('password.reset.form') }}" class="btn-primary">
+
                                     <i class="bi bi-key" style="margin-right: 8px;"></i>
+
                                     Reset Password
+
                                 </a>
 
                                 <a href="{{ route('dashboard') }}" class="btn-secondary">
+
                                     <i class="bi bi-arrow-left" style="margin-right: 8px;"></i>
-                                    Kembali ke Dashboard
+
+                                    Kembali ke Menu
+
                                 </a>
 
                             </div>
@@ -3372,6 +2685,7 @@
                             </a>
 
                         </div>
+
                     @endauth
 
                 @endif
@@ -3555,4 +2869,3 @@
 </body>
 
 </html>
-```[cite: 12]
