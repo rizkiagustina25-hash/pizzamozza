@@ -538,7 +538,7 @@
                         <span>1. Keranjang</span>
                     </div>
 
-                    <div class="h-0.5 flex-1 min-w-6 bg-[#bfe6cd]"></div>
+                    <div class="h-0.5 flex-1 min-w-[24px] bg-[#bfe6cd]"></div>
 
                     <div class="flex items-center gap-2.5 text-sm font-bold text-[#941919] shrink-0">
                         <span class="w-7 h-7 rounded-full bg-[#941919] text-white flex items-center justify-center text-xs shadow-xs">
@@ -547,7 +547,7 @@
                         <span>2. Checkout & Pengiriman</span>
                     </div>
 
-                    <div class="h-0.5 flex-1 min-w-6 bg-[#efe2d7]"></div>
+                    <div class="h-0.5 flex-1 min-w-[24px] bg-[#efe2d7]"></div>
 
                     <div class="flex items-center gap-2.5 text-sm font-semibold text-[#9a877d] shrink-0">
                         <span class="w-7 h-7 rounded-full bg-[#f5ebe3] text-[#8b776d] flex items-center justify-center text-xs">
@@ -696,7 +696,7 @@
 
                                 <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#fffdfb] border border-[#f1e3d8] hover:border-[#e2cfc1] transition">
                                     {{-- Thumbnail --}}
-                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-linear-to-br from-[#fff5ec] to-[#fde8dc] border border-[#f0e0d3] shrink-0 overflow-hidden flex items-center justify-center text-3xl">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#fff5ec] to-[#fde8dc] border border-[#f0e0d3] shrink-0 overflow-hidden flex items-center justify-center text-3xl">
                                         @if ($itemImgUrl)
                                             <img src="{{ $itemImgUrl }}" alt="{{ $itemName }}"
                                                  class="w-full h-full object-cover"
@@ -872,7 +872,7 @@
                         </div>
 
                         {{-- RINCIAN TOTAL --}}
-                        <div class="rounded-2xl bg-linear-to-br from-[#fff7f0] to-[#ffede0] border border-[#f1dccb] p-5 mb-5">
+                        <div class="rounded-2xl bg-gradient-to-br from-[#fff7f0] to-[#ffede0] border border-[#f1dccb] p-5 mb-5">
                             <div class="space-y-2.5 text-sm">
                                 <div class="flex items-center justify-between text-[#6b584f]">
                                     <span>Total Produk</span>

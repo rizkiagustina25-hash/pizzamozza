@@ -340,6 +340,104 @@
                 margin-left: 0;
             }
         }
+        .logout-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(35, 15, 15, .55);
+        }
+
+        .logout-modal.show {
+            display: flex;
+        }
+
+        .logout-dialog {
+            width: 100%;
+            max-width: 380px;
+            padding: 30px 25px;
+            text-align: center;
+            background: #fffaf3;
+            border: 1px solid #f0e1d5;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+            animation: popupFadeIn .2s ease;
+        }
+
+        .logout-modal-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f8e5e2;
+            color: #941919;
+            font-size: 28px;
+        }
+
+        .logout-dialog h3 {
+            margin-bottom: 10px;
+            color: #34241f;
+            font-size: 21px;
+        }
+
+        .logout-dialog p {
+            margin-bottom: 24px;
+            color: #81716a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .logout-modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .logout-modal-actions button {
+            flex: 1;
+            min-height: 42px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .cancel-logout {
+            border: 1px solid #e5d4c9;
+            background: #fff;
+            color: #59453d;
+        }
+
+        .cancel-logout:hover {
+            background: #f5ebe3;
+        }
+
+        .confirm-logout {
+            border: none;
+            background: #941919;
+            color: #fff;
+        }
+
+        .confirm-logout:hover {
+            background: #7d1414;
+        }
+
+        @keyframes popupFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
     </style>
 </head>
 <body>
@@ -645,5 +743,49 @@
         </main>
     </div>
 
+    {{-- POPUP KONFIRMASI LOGOUT --}}
+    <div class="logout-modal" id="logoutModal" aria-hidden="true">
+        <div class="logout-dialog" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+            <div class="logout-modal-icon">
+                <i class="bi bi-box-arrow-right"></i>
+            </div>
+            <h3 id="logoutTitle">Keluar dari Akun?</h3>
+            <p>Apakah kamu yakin ingin keluar dari dashboard PizzaMozza?</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="cancel-logout" onclick="closeLogoutModal()">Tidak, Kembali</button>
+                <button type="button" class="confirm-logout" onclick="confirmLogout()">Ya, Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const logoutModal = document.getElementById('logoutModal');
+
+        function openLogoutModal() {
+            logoutModal.classList.add('show');
+            logoutModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeLogoutModal() {
+            logoutModal.classList.remove('show');
+            logoutModal.setAttribute('aria-hidden', 'true');
+        }
+
+        function confirmLogout() {
+            document.getElementById('logoutForm').submit();
+        }
+
+        logoutModal.addEventListener('click', function (event) {
+            if (event.target === logoutModal) {
+                closeLogoutModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeLogoutModal();
+            }
+        });
+    </script>
 </body>
 </html>

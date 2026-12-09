@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -78,6 +79,28 @@ class CheckoutController extends Controller
             }
         }
 
+        // Validasi ketersediaan stok untuk setiap produk di keranjang.
+        $requestedQuantities = collect($cart)
+            ->groupBy('product_id')
+            ->map(fn ($items) => $items->sum(fn ($item) => (int) $item['quantity']));
+
+        $products = Product::whereIn('id', $requestedQuantities->keys())->get()->keyBy('id');
+
+        foreach ($requestedQuantities as $productId => $qty) {
+            $product = $products->get($productId);
+            if (!$product || (int) $product->stock <= 0) {
+                $name = $product?->name ?? 'Produk';
+                return redirect()
+                    ->route('cart.index')
+                    ->with('error', "Stok produk {$name} sedang habis.");
+            }
+            if ((int) $product->stock < $qty) {
+                return redirect()
+                    ->route('cart.index')
+                    ->with('error', "Stok produk {$product->name} tidak mencukupi. Sisa stok: {$product->stock}.");
+            }
+        }
+
         $subtotal = collect($cart)->sum(
             fn ($item) => (float) (
                 $item['subtotal'] ??
@@ -88,55 +111,73 @@ class CheckoutController extends Controller
         // Total akhir termasuk ongkir.
         $total = $subtotal + $shippingCost;
 
+        $orderId = session()->get('order_id');
 
-$order = DB::transaction(function () use (
-    $cart,
-    $total,
-    $address,
-    $deliveryMethod,
-    $shippingCost
-) {
-    // Buat Order baru untuk setiap checkout.
-    $order = Order::create([
-        'user_id' => Auth::id(),
-        'total_price' => $total,
-        'status' => 'pending',
-        'payment_status' => 'pending',
-        'address' => $address,
-        'delivery_method' => $deliveryMethod,
-        'shipping_cost' => $shippingCost,
-    ]);
+        // Gunakan kembali pesanan pending milik pelanggan ini.
+        $order = null;
 
-    foreach ($cart as $item) {
-        $unitPrice = (float) (
-            $item['unit_price'] ?? $item['price'] ?? 0
-        );
+        if ($orderId) {
+            $order = Order::where('id', $orderId)
+                ->where('user_id', Auth::id())
+                ->where('status', 'pending')
+                ->where('payment_status', 'pending')
+                ->first();
+        }
 
-        $quantity = (int) $item['quantity'];
+        $order = DB::transaction(function () use (
+            $order,
+            $cart,
+            $total,
+            $address,
+            $deliveryMethod,
+            $shippingCost
+        ) {
+            if (!$order) {
+                $order = Order::create([
+                    'user_id' => Auth::id(),
+                    'total_price' => $total,
+                    'status' => 'pending',
+                    'payment_status' => 'pending',
+                    'address' => $address,
+                    'delivery_method' => $deliveryMethod,
+                    'shipping_cost' => $shippingCost,
+                ]);
+            } else {
+                // Perbarui pesanan pending yang sama.
+                $order->update([
+                    'total_price' => $total,
+                    'address' => $address,
+                    'delivery_method' => $deliveryMethod,
+                    'shipping_cost' => $shippingCost,
+                ]);
 
-        OrderItem::create([
-            'order_id' => $order->id,
-            'product_id' => $item['product_id'],
-            'variant_id' => $item['variant_id'] ?? null,
-            'quantity' => $quantity,
-            'price' => $unitPrice,
-            'subtotal' => (float) (
-                $item['subtotal'] ?? ($unitPrice * $quantity)
-            ),
-        ]);
-    }
+                // Sesuaikan item dengan keranjang terbaru.
+                $order->items()->delete();
+            }
 
-    return $order;
-});
+            foreach ($cart as $item) {
+                $unitPrice = (float) (
+                    $item['unit_price'] ?? $item['price'] ?? 0
+                );
 
-// Gunakan ID Order baru untuk proses pembayaran.
-session()->put('order_id', $order->id);
+                $quantity = (int) $item['quantity'];
 
-// Hindari penggunaan token dari sesi sebelumnya.
-session()->forget('snap_token');
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'product_id' => $item['product_id'],
+                    'variant_id' => $item['variant_id'] ?? null,
+                    'quantity' => $quantity,
+                    'price' => $unitPrice,
+                    'subtotal' => (float) (
+                        $item['subtotal'] ?? ($unitPrice * $quantity)
+                    ),
+                ]);
+            }
 
-return redirect()->route('payment.index');
+            return $order;
+        });
 
+        session()->put('order_id', $order->id);
 
         return redirect()->route('payment.index');
     }

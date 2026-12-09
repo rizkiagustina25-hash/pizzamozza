@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -9,241 +10,181 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
+        * {
             box-sizing: border-box;
         }
 
-        :root {
-            --pm-maroon: #941919;
-            --pm-maroon-hover: #b52d2d;
-            --pm-cream: #fffaf3;
-            --pm-cream-dark: #f5ebe3;
-            --pm-border: #f0e1d5;
-            --pm-text: #34241f;
-            --pm-muted: #81716a;
-        }
-
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--pm-cream);
-            color: var(--pm-text);
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* =========================================
-           SIDEBAR - KONSISTEN & TERKUNCI
-        ========================================= */
-
+        /* SIDEBAR */
         .sidebar {
             position: fixed;
-            left: 0;
             top: 0;
+            left: 0;
             bottom: 0;
             width: 265px;
-            background: var(--pm-maroon);
-            color: #ffffff;
-            font-family: Arial, Helvetica, sans-serif;
-            border-right: none;
-            z-index: 1000;
+            background: #941919;
             display: flex;
             flex-direction: column;
-            user-select: none;
+            z-index: 100;
+            color: white;
         }
-
-        .sidebar a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* BRAND */
 
         .sidebar-brand {
             height: 88px;
             padding: 18px 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
             flex-shrink: 0;
         }
 
         .brand-icon {
             width: 38px;
             height: 38px;
-            flex-shrink: 0;
             border-radius: 50%;
-            background: var(--pm-maroon-hover);
-            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 19px;
-        }
-
-        .brand-text {
-            min-width: 0;
+            background: #b52d2d;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
         }
 
         .brand-name {
-            margin: 0;
-            font-size: 22px;
-            line-height: 1.15;
+            font-size: 23px;
             font-weight: 700;
-            color: #ffffff;
-            letter-spacing: -0.3px;
+            line-height: 1.1;
+            color: white;
         }
 
         .brand-subtitle {
-            margin-top: 3px;
+            margin-top: 4px;
             font-size: 11px;
-            line-height: 1.2;
-            color: #f2cccc;
+            color: #f5dede;
         }
 
-        /* MENU */
-
-        .sidebar-menu {
+        .sidebar nav {
             padding: 24px 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex: 1;
-            overflow-y: auto;
         }
 
         .menu-title {
+            margin: 0 12px 12px;
             font-size: 10px;
             font-weight: 700;
-            line-height: 1.2;
-            color: #e8bcbc;
-            letter-spacing: 0.8px;
+            color: #f5dede;
+            letter-spacing: .8px;
             text-transform: uppercase;
-            margin: 0 0 6px 12px;
+        }
+
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
         .menu-item {
+            margin-bottom: 5px;
+        }
+
+        .menu-link {
+            min-height: 45px;
+            padding: 0 14px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             gap: 12px;
-            width: 100%;
-            height: 45px;
-            padding: 0 14px;
-            margin: 0;
-            border: none;
-            border-radius: 8px;
-            background: transparent;
-            color: #ffffff;
-            font-family: Arial, Helvetica, sans-serif;
+            color: white;
             font-size: 13px;
             font-weight: 600;
-            line-height: 1;
-            transition: background-color 0.15s ease;
+            text-decoration: none;
+            transition: .2s ease;
         }
 
-        .menu-item:hover,
-        .menu-item.active,
-        .menu-item:focus,
-        .menu-item:active {
-            background: var(--pm-maroon-hover);
-            color: #ffffff;
-            padding: 0 14px;
-            font-size: 13px;
-            font-weight: 600;
-            transform: none;
-            outline: none;
+        .menu-link:hover,
+        .menu-link.active {
+            background: #b52d2d;
+            color: white;
         }
 
         .menu-icon {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-            display: inline-flex;
+            width: 22px;
+            display: flex;
             align-items: center;
             justify-content: center;
             font-size: 16px;
-            line-height: 1;
         }
 
-        .menu-label {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* PROFIL DAN LOGOUT */
-
-        .sidebar-user {
+        /* SIDEBAR BOTTOM */
+        .sidebar-bottom {
             margin-top: auto;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
             padding: 18px 16px;
-            flex-shrink: 0;
+            border-top: 1px solid rgba(255,255,255,.15);
         }
 
-        .sidebar-user-inner {
+        .admin-profile {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
+            margin-bottom: 15px;
+            padding: 5px 6px;
         }
 
-        .user-avatar {
+        .admin-avatar {
             width: 40px;
             height: 40px;
             flex-shrink: 0;
             border-radius: 50%;
-            background: var(--pm-maroon-hover);
-            color: #ffffff;
+            background: #b52d2d;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            color: white;
+            font-size: 17px;
         }
 
-        .user-info {
+        .admin-info {
             min-width: 0;
+            display: block;
         }
 
-        .user-name {
+        .admin-info strong {
+            display: block;
             font-size: 12px;
-            font-weight: 700;
-            line-height: 1.3;
-            color: #ffffff;
+            color: white;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            max-width: 155px;
         }
 
-        .user-role {
+        .admin-info span {
+            display: block;
+            margin-top: 4px;
             font-size: 10px;
-            line-height: 1.2;
-            color: #e8bcbc;
-            margin-top: 3px;
+            color: #f5dede;
         }
 
         .logout-button {
             width: 100%;
             height: 38px;
-            margin-top: 15px;
-            padding: 0 12px;
-            border: 1px solid #ffffff;
+            border: 1px solid rgba(255,255,255,.4);
             border-radius: 8px;
-            background: #ffffff;
-            color: var(--pm-maroon);
-            font-family: Arial, Helvetica, sans-serif;
+            background: white;
+            color: #941919;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
@@ -251,12 +192,11 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: background-color 0.15s ease;
+            transition: .2s ease;
         }
 
         .logout-button:hover {
-            background: #f5e5e5;
-            color: var(--pm-maroon);
+            background: #f5dede;
         }
 
         /* MAIN */
@@ -314,7 +254,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--pm-maroon);
+            color: #941919;
             font-size: 16px;
         }
 
@@ -332,7 +272,7 @@
         }
 
         .heading-label {
-            color: var(--pm-maroon);
+            color: #941919;
             font-size: 12px;
             font-weight: bold;
             text-transform: uppercase;
@@ -343,11 +283,11 @@
         .page-heading h1 {
             font-size: 28px;
             font-weight: bold;
-            color: var(--pm-text);
+            color: #292929;
         }
 
         .page-heading p {
-            color: var(--pm-muted);
+            color: #888;
             font-size: 14px;
             margin-top: 6px;
         }
@@ -373,8 +313,8 @@
 
         /* FILTER */
         .filter-card {
-            background: #ffffff;
-            border: 1px solid var(--pm-border);
+            background: white;
+            border: 1px solid #eee;
             border-radius: 14px;
             padding: 18px;
             margin-bottom: 22px;
@@ -395,7 +335,7 @@
             padding: 0 13px;
             font-size: 13px;
             color: #444;
-            background: #ffffff;
+            background: white;
             outline: none;
         }
 
@@ -406,7 +346,7 @@
 
         .filter-input:focus,
         .filter-select:focus {
-            border-color: var(--pm-maroon);
+            border-color: #941919;
         }
 
         .filter-select {
@@ -430,12 +370,12 @@
         }
 
         .filter-button {
-            background: var(--pm-maroon);
-            color: #ffffff;
+            background: #941919;
+            color: white;
         }
 
         .filter-button:hover {
-            background: var(--pm-maroon-hover);
+            background: #b52d2d;
         }
 
         .reset-button {
@@ -449,8 +389,8 @@
 
         /* TABLE */
         .table-card {
-            background: #ffffff;
-            border: 1px solid var(--pm-border);
+            background: white;
+            border: 1px solid #eee;
             border-radius: 14px;
             overflow: hidden;
             box-shadow: 0 2px 8px rgba(0,0,0,.03);
@@ -458,7 +398,7 @@
 
         .table-card-header {
             padding: 20px 24px;
-            border-bottom: 1px solid var(--pm-border);
+            border-bottom: 1px solid #eee;
         }
 
         .table-card-header h2 {
@@ -484,7 +424,7 @@
         }
 
         .product-table thead {
-            background: var(--pm-cream);
+            background: #faf1f1;
         }
 
         .product-table th {
@@ -498,7 +438,7 @@
 
         .product-table td {
             padding: 17px 22px;
-            border-bottom: 1px solid var(--pm-cream-dark);
+            border-bottom: 1px solid #f0f0f0;
             font-size: 14px;
             color: #555;
             vertical-align: middle;
@@ -517,7 +457,7 @@
             padding: 6px 12px;
             border-radius: 20px;
             background: #fce8e8;
-            color: var(--pm-maroon);
+            color: #941919;
             font-size: 12px;
             font-weight: 600;
         }
@@ -557,18 +497,18 @@
         /* FOOTER */
         .footer {
             text-align: center;
-            color: var(--pm-muted);
+            color: #888;
             font-size: 12px;
             margin-top: 30px;
         }
 
-        /* MODAL */
+        /* MODAL LOGOUT */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
             background: rgba(0,0,0,.5);
-            z-index: 1050;
+            z-index: 999;
             align-items: center;
             justify-content: center;
             padding: 20px;
@@ -579,7 +519,7 @@
         }
 
         .modal-box {
-            background: #ffffff;
+            background: white;
             width: 100%;
             max-width: 420px;
             border-radius: 15px;
@@ -604,7 +544,7 @@
             width: 58px;
             height: 58px;
             background: #fce8e8;
-            color: var(--pm-maroon);
+            color: #941919;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -652,13 +592,13 @@
         }
 
         .confirm-button {
-            background: var(--pm-maroon);
-            color: #ffffff;
+            background: #941919;
+            color: white;
             border: none;
         }
 
         .confirm-button:hover {
-            background: var(--pm-maroon-hover);
+            background: #b52d2d;
         }
 
         /* RESPONSIVE */
@@ -680,7 +620,7 @@
             }
         }
 
-        @media (max-width: 650px) {
+        @media (max-width: 600px) {
             .sidebar {
                 position: relative;
                 width: 100%;
@@ -688,11 +628,14 @@
             }
 
             .sidebar-brand {
-                height: 88px;
+                height: 75px;
             }
 
-            .sidebar-user {
-                position: static;
+            .sidebar nav {
+                padding: 15px;
+            }
+
+            .sidebar-bottom {
                 margin-top: 0;
             }
 
@@ -736,7 +679,6 @@
     {{-- SIDEBAR KARYAWAN --}}
     <aside class="sidebar">
 
-        <!-- BRAND -->
         <div class="sidebar-brand">
             <div class="brand-icon">
                 <i class="fa-solid fa-pizza-slice"></i>
@@ -748,46 +690,53 @@
             </div>
         </div>
 
-        <!-- MENU -->
-        <nav class="sidebar-menu">
-            <div class="menu-title">MAIN MENU</div>
+        <nav>
+            <div class="menu-title">Main Menu</div>
 
-            <a href="{{ route('karyawan.dashboard') }}"
-               class="menu-item {{ request()->routeIs('karyawan.dashboard') ? 'active' : '' }}">
-                <span class="menu-icon">
-                    <i class="bi bi-grid-fill"></i>
-                </span>
-                <span class="menu-label">Dashboard</span>
-            </a>
+            <ul class="menu-list">
 
-            <a href="{{ route('karyawan.products.index') }}"
-               class="menu-item {{ request()->routeIs('karyawan.products.*') ? 'active' : '' }}">
-                <span class="menu-icon">
-                    <i class="bi bi-box-seam"></i>
-                </span>
-                <span class="menu-label">Data Produk</span>
-            </a>
+                <li class="menu-item">
+                    <a href="{{ route('karyawan.dashboard') }}" class="menu-link">
+                        <span class="menu-icon">
+                            <i class="bi bi-grid-1x2"></i>
+                        </span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
 
-            <a href="{{ route('karyawan.orders.index') }}"
-               class="menu-item {{ request()->routeIs('karyawan.orders.*') ? 'active' : '' }}">
-                <span class="menu-icon">
-                    <i class="bi bi-bag-check"></i>
-                </span>
-                <span class="menu-label">Pesanan</span>
-            </a>
+                <li class="menu-item">
+                    <a href="{{ route('karyawan.products.index') }}" class="menu-link active">
+                        <span class="menu-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </span>
+                        <span>Data Produk</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a href="{{ route('karyawan.orders.index') }}" class="menu-link">
+                        <span class="menu-icon">
+                            <i class="bi bi-receipt"></i>
+                        </span>
+                        <span>Pesanan</span>
+                    </a>
+                </li>
+
+            </ul>
         </nav>
 
-        <!-- PROFIL DAN LOGOUT -->
-        <div class="sidebar-user">
-            <div class="sidebar-user-inner">
-                <div class="user-avatar">
-                    <i class="bi bi-person-fill"></i>
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <i class="bi bi-person"></i>
                 </div>
-                <div class="user-info">
-                    <div class="user-name">
+
+                <div class="admin-info">
+                    <strong>
                         {{ auth()->user()->name ?? 'Karyawan PizzaMozza' }}
-                    </div>
-                    <div class="user-role">Karyawan</div>
+                    </strong>
+                    <span>Karyawan</span>
                 </div>
             </div>
 
@@ -797,8 +746,8 @@
                 <i class="bi bi-box-arrow-right"></i>
                 <span>Keluar</span>
             </button>
-        </div>
 
+        </div>
     </aside>
 
     {{-- MAIN CONTENT --}}
@@ -806,22 +755,27 @@
 
         {{-- TOPBAR --}}
         <header class="topbar">
+
             <div class="topbar-title">
                
             </div>
 
             <div class="topbar-admin">
+
                 <div class="topbar-admin-info">
                     <strong>
                         {{ auth()->user()->name ?? 'Karyawan PizzaMozza' }}
                     </strong>
+
                     <span>Karyawan</span>
                 </div>
 
                 <div class="topbar-avatar">
                     <i class="bi bi-person"></i>
                 </div>
+
             </div>
+
         </header>
 
         {{-- CONTENT --}}
@@ -829,9 +783,10 @@
 
             {{-- PAGE HEADING --}}
             <div class="page-heading">
+
                 <div>
                     <div class="heading-label">
-                        
+                        Management
                     </div>
 
                     <h1>Data Produk</h1>
@@ -841,11 +796,6 @@
                     </p>
                 </div>
 
-                <button type="button" onclick="openProductModal()"
-                        class="filter-button" style="min-height:46px; padding:0 20px;">
-                    <i class="bi bi-plus-lg"></i>
-                    Tambah Produk
-                </button>
             </div>
 
             {{-- NOTIFIKASI --}}
@@ -879,6 +829,7 @@
 
             {{-- FILTER PRODUK --}}
             <div class="filter-card">
+
                 <form action="{{ route('karyawan.products.index') }}"
                       method="GET"
                       class="filter-form">
@@ -913,10 +864,12 @@
                     </a>
 
                 </form>
+
             </div>
 
             {{-- TABEL PRODUK --}}
             <div class="table-card">
+
                 <div class="table-card-header">
                     <h2>
                         <i class="bi bi-box-seam text-[#941919] mr-1"></i>
@@ -929,10 +882,11 @@
                 </div>
 
                 <div class="table-wrapper">
+
                     <table class="product-table">
+
                         <thead>
                             <tr>
-                                <th>Foto</th>
                                 <th>Produk</th>
                                 <th>Kategori</th>
                                 <th>Harga</th>
@@ -942,24 +896,10 @@
                         </thead>
 
                         <tbody>
+
                             @forelse ($products as $product)
+
                                 <tr>
-                                    {{-- FOTO PRODUK --}}
-                                    <td>
-                                        @if ($product->image)
-                                            <img src="{{ asset('image/' . basename($product->image)) }}"
-                                                 alt="{{ $product->name }}"
-                                                 style="width:58px;height:58px;object-fit:cover;border-radius:10px;"
-                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                            <span style="display:none;width:58px;height:58px;border-radius:10px;background:#fce8e8;color:#941919;align-items:center;justify-content:center;">
-                                                <i class="bi bi-image"></i>
-                                            </span>
-                                        @else
-                                            <span style="display:flex;width:58px;height:58px;border-radius:10px;background:#fce8e8;color:#941919;align-items:center;justify-content:center;">
-                                                <i class="bi bi-image"></i>
-                                            </span>
-                                        @endif
-                                    </td>
 
                                     {{-- NAMA PRODUK --}}
                                     <td>
@@ -1002,6 +942,7 @@
                                     {{-- VARIAN --}}
                                     <td>
                                         @if ($product->variants->count() > 0)
+
                                             <div class="space-y-2">
                                                 @foreach ($product->variants as $variant)
                                                     <div class="text-sm text-gray-600">
@@ -1010,7 +951,7 @@
                                                         </span>
 
                                                         <span class="text-gray-400 mx-1">
-                                                            —
+                                                            &mdash;
                                                         </span>
 
                                                         <span>
@@ -1019,16 +960,21 @@
                                                     </div>
                                                 @endforeach
                                             </div>
+
                                         @else
                                             <span class="text-gray-400 text-sm">
                                                 Tidak ada varian
                                             </span>
                                         @endif
                                     </td>
+
                                 </tr>
+
                             @empty
+
                                 <tr>
-                                    <td colspan="6" class="empty-state">
+                                    <td colspan="5" class="empty-state">
+
                                         <i class="bi bi-box-seam"></i>
 
                                         <p class="font-bold text-gray-700">
@@ -1038,122 +984,95 @@
                                         <p class="text-gray-400 text-sm mt-1">
                                             Data produk belum tersedia di PizzaMozza.
                                         </p>
+
                                     </td>
                                 </tr>
+
                             @endforelse
+
                         </tbody>
                     </table>
+
                 </div>
 
                 <div class="px-6 py-4 border-t text-sm text-gray-500">
                     Total produk: {{ $products->count() }}
                 </div>
+
             </div>
 
             {{-- FOOTER --}}
             <footer class="footer">
-                © {{ date('Y') }} PizzaMozza. All rights reserved.
+                &copy; {{ date('Y') }} PizzaMozza. All rights reserved.
             </footer>
 
         </main>
     </div>
 
-    {{-- MODAL TAMBAH PRODUK --}}
-    <div id="productModal" class="modal-overlay" onclick="closeProductModal()">
-        <div class="modal-box" style="max-width:760px;max-height:90vh;overflow-y:auto;text-align:left;" onclick="event.stopPropagation()">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-                <div>
-                    <h3 style="font-size:21px;margin:0;">Tambah Produk Baru</h3>
-                    <p style="margin:5px 0 0;color:#888;font-size:13px;">Lengkapi informasi produk PizzaMozza.</p>
-                </div>
-                <button type="button" onclick="closeProductModal()" style="border:0;background:#f3f4f6;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:20px;">×</button>
-            </div>
+    {{-- MODAL KONFIRMASI LOGOUT --}}
+    <div id="logoutModal" class="modal-overlay">
 
-            <form action="{{ route('karyawan.products.store') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
-                    <div style="grid-column:1/-1;">
-                        <label class="block text-sm font-semibold mb-1">Nama Produk <span style="color:#b91c1c">*</span></label>
-                        <input name="name" value="{{ old('name') }}" required maxlength="255" class="w-full border rounded-lg px-3 py-2" placeholder="Contoh: Pizza Mozzarella">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold mb-1">Kategori <span style="color:#b91c1c">*</span></label>
-                        <select name="category" required class="w-full border rounded-lg px-3 py-2">
-                            <option value="">Pilih kategori</option>
-                            <option value="Pizza" @selected(old('category') == 'Pizza')>Pizza</option>
-                            <option value="Snack" @selected(old('category') == 'Snack')>Snack</option>
-                            <option value="Paket" @selected(old('category') == 'Paket')>Paket Hemat</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold mb-1">Harga Dasar (Rp) <span style="color:#b91c1c">*</span></label>
-                        <input type="number" name="price" value="{{ old('price') }}" min="0" step="1" required class="w-full border rounded-lg px-3 py-2" placeholder="30000">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold mb-1">Stok <span style="color:#b91c1c">*</span></label>
-                        <input type="number" name="stock" value="{{ old('stock', 0) }}" min="0" required class="w-full border rounded-lg px-3 py-2" placeholder="10">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold mb-1">Foto Produk</label>
-                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="w-full border rounded-lg px-3 py-2">
-                        <small style="color:#888;">JPG, PNG, WEBP. Maksimal 2 MB.</small>
-                    </div>
-                    <div style="grid-column:1/-1;">
-                        <label class="block text-sm font-semibold mb-1">Deskripsi</label>
-                        <textarea name="description" rows="3" class="w-full border rounded-lg px-3 py-2" placeholder="Deskripsi produk...">{{ old('description') }}</textarea>
-                    </div>
-                </div>
-
-                <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
-                    <button type="button" onclick="closeProductModal()" class="cancel-button" style="padding:10px 18px;">Batal</button>
-                    <button type="submit" class="confirm-button" style="padding:10px 20px;">Simpan Produk</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    {{-- MODAL LOGOUT --}}
-    <div id="logoutModal" class="modal-overlay" onclick="closeLogoutModal()">
         <div class="modal-box" onclick="event.stopPropagation()">
+
             <div class="modal-icon">
                 <i class="bi bi-box-arrow-right"></i>
             </div>
-            <h3>Keluar dari Akun?</h3>
-            <p>Apakah Anda yakin ingin keluar dari halaman karyawan PizzaMozza?</p>
+
+            <h3>Konfirmasi Keluar</h3>
+
+            <p>
+                Apakah Anda yakin ingin keluar dari akun?
+            </p>
+
             <div class="modal-actions">
-                <button type="button" class="cancel-button" onclick="closeLogoutModal()">Batal</button>
-                <form action="{{ route('logout') }}" method="POST" style="flex:1;margin:0;">
+
+                <button type="button"
+                        class="cancel-button"
+                        onclick="closeLogoutModal()">
+                    Tidak
+                </button>
+
+                <form action="{{ route('logout') }}"
+                      method="POST"
+                      style="flex: 1;">
+
                     @csrf
-                    <button type="submit" class="confirm-button" style="width:100%;">Ya, Keluar</button>
+
+                    <button type="submit"
+                            class="confirm-button"
+                            style="width: 100%;">
+                        Ya, Keluar
+                    </button>
+
                 </form>
+
             </div>
         </div>
     </div>
 
+    {{-- JAVASCRIPT --}}
     <script>
-        function openProductModal() {
-            const modal = document.getElementById('productModal');
-            if (modal) modal.classList.add('show');
-        }
-
-        function closeProductModal() {
-            const modal = document.getElementById('productModal');
-            if (modal) modal.classList.remove('show');
-        }
+        const logoutModal = document.getElementById('logoutModal');
 
         function openLogoutModal() {
-            const modal = document.getElementById('logoutModal');
-            if (modal) modal.classList.add('show');
+            logoutModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
         }
 
         function closeLogoutModal() {
-            const modal = document.getElementById('logoutModal');
-            if (modal) modal.classList.remove('show');
+            logoutModal.classList.remove('show');
+            document.body.style.overflow = '';
         }
 
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') {
-                closeProductModal();
+        logoutModal.addEventListener('click', function(event) {
+            if (event.target === logoutModal) {
+                closeLogoutModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' &&
+                logoutModal.classList.contains('show')) {
                 closeLogoutModal();
             }
         });
