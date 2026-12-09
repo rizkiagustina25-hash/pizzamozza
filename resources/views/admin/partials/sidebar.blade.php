@@ -20,6 +20,14 @@
         display: flex;
         flex-direction: column;
         z-index: 100;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .sidebar a,
+    .sidebar a:hover,
+    .sidebar a:focus,
+    .sidebar a:visited {
+        text-decoration: none !important;
     }
 
     /* =====================================

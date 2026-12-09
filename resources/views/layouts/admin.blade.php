@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -527,114 +527,7 @@
         $roleLabel = $isAdmin ? 'Administrator' : 'Karyawan';
     @endphp
 
-    <aside class="sidebar">
-
-        <div class="brand">
-            <div class="brand-icon">
-                <i class="fa-solid fa-pizza-slice"></i>
-            </div>
-
-            <div>
-                <h2>PizzaMozza</h2>
-                <p>{{ $isAdmin ? 'Admin Dashboard' : 'Karyawan Dashboard' }}</p>
-            </div>
-        </div>
-
-        <nav class="sidebar-menu">
-
-            <p class="menu-title">MAIN MENU</p>
-
-            <ul class="menu-list">
-
-                <li class="menu-item">
-                    <a
-                        href="{{ route($dashboardRoute) }}"
-                        class="menu-link {{ request()->routeIs('admin.dashboard', 'karyawan.dashboard') ? 'active' : '' }}"
-                    >
-                        <i class="bi bi-grid-1x2"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-
-                @if ($isAdmin)
-                    <li class="menu-item">
-                        <a
-                            href="{{ route('admin.employees.index') }}"
-                            class="menu-link {{ request()->routeIs('admin.employees.*') ? 'active' : '' }}"
-                        >
-                            <i class="bi bi-people"></i>
-                            <span>Data Karyawan</span>
-                        </a>
-                    </li>
-
-                    <li class="menu-item">
-                        <a
-                            href="{{ route('admin.customers.index') }}"
-                            class="menu-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}"
-                        >
-                            <i class="bi bi-people"></i>
-                            <span>Data Pelanggan</span>
-                        </a>
-                    </li>
-                @endif
-
-                <li class="menu-item">
-                    <a
-                        href="{{ route($productsRoute) }}"
-                        class="menu-link {{ request()->routeIs('admin.products.*', 'karyawan.products.*') ? 'active' : '' }}"
-                    >
-                        <i class="bi bi-box-seam"></i>
-                        <span>Data Produk</span>
-                    </a>
-                </li>
-
-                <li class="menu-item">
-                    <a
-                        href="{{ route($ordersRoute) }}"
-                        class="menu-link {{ request()->routeIs('admin.orders.*', 'karyawan.orders.*') ? 'active' : '' }}"
-                    >
-                        <i class="bi bi-receipt"></i>
-                        <span>Pesanan</span>
-                    </a>
-                </li>
-
-                @if ($isAdmin)
-                    <li class="menu-item">
-                        <a
-                            href="{{ route('admin.sales-report.index') }}"
-                            class="menu-link {{ request()->routeIs('admin.sales-report.*') ? 'active' : '' }}"
-                        >
-                            <i class="bi bi-bar-chart-line"></i>
-                            <span>Laporan Penjualan</span>
-                        </a>
-                    </li>
-                @endif
-
-            </ul>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <div class="admin-profile">
-                <div class="admin-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
-
-                <div class="admin-info">
-                    <strong>{{ Auth::user()->name ?? 'Admin PizzaMozza' }}</strong>
-                    <span>{{ $roleLabel }}</span>
-                </div>
-            </div>
-
-            <button type="button" class="logout-button" onclick="openLogoutModal()">
-                <i class="bi bi-box-arrow-right"></i>
-                <span>Keluar</span>
-            </button>
-
-        </div>
-
-    </aside>
+    @include('admin.partials.sidebar')
 
     <div class="main-wrapper">
 
