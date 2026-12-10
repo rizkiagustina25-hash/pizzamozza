@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-        * {
+         {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -983,69 +983,46 @@
 
         /* ================= ORDERS ================= */
 
-        .orders-card {
-            overflow: hidden;
-        }
-
-        .order-row {
-            display: flex;
+        .star-rating-wrap {
+            display: inline-flex;
             align-items: center;
-            gap: 20px;
-            padding: 17px 20px;
-            border-bottom: 1px solid #f0e1d5;
+            gap: 8px;
         }
 
-        .order-row:last-child {
-            border-bottom: 0;
+        .star-rating-group {
+            display: inline-flex;
+            flex-direction: row-reverse;
+            gap: 4px;
         }
 
-        .order-number {
-            font-size: 15.5px;
-            font-weight: 600;
+        .star-rating-group label {
+            cursor: pointer;
+            font-size: 21px;
+            color: #d6c7bc;
+            transition: transform 0.15s ease, color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
         }
 
-        .order-date {
-            margin-top: 4px;
-            color: #99877e;
-            font-size: 13.5px;
+        .star-rating-group label:hover,
+        .star-rating-group label:hover ~ label {
+            color: #fbbf24 !important;
+            transform: scale(1.2);
         }
 
-        .order-total {
-            margin-left: auto;
-            font-size: 15.5px;
-            font-weight: 600;
+        .star-rating-group input:checked ~ label {
+            color: #f59e0b !important;
         }
 
-        .status {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12.5px;
-            font-weight: 600;
+        .star-rating-group label:active {
+            transform: scale(0.92);
         }
 
-        .status-pending {
-            background: #fff4d6;
-            color: #a47700;
-        }
-
-        .status-processing {
-            background: #e7f1ff;
-            color: #2671c9;
-        }
-
-        .status-shipped {
-            background: #e8f7ff;
-            color: #1582a8;
-        }
-
-        .status-completed {
-            background: #e6f7ec;
-            color: #208447;
-        }
-
-        .status-cancelled {
-            background: #ffe8e8;
-            color: #d12d2d;
+        .star-rating-label-text {
+            font-size: 12px;
+            font-weight: 700;
+            color: #b45309;
+            min-width: 72px;
         }
 
         /* ================= PROFILE ================= */
@@ -1787,6 +1764,38 @@
     @php
         $menu = request('menu', 'home');
         $currentMenu = $menu;
+
+        $allOrders = $allOrders ?? (auth()->check()
+            ? \App\Models\Order::with(['items.product'])->where('user_id', auth()->id())->latest()->get()
+            : collect());
+
+        $processingCount = $processingCount ?? $allOrders->filter(
+            fn($o) => strtolower((string) $o->status) === 'processing'
+        )->count();
+
+        $pendingCount = $pendingCount ?? $allOrders->filter(
+            fn($o) => strtolower((string) $o->status) === 'pending'
+        )->count();
+
+        $latestOrders = $latestOrders ?? $allOrders->take(5);
+
+        $userReviewsByOrder = auth()->check()
+            ? \App\Models\ProductReview::where('user_id', auth()->id())
+                ->get()
+                ->groupBy('order_id')
+            : collect();
+
+        $unratedCount = $allOrders
+            ->filter(fn($order) => strtolower((string) $order->status) === 'completed')
+            ->sum(function ($order) use ($userReviewsByOrder) {
+                $reviewedProductIds = ($userReviewsByOrder->get($order->id) ?? collect())
+                    ->pluck('product_id')
+                    ->toArray();
+
+                return ($order->items ?? collect())
+                    ->filter(fn($item) => !in_array($item->product_id, $reviewedProductIds))
+                    ->count();
+            });
 
         $pageTitles = [
             'home' => 'Dashboard',
@@ -2532,6 +2541,722 @@
 
                             </div>
                         @endif
+
+                    </section>
+
+                @elseif($menu === 'orders')
+                    <style>
+                        .my-orders {
+                            width: 100%;
+                        }
+
+                        .orders-stat-grid {
+                            display: grid;
+                            grid-template-columns: repeat(3, minmax(0, 1fr));
+                            gap: 16px;
+                            margin-bottom: 22px;
+                        }
+
+                        .orders-stat {
+                            background: white;
+                            border: 1px solid #eee;
+                            border-radius: 14px;
+                            padding: 20px;
+                            display: flex;
+                            align-items: center;
+                            gap: 15px;
+                            box-shadow: 0 4px 15px rgba(0, 0, 0, .025);
+                        }
+
+                        .orders-stat-icon {
+                            width: 48px;
+                            height: 48px;
+                            border-radius: 12px;
+                            display: grid;
+                            place-items: center;
+                            font-size: 21px;
+                            flex-shrink: 0;
+                        }
+
+                        .orders-stat-icon.red {
+                            background: #fff0ed;
+                            color: #941919;
+                        }
+
+                        .orders-stat-icon.orange {
+                            background: #fff4df;
+                            color: #d58a13;
+                        }
+
+                        .orders-stat-icon.gold {
+                            background: #fff7e6;
+                            color: #d97706;
+                        }
+
+                        .orders-stat-number {
+                            font-size: 23px;
+                            font-weight: 800;
+                            color: #292929;
+                        }
+
+                        .orders-stat-label {
+                            font-size: 12.5px;
+                            color: #888;
+                            margin-top: 3px;
+                        }
+
+                        .orders-filter-tabs {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            margin-bottom: 18px;
+                            flex-wrap: wrap;
+                        }
+
+                        .filter-tab-btn {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 7px;
+                            padding: 9px 16px;
+                            border-radius: 999px;
+                            border: 1px solid #e6d6ca;
+                            background: #ffffff;
+                            color: #5c4840;
+                            font-size: 13.5px;
+                            font-weight: 600;
+                            transition: all .2s ease;
+                        }
+
+                        .filter-tab-btn:hover {
+                            border-color: #941919;
+                            color: #941919;
+                        }
+
+                        .filter-tab-btn.active {
+                            background: #941919;
+                            border-color: #941919;
+                            color: #ffffff;
+                        }
+
+                        .filter-tab-badge {
+                            padding: 2px 8px;
+                            border-radius: 999px;
+                            font-size: 11.5px;
+                            font-weight: 700;
+                            background: rgba(245, 158, 11, 0.18);
+                            color: #b45309;
+                        }
+
+                        .filter-tab-btn.active .filter-tab-badge {
+                            background: rgba(255, 255, 255, 0.22);
+                            color: #ffffff;
+                        }
+
+                        .orders-list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 16px;
+                        }
+
+                        .order-card-modern {
+                            background: white;
+                            border: 1px solid #eee;
+                            border-radius: 14px;
+                            overflow: hidden;
+                            box-shadow: 0 4px 15px rgba(0, 0, 0, .025);
+                            transition: .2s;
+                        }
+
+                        .order-card-modern:hover {
+                            border-color: #e2b5aa;
+                            box-shadow: 0 7px 20px rgba(148, 25, 25, .07);
+                        }
+
+                        .order-card-header {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 14px;
+                            padding: 16px 20px;
+                            border-bottom: 1px solid #f4ebe4;
+                            background: #fffdfb;
+                            flex-wrap: wrap;
+                        }
+
+                        .order-card-header-left {
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                            flex-wrap: wrap;
+                        }
+
+                        .order-card-number {
+                            font-size: 16px;
+                            font-weight: 800;
+                            color: #292929;
+                        }
+
+                        .order-card-date {
+                            color: #888;
+                            font-size: 12px;
+                        }
+
+                        .order-card-header-right {
+                            display: flex;
+                            align-items: center;
+                            gap: 14px;
+                        }
+
+                        .order-card-price {
+                            font-size: 16px;
+                            font-weight: 800;
+                            color: #941919;
+                            white-space: nowrap;
+                        }
+
+                        .order-detail-button {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 7px;
+                            padding: 8px 14px;
+                            border: 1px solid #941919;
+                            border-radius: 8px;
+                            color: #941919;
+                            font-size: 12px;
+                            font-weight: 700;
+                            transition: .2s;
+                        }
+
+                        .order-detail-button:hover {
+                            background: #941919;
+                            color: white;
+                        }
+
+                        .order-items-stack {
+                            display: flex;
+                            flex-direction: column;
+                        }
+
+                        .order-item-row {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 18px;
+                            padding: 16px 20px;
+                            border-bottom: 1px dashed #f0e4db;
+                            flex-wrap: wrap;
+                        }
+
+                        .order-item-row:last-child {
+                            border-bottom: none;
+                        }
+
+                        .order-product-info {
+                            display: flex;
+                            align-items: center;
+                            gap: 13px;
+                            min-width: 220px;
+                            flex: 1;
+                        }
+
+                        .order-product-image {
+                            width: 64px;
+                            height: 64px;
+                            object-fit: cover;
+                            border-radius: 11px;
+                            background: #fff0ed;
+                            flex-shrink: 0;
+                        }
+
+                        .order-product-placeholder {
+                            width: 64px;
+                            height: 64px;
+                            border-radius: 11px;
+                            background: #fff0ed;
+                            color: #941919;
+                            display: grid;
+                            place-items: center;
+                            font-size: 22px;
+                            flex-shrink: 0;
+                        }
+
+                        .order-product-name {
+                            font-size: 14.5px;
+                            font-weight: 700;
+                            color: #292929;
+                            margin-bottom: 4px;
+                        }
+
+                        .order-product-count {
+                            font-size: 12.5px;
+                            color: #888;
+                        }
+
+                        .inline-review-side {
+                            flex: 1.4;
+                            min-width: 290px;
+                            max-width: 540px;
+                            padding: 10px 14px;
+                            border-radius: 11px;
+                            background: #fffaf3;
+                            border: 1px solid #ecdcd0;
+                        }
+
+                        .inline-review-form {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            flex-wrap: wrap;
+                        }
+
+                        .inline-review-input {
+                            flex: 1;
+                            min-width: 165px;
+                            height: 36px;
+                            padding: 0 11px;
+                            border-radius: 8px;
+                            border: 1px solid #e2d1c5;
+                            font-size: 13.5px;
+                            background: #ffffff;
+                            color: #34241f;
+                            outline: none;
+                        }
+
+                        .inline-review-input:focus {
+                            border-color: #941919;
+                        }
+
+                        .inline-review-submit {
+                            height: 36px;
+                            padding: 0 16px;
+                            border: none;
+                            border-radius: 8px;
+                            background: #941919;
+                            color: #ffffff;
+                            font-size: 13.5px;
+                            font-weight: 600;
+                            cursor: pointer;
+                            transition: background .2s ease;
+                        }
+
+                        .inline-review-submit:hover {
+                            background: #b52d2d;
+                        }
+
+                        .order-status-badge {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 6px;
+                            padding: 6px 11px;
+                            border-radius: 20px;
+                            font-size: 11px;
+                            font-weight: 700;
+                            white-space: nowrap;
+                        }
+
+                        .status-pending {
+                            background: #fff1c9;
+                            color: #9b6b00;
+                        }
+
+                        .status-processing {
+                            background: #e6f2ff;
+                            color: #2773ad;
+                        }
+
+                        .status-shipped {
+                            background: #fff0d7;
+                            color: #a96500;
+                        }
+
+                        .status-completed {
+                            background: #dcfce7;
+                            color: #15803d;
+                        }
+
+                        .status-cancelled {
+                            background: #fee2e2;
+                            color: #b42318;
+                        }
+
+                        .order-cancel-info {
+                            margin: 0 20px 17px;
+                            padding: 12px 15px;
+                            border-left: 4px solid #dc3545;
+                            background: #fff1f1;
+                            border-radius: 8px;
+                            color: #7f1d1d;
+                            font-size: 12.5px;
+                            line-height: 1.7;
+                            overflow-wrap: anywhere;
+                        }
+
+                        .order-cancel-info strong {
+                            color: #b42318;
+                        }
+
+                        .orders-empty {
+                            text-align: center;
+                            background: white;
+                            padding: 55px 20px;
+                            border: 1px solid #eee;
+                            border-radius: 15px;
+                        }
+
+                        .orders-empty-icon {
+                            width: 75px;
+                            height: 75px;
+                            border-radius: 50%;
+                            background: #fff0ed;
+                            color: #941919;
+                            display: grid;
+                            place-items: center;
+                            font-size: 32px;
+                            margin: 0 auto 18px;
+                        }
+
+                        .orders-empty h3 {
+                            font-size: 18px;
+                            margin: 0 0 8px;
+                            color: #292929;
+                        }
+
+                        .orders-empty p {
+                            font-size: 13px;
+                            color: #888;
+                            margin: 0 0 20px;
+                        }
+
+                        .orders-shop-button {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 8px;
+                            padding: 11px 20px;
+                            border-radius: 8px;
+                            background: #941919;
+                            color: white;
+                            font-size: 13px;
+                            font-weight: 700;
+                            text-decoration: none;
+                        }
+
+                        @media(max-width: 650px) {
+                            .orders-stat-grid {
+                                grid-template-columns: repeat(3, minmax(0, 1fr));
+                                gap: 8px;
+                            }
+
+                            .orders-stat {
+                                flex-direction: column;
+                                align-items: center;
+                                text-align: center;
+                                padding: 12px 8px;
+                                gap: 8px;
+                                border-radius: 12px;
+                            }
+
+                            .orders-stat-icon {
+                                width: 36px;
+                                height: 36px;
+                                font-size: 16px;
+                                border-radius: 10px;
+                            }
+
+                            .orders-stat-number {
+                                font-size: 18px;
+                                line-height: 1.1;
+                            }
+
+                            .orders-stat-label {
+                                font-size: 11px;
+                                line-height: 1.25;
+                                margin-top: 2px;
+                            }
+
+                            .inline-review-side {
+                                max-width: 100%;
+                                width: 100%;
+                            }
+                        }
+                    </style>
+
+                    @auth
+                        @php
+                            $activeFilter = request('filter', 'all');
+
+                            $totalPesanan = $allOrders->count();
+
+                            $totalDiproses = $allOrders->filter(function ($item) {
+                                return strtolower((string) $item->status) === 'processing';
+                            })->count();
+
+                            $displayedOrders = $activeFilter === 'unrated'
+                                ? $allOrders->filter(function ($order) use ($userReviewsByOrder) {
+                                    if (strtolower((string) $order->status) !== 'completed') {
+                                        return false;
+                                    }
+                                    $reviewedIds = ($userReviewsByOrder->get($order->id) ?? collect())
+                                        ->pluck('product_id')
+                                        ->toArray();
+
+                                    return ($order->items ?? collect())
+                                        ->contains(fn($item) => !in_array($item->product_id, $reviewedIds));
+                                })
+                                : $allOrders;
+                        @endphp
+
+                        <div class="my-orders">
+
+                            <div class="orders-stat-grid">
+                                <div class="orders-stat">
+                                    <div class="orders-stat-icon red">
+                                        <i class="bi bi-bag-check"></i>
+                                    </div>
+                                    <div>
+                                        <div class="orders-stat-number">{{ $totalPesanan }}</div>
+                                        <div class="orders-stat-label">Total Pesanan</div>
+                                    </div>
+                                </div>
+
+                                <div class="orders-stat">
+                                    <div class="orders-stat-icon orange">
+                                        <i class="bi bi-clock-history"></i>
+                                    </div>
+                                    <div>
+                                        <div class="orders-stat-number">{{ $totalDiproses }}</div>
+                                        <div class="orders-stat-label">Sedang Diproses</div>
+                                    </div>
+                                </div>
+
+                                <div class="orders-stat">
+                                    <div class="orders-stat-icon gold">
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <div>
+                                        <div class="orders-stat-number">{{ $unratedCount }}</div>
+                                        <div class="orders-stat-label">Perlu Dinilai</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="orders-filter-tabs">
+                                <a href="{{ route('dashboard') }}?menu=orders"
+                                    class="filter-tab-btn {{ $activeFilter !== 'unrated' ? 'active' : '' }}">
+                                    <span>Semua Pesanan</span>
+                                </a>
+
+                                <a href="{{ route('dashboard') }}?menu=orders&filter=unrated"
+                                    class="filter-tab-btn {{ $activeFilter === 'unrated' ? 'active' : '' }}">
+                                    <i class="bi bi-star-fill"></i>
+                                    <span>Perlu Dinilai</span>
+                                    @if ($unratedCount > 0)
+                                        <span class="filter-tab-badge">{{ $unratedCount }}</span>
+                                    @endif
+                                </a>
+                            </div>
+
+                            @if ($displayedOrders->count())
+                                <div class="orders-list">
+
+                                    @foreach ($displayedOrders as $order)
+                                        @php
+                                            $status = strtolower((string) $order->status);
+
+                                            $statusClass = match ($status) {
+                                                'pending' => 'status-pending',
+                                                'processing' => 'status-processing',
+                                                'shipped' => 'status-shipped',
+                                                'completed' => 'status-completed',
+                                                'cancelled' => 'status-cancelled',
+                                                default => 'status-pending',
+                                            };
+
+                                            $statusLabel = match ($status) {
+                                                'pending' => 'Menunggu',
+                                                'processing' => 'Diproses',
+                                                'shipped' => 'Dikirim',
+                                                'completed' => 'Selesai',
+                                                'cancelled' => 'Dibatalkan',
+                                                default => ucfirst($status),
+                                            };
+
+                                            $orderReviews = ($userReviewsByOrder->get($order->id) ?? collect())
+                                                ->keyBy('product_id');
+                                        @endphp
+
+                                        <div class="order-card-modern">
+
+                                            <div class="order-card-header">
+                                                <div class="order-card-header-left">
+                                                    <span class="order-card-number">
+                                                        #PM{{ str_pad($order->id, 6, '0', STR_PAD_LEFT) }}
+                                                    </span>
+
+                                                    <span class="order-card-date">
+                                                        <i class="bi bi-calendar3"></i>
+                                                        {{ $order->created_at?->format('d M Y, H:i') ?? '-' }}
+                                                    </span>
+
+                                                    <span class="order-status-badge {{ $statusClass }}">
+                                                        {{ $statusLabel }}
+                                                    </span>
+                                                </div>
+
+                                                <div class="order-card-header-right">
+                                                    <span class="order-card-price">
+                                                        Rp{{ number_format($order->total_price ?? 0, 0, ',', '.') }}
+                                                    </span>
+
+                                                    <a href="{{ route('customer.orders.show', $order->id) }}"
+                                                        class="order-detail-button">
+                                                        Detail
+                                                        <i class="bi bi-arrow-right"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                            <div class="order-items-stack">
+                                                @foreach ($order->items as $item)
+                                                    @php
+                                                        $itemProduct = $item->product;
+                                                        $itemImg = $itemProduct?->image ?? null;
+                                                        $existingReview = $itemProduct ? $orderReviews->get($itemProduct->id) : null;
+                                                    @endphp
+
+                                                    <div class="order-item-row">
+                                                        <div class="order-product-info">
+                                                            @if ($itemImg && file_exists(public_path('image/' . ltrim($itemImg, '/'))))
+                                                                <img
+                                                                    src="{{ asset('image/' . ltrim($itemImg, '/')) }}"
+                                                                    alt="{{ $itemProduct->name }}"
+                                                                    class="order-product-image">
+                                                            @elseif ($itemImg && file_exists(public_path('storage/' . ltrim($itemImg, '/'))))
+                                                                <img
+                                                                    src="{{ asset('storage/' . ltrim($itemImg, '/')) }}"
+                                                                    alt="{{ $itemProduct->name }}"
+                                                                    class="order-product-image">
+                                                            @else
+                                                                <div class="order-product-placeholder">
+                                                                    <i class="fa-solid fa-pizza-slice"></i>
+                                                                </div>
+                                                            @endif
+
+                                                            <div>
+                                                                <div class="order-product-name">
+                                                                    {{ $itemProduct->name ?? 'Produk tidak ditemukan' }}
+                                                                </div>
+
+                                                                <div class="order-product-count">
+                                                                    Qty: {{ $item->quantity }} item
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        {{-- BINTANG & ULASAN LANGSUNG DI SAMPING PRODUK UNTUK PESANAN SELESAI --}}
+                                                        @if ($status === 'completed' && $itemProduct)
+                                                            <div class="inline-review-side">
+                                                                @if ($existingReview)
+                                                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                                                        <div style="display: flex; align-items: center; gap: 6px; font-size: 14px;">
+                                                                            <span style="color: #f59e0b; letter-spacing: 1px;">
+                                                                                @for ($s = 1; $s <= 5; $s++)
+                                                                                    <i class="bi {{ $s <= $existingReview->rating ? 'bi-star-fill' : 'bi-star' }}"></i>
+                                                                                @endfor
+                                                                            </span>
+                                                                            <strong style="font-size: 12.5px; color: #16834c;">Sudah Dinilai</strong>
+                                                                        </div>
+                                                                    </div>
+                                                                    @if ($existingReview->comment)
+                                                                        <p style="margin: 5px 0 0; font-size: 13px; color: #6e5f57; font-style: italic;">
+                                                                            "{{ $existingReview->comment }}"
+                                                                        </p>
+                                                                    @endif
+                                                                @else
+                                                                    <form action="{{ route('reviews.store') }}" method="POST" class="inline-review-form">
+                                                                        @csrf
+                                                                        <input type="hidden" name="order_id" value="{{ $order->id }}">
+                                                                        <input type="hidden" name="product_id" value="{{ $itemProduct->id }}">
+
+                                                                        {{-- 5 Bintang Interaktif --}}
+                                                                        <div class="star-rating-wrap">
+                                                                            <div class="star-rating-group">
+                                                                                @for ($star = 5; $star >= 1; $star--)
+                                                                                    <input
+                                                                                        type="radio"
+                                                                                        id="star-{{ $order->id }}-{{ $itemProduct->id }}-{{ $star }}"
+                                                                                        name="rating"
+                                                                                        value="{{ $star }}"
+                                                                                        required
+                                                                                        style="display: none;"
+                                                                                        onchange="updateRatingText(this, {{ $star }})"
+                                                                                    >
+                                                                                    <label
+                                                                                        for="star-{{ $order->id }}-{{ $itemProduct->id }}-{{ $star }}"
+                                                                                        title="{{ $star }} Bintang"
+                                                                                    >
+                                                                                        <i class="bi bi-star-fill"></i>
+                                                                                    </label>
+                                                                                @endfor
+                                                                            </div>
+                                                                            <span class="star-rating-label-text">Pilih bintang</span>
+                                                                        </div>
+
+                                                                        {{-- Input Ulasan --}}
+                                                                        <input
+                                                                            type="text"
+                                                                            name="comment"
+                                                                            class="inline-review-input"
+                                                                            placeholder="Tulis ulasan produk ini..."
+                                                                        >
+
+                                                                        {{-- Tombol Kirim --}}
+                                                                        <button type="submit" class="inline-review-submit">
+                                                                            Kirim
+                                                                        </button>
+                                                                    </form>
+                                                                @endif
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                @endforeach
+                                            </div>
+
+                                            @if ($status === 'cancelled' && $order->cancellation_reason)
+                                                <div class="order-cancel-info">
+                                                    <strong>
+                                                        <i class="bi bi-exclamation-circle-fill"></i>
+                                                        Alasan Pembatalan:
+                                                    </strong>
+                                                    {{ $order->cancellation_reason }}
+                                                </div>
+                                            @endif
+
+                                        </div>
+                                    @endforeach
+
+                                </div>
+                            @else
+                                <div class="orders-empty">
+                                    <div class="orders-empty-icon">
+                                        <i class="bi {{ $activeFilter === 'unrated' ? 'bi-star' : 'bi-bag-x' }}"></i>
+                                    </div>
+
+                                    <h3>{{ $activeFilter === 'unrated' ? 'Semua Pesanan Sudah Dinilai!' : 'Belum Ada Pesanan' }}</h3>
+
+                                    <p>
+                                        {{ $activeFilter === 'unrated'
+                                            ? 'Terima kasih sudah memberikan penilaian untuk pesananmu.'
+                                            : 'Kamu belum melakukan transaksi. Yuk, pesan pizza favoritmu!' }}
+                                    </p>
+
+                                    <a href="{{ $activeFilter === 'unrated' ? route('dashboard') . '?menu=orders' : route('products.index') }}" class="orders-shop-button">
+                                        <i class="bi {{ $activeFilter === 'unrated' ? 'bi-list-ul' : 'bi-cart' }}"></i>
+                                        {{ $activeFilter === 'unrated' ? 'Lihat Semua Pesanan' : 'Mulai Belanja' }}
+                                    </a>
+                                </div>
+                            @endif
+
+                        </div>
                     @else
                         <div class="empty-state">
 
@@ -2858,6 +3583,21 @@
             });
         }
 
+        function updateRatingText(inputEl, score) {
+            const labels = {
+                1: '1 - Kurang',
+                2: '2 - Cukup',
+                3: '3 - Lumayan',
+                4: '4 - Enak',
+                5: '5 - Mantap!'
+            };
+            const wrap = inputEl.closest('.star-rating-wrap');
+            const textEl = wrap ? wrap.querySelector('.star-rating-label-text') : null;
+            if (textEl) {
+                textEl.textContent = labels[score] || (score + ' Bintang');
+            }
+        }
+
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeCustomerLogoutModal();
@@ -2867,5 +3607,4 @@
     </script>
 
 </body>
-
 </html>

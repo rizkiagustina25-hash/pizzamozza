@@ -1,40 +1,50 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Produk | PizzaMozza</title>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         :root {
             --dashboard-red: #941919;
             --dashboard-red-hover: #b52d2d;
         }
+
         body {
             font-family: Calibri, 'Segoe UI', sans-serif;
             font-size: 15px;
             background: #fffaf3;
             color: #34241f;
         }
+
         a {
             color: inherit;
             text-decoration: none;
         }
+
         button,
         input {
             font: inherit;
         }
+
         button {
             cursor: pointer;
         }
+
         /* ================= SIDEBAR ================= */
+
         .sidebar {
             position: fixed;
             inset: 0 auto 0 0;
@@ -47,6 +57,7 @@
             z-index: 100;
             transition: transform .25s ease;
         }
+
         .brand {
             height: 88px;
             min-height: 88px;
@@ -56,6 +67,7 @@
             gap: 12px;
             border-bottom: 1px solid #ffffff25;
         }
+
         .brand-icon {
             width: 38px;
             height: 38px;
@@ -68,23 +80,28 @@
             color: white;
             font-size: 21px;
         }
+
         .brand-text {
             color: white;
             font-size: 26px;
             font-weight: 600;
             letter-spacing: -.3px;
         }
+
         .brand-text span {
             color: #ffffff;
         }
+
         .brand-subtitle {
             margin-top: 2px;
             color: #f2caca;
             font-size: 13px;
         }
+
         .sidebar-section {
             padding: 24px 15px;
         }
+
         .sidebar-title {
             padding: 0 12px 13px;
             color: #e9bdbd;
@@ -93,12 +110,15 @@
             letter-spacing: 1.2px;
             font-weight: 600;
         }
+
         .sidebar-menu {
             list-style: none;
         }
+
         .sidebar-menu li {
             margin-bottom: 5px;
         }
+
         .sidebar-link {
             min-height: 45px;
             display: flex;
@@ -111,11 +131,13 @@
             font-weight: 500;
             transition: .2s ease;
         }
+
         .sidebar-link:hover,
         .sidebar-link.active {
             background: var(--dashboard-red-hover);
             color: white;
         }
+
         .sidebar-icon {
             width: 20px;
             flex-shrink: 0;
@@ -124,17 +146,20 @@
             justify-content: center;
             font-size: 17px;
         }
+
         .sidebar-bottom {
             margin-top: auto;
             padding: 18px 16px;
             border-top: 1px solid #ffffff25;
         }
+
         .user-mini {
             display: flex;
             align-items: center;
             gap: 10px;
             margin-bottom: 13px;
         }
+
         .user-avatar {
             width: 40px;
             height: 40px;
@@ -149,15 +174,18 @@
             font-size: 17px;
             font-weight: 600;
         }
+
         .user-avatar img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
+
         .user-info {
             min-width: 0;
             flex: 1;
         }
+
         .user-name {
             color: white;
             font-size: 14.5px;
@@ -166,11 +194,13 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
+
         .user-role {
             margin-top: 2px;
             color: #e9bdbd;
             font-size: 13px;
         }
+
         .sidebar-logout,
         .sidebar-login {
             width: 100%;
@@ -188,15 +218,19 @@
             font-weight: 600;
             transition: .2s ease;
         }
+
         .sidebar-logout:hover,
         .sidebar-login:hover {
             background: #fbe9e9;
         }
+
         /* ================= MAIN CONTENT ================= */
+
         .main-wrapper {
             min-height: 100vh;
             margin-left: 265px;
         }
+
         .topbar {
             height: 88px;
             min-height: 88px;
@@ -210,6 +244,7 @@
             background: #fffdf9;
             border-bottom: 1px solid #f0e1d5;
         }
+
         .topbar-heading {
             display: flex;
             flex-direction: column;
@@ -217,17 +252,20 @@
             min-width: 150px;
             flex-shrink: 0;
         }
+
         .topbar-title {
             margin: 0;
             font-size: 25px;
             font-weight: 600;
             color: #3b2925;
         }
+
         .topbar-description {
             margin-top: 3px;
             color: #907d73;
             font-size: 14px;
         }
+
         .topbar-actions {
             margin-left: auto;
             display: flex;
@@ -236,6 +274,7 @@
             gap: 12px;
             flex-shrink: 0;
         }
+
         .mobile-menu {
             display: none;
             width: 40px;
@@ -248,6 +287,7 @@
             background: #fbe9e4;
             color: var(--dashboard-red);
         }
+
         .cart-button {
             width: 42px;
             height: 42px;
@@ -258,6 +298,7 @@
             background: #fbe9e4;
             color: var(--dashboard-red);
         }
+
         .cart-badge {
             position: absolute;
             top: -3px;
@@ -273,6 +314,7 @@
             font-size: 11.5px;
             font-weight: 600;
         }
+
         .btn-saya {
             display: inline-flex;
             align-items: center;
@@ -287,10 +329,12 @@
             font-weight: 600;
             cursor: pointer;
         }
+
         .btn-saya:hover {
             background: #a82020;
             color: white;
         }
+
         .login-button {
             display: inline-flex;
             align-items: center;
@@ -302,13 +346,17 @@
             font-size: 15px;
             font-weight: 600;
         }
+
         .login-button:hover {
             background: var(--dashboard-red-hover);
         }
+
         .content {
             padding: 30px 30px 110px;
         }
+
         /* ================= FLASH ALERTS ================= */
+
         .flash-alert {
             display: flex;
             align-items: center;
@@ -320,44 +368,45 @@
             font-size: 14.5px;
             font-weight: 500;
         }
+
         .flash-alert.success {
             background: #eaf8ef;
             border: 1px solid #bfe6cd;
             color: #16794c;
         }
+
         .flash-alert.error {
             background: #fff0f0;
             border: 1px solid #f5c2c2;
             color: #a81c1c;
         }
+
         .flash-alert-left {
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        /* ================= PRODUCT HEADING ================= */
-        .page-title {
-            margin-bottom: 6px;
-            font-size: 30px;
-            font-weight: 600;
-        }
-        .page-subtitle {
-            margin-bottom: 25px;
-            color: #907d73;
-            font-size: 15.5px;
-        }
+
         /* ================= SEARCH ================= */
+
         .search-form {
             display: flex;
             align-items: center;
             gap: 10px;
             margin-bottom: 25px;
+            padding: 9px;
+            background: #fff;
+            border: 1px solid #f0dfd3;
+            border-radius: 15px;
+            box-shadow: 0 7px 22px rgba(83, 38, 22, .045);
         }
+
         .search-input-wrapper {
             flex: 1;
             min-width: 0;
             position: relative;
         }
+
         .search-input-wrapper i {
             position: absolute;
             left: 15px;
@@ -366,166 +415,256 @@
             color: #99877e;
             font-size: 15px;
         }
+
         .search-form input {
             width: 100%;
+            min-height: 45px;
             padding: 13px 15px 13px 42px;
-            border: 1px solid #eadbd0;
-            border-radius: 9px;
-            background: white;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: #fffaf6;
             outline: none;
             font-size: 15px;
+            transition: .25s ease;
         }
+
         .search-form input:focus {
-            border-color: var(--dashboard-red);
+            border-color: #d9a29a;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(148, 25, 25, .07);
         }
+
         .search-form button {
             min-height: 45px;
-            padding: 0 20px;
+            padding: 0 24px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             background: var(--dashboard-red);
             color: white;
             font-size: 14.5px;
             font-weight: 600;
+            box-shadow: 0 5px 12px rgba(148, 25, 25, .16);
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
         }
+
         .search-form button:hover {
+            transform: translateY(-2px);
             background: var(--dashboard-red-hover);
+            box-shadow: 0 8px 17px rgba(148, 25, 25, .22);
         }
+
         /* ================= PRODUCT GRID ================= */
+
         .product-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 23px;
+            gap: 25px;
+            align-items: stretch;
         }
+
         .product-card {
+            position: relative;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            background: white;
             border: 1px solid #f0dfd3;
-            border-radius: 20px;
-            transition: .2s ease;
+            border-radius: 21px;
+            background: linear-gradient(180deg, #ffffff 0%, #fffdfb 100%);
+            box-shadow: 0 5px 17px rgba(75, 34, 20, .045);
+            transition: transform .32s cubic-bezier(.2, .8, .2, 1),
+                box-shadow .32s ease, border-color .32s ease;
+            animation: productCardIn .55s both;
         }
+
+        .product-card:nth-child(4n + 2) {
+            animation-delay: .05s;
+        }
+
+        .product-card:nth-child(4n + 3) {
+            animation-delay: .1s;
+        }
+
+        .product-card:nth-child(4n + 4) {
+            animation-delay: .15s;
+        }
+
         .product-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(80, 35, 20, 0.08);
+            transform: translateY(-8px);
+            border-color: #e7c4b5;
+            box-shadow: 0 18px 35px rgba(89, 37, 20, .13);
         }
+
         .product-image {
+            position: relative;
             width: 100%;
-            height: 213px;
+            height: 225px;
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background: #f8f0e9;
+            background: radial-gradient(circle at 50% 40%, #fff7ed 0%, #f4e4d5 100%);
             font-size: 55px;
+            isolation: isolate;
         }
+
         .product-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
+            transition: transform .65s cubic-bezier(.2, .8, .2, 1), filter .4s ease;
         }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.075);
+            filter: saturate(1.08);
+        }
+
         .product-content {
             flex: 1;
             display: flex;
             flex-direction: column;
-            padding: 18px 19px 20px;
+            padding: 18px 18px 19px;
         }
+
         .product-content h3 {
-            margin-bottom: 6px;
-            color: #34241f;
+            margin-bottom: 8px;
+            color: #35221d;
             font-size: 18px;
-            font-weight: 600;
+            line-height: 1.3;
+            font-weight: 800;
+            letter-spacing: .1px;
         }
+
+        .product-content h3 a {
+            transition: color .2s ease;
+        }
+
+        .product-content h3 a:hover {
+            color: #a51f1f;
+        }
+
         /* ================= RATING BINTANG ================= */
+
         .product-rating {
+            width: fit-content;
+            min-height: 27px;
             display: flex;
             align-items: center;
             gap: 5px;
-            margin-bottom: 10px;
-            font-size: 13px;
-            color: #8b776d;
+            margin-bottom: 12px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: #fff6e8;
+            color: #92704e;
+            font-size: 12px;
         }
+
         .product-rating i {
-            color: #f59e0b;
+            color: #f3a51b;
             font-size: 13.5px;
         }
+
         .product-rating strong {
-            color: #34241f;
+            color: #5c4030;
             font-weight: 700;
         }
+
         .product-price {
-            margin-bottom: 16px;
-            color: #941919;
-            font-size: 17.5px;
-            font-weight: 600;
+            margin-bottom: 17px;
+            color: #a21e1e;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.2px;
         }
+
         .product-price small {
             display: block;
-            color: #8b776d;
+            margin-top: 5px;
+            color: #9a887e;
             font-size: 12px;
             font-weight: 500;
-            margin-top: 2px;
         }
+
         /* ================= CARD ACTION BUTTONS ================= */
+
         .product-actions {
             margin-top: auto;
             display: grid;
             grid-template-columns: 1fr 1.35fr;
-            gap: 8px;
+            gap: 9px;
         }
+
         .product-actions form {
             margin: 0;
             display: flex;
         }
+
         .btn-detail,
         .btn-add-cart,
         .btn-preorder {
             width: 100%;
-            min-height: 41px;
+            min-height: 42px;
             padding: 9px 10px;
-            border-radius: 9px;
+            border-radius: 10px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 700;
             text-align: center;
-            transition: .2s ease;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
             white-space: nowrap;
         }
+
         .btn-detail {
-            background: #fff8f7;
+            background: #fffaf7;
             color: var(--dashboard-red);
-            border: 1.5px solid #e2b8b8;
+            border: 1.5px solid #e6b9b0;
         }
+
         .btn-detail:hover {
-            background: #fdecec;
+            transform: translateY(-2px);
+            background: #fff0ec;
             border-color: var(--dashboard-red);
+            box-shadow: 0 5px 12px rgba(148, 25, 25, .08);
         }
+
         .btn-add-cart {
             border: none;
-            background: var(--dashboard-red);
+            background: linear-gradient(135deg, #941919 0%, #b52d2d 100%);
             color: white;
+            box-shadow: 0 5px 12px rgba(148, 25, 25, .15);
         }
+
         .btn-add-cart:hover {
-            background: var(--dashboard-red-hover);
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #a51f1f 0%, #c43b32 100%);
+            box-shadow: 0 8px 16px rgba(148, 25, 25, .22);
         }
+
         .btn-add-cart:disabled {
             opacity: 0.75;
             cursor: wait;
         }
+
         .btn-preorder {
             border: none;
             background: #16874b;
             color: white;
+            box-shadow: 0 5px 12px rgba(22, 135, 75, .14);
         }
+
         .btn-preorder:hover {
+            transform: translateY(-2px);
             background: #126e3d;
+            box-shadow: 0 8px 16px rgba(22, 135, 75, .2);
         }
+
         /* ================= FLOATING BOTTOM CART BAR ================= */
+
         .floating-cart-bar {
             position: fixed;
             bottom: 22px;
@@ -545,37 +684,45 @@
             z-index: 90;
             opacity: 0;
             pointer-events: none;
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, *background* 0.2s ease;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, background 0.2s ease;
         }
+
         .floating-cart-bar.visible {
             transform: translate(-50%, 0);
             opacity: 1;
             pointer-events: auto;
         }
+
         .floating-cart-bar:hover {
             background: linear-gradient(135deg, #a61d1d 0%, #c62b2b 100%);
             transform: translate(-50%, -2px);
         }
+
         .floating-cart-bar.pulse {
             animation: cartBarBounce 0.35s ease;
         }
+
         @keyframes cartBarBounce {
             0% {
                 transform: translate(-50%, 0) scale(1);
             }
+
             50% {
                 transform: translate(-50%, -4px) scale(1.02);
             }
+
             100% {
                 transform: translate(-50%, 0) scale(1);
             }
         }
+
         .floating-cart-left {
             display: flex;
             align-items: center;
             gap: 13px;
             min-width: 0;
         }
+
         .floating-bag-wrap {
             position: relative;
             width: 38px;
@@ -587,6 +734,7 @@
             font-size: 18px;
             flex-shrink: 0;
         }
+
         .floating-bag-badge {
             position: absolute;
             top: -5px;
@@ -603,29 +751,34 @@
             place-items: center;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
         }
+
         .floating-cart-text strong {
             display: block;
             font-size: 15.5px;
             font-weight: 700;
             letter-spacing: 0.1px;
         }
+
         .floating-cart-text span {
             display: block;
             font-size: 12.5px;
             color: #fad8d8;
             margin-top: 1px;
         }
+
         .floating-cart-right {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-shrink: 0;
         }
+
         .floating-cart-total {
             font-size: 18px;
             font-weight: 700;
             letter-spacing: 0.2px;
         }
+
         .floating-checkout-pill {
             display: inline-flex;
             align-items: center;
@@ -636,29 +789,36 @@
             font-size: 13px;
             font-weight: 600;
         }
+
         /* ================= EMPTY STATE ================= */
+
         .empty-products {
             grid-column: 1 / -1;
-            padding: 45px 20px;
+            padding: 55px 24px;
             text-align: center;
-            background: white;
+            background: linear-gradient(145deg, #fff 0%, #fff8f1 100%);
             border: 1px dashed #e4c9b7;
             border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(75, 34, 20, .045);
         }
+
         .empty-products i {
             color: var(--dashboard-red);
             font-size: 43px;
         }
+
         .empty-products h3 {
             margin: 14px 0 8px;
             font-size: 19px;
             font-weight: 600;
         }
+
         .empty-products p {
             color: #907d73;
             font-size: 14.5px;
             line-height: 1.6;
         }
+
         .empty-products a {
             display: inline-block;
             margin-top: 17px;
@@ -669,19 +829,28 @@
             font-size: 14.5px;
             font-weight: 600;
         }
+
         .result-info {
             margin-bottom: 17px;
+            padding: 10px 13px;
+            border-left: 3px solid #d99b32;
+            border-radius: 0 9px 9px 0;
+            background: #fff6e8;
             color: #907d73;
             font-size: 14.5px;
         }
+
         /* ================= FOOTER ================= */
+
         .footer {
             padding: 25px;
             text-align: center;
             color: #99877e;
             font-size: 13.5px;
         }
+
         /* ================= LOGOUT MODAL ================= */
+
         .logout-modal {
             position: fixed;
             inset: 0;
@@ -692,9 +861,11 @@
             padding: 20px;
             background: rgba(35, 15, 15, 0.55);
         }
+
         .logout-modal.show {
             display: flex;
         }
+
         .logout-dialog {
             width: 100%;
             max-width: 380px;
@@ -706,6 +877,7 @@
             box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
             animation: popupFadeIn .2s ease;
         }
+
         .logout-modal-icon {
             width: 65px;
             height: 65px;
@@ -718,21 +890,25 @@
             color: var(--dashboard-red);
             font-size: 28px;
         }
+
         .logout-dialog h3 {
             margin-bottom: 10px;
             font-size: 23px;
             font-weight: 600;
         }
+
         .logout-dialog p {
             margin-bottom: 24px;
             color: #81716a;
             font-size: 15px;
             line-height: 1.55;
         }
+
         .logout-modal-actions {
             display: flex;
             gap: 10px;
         }
+
         .logout-modal-actions button {
             flex: 1;
             min-height: 42px;
@@ -741,59 +917,91 @@
             font-weight: 600;
             cursor: pointer;
         }
+
         .cancel-logout {
             border: 1px solid #e5d4c9;
             background: white;
             color: #59453d;
         }
+
         .cancel-logout:hover {
             background: #f5ebe3;
         }
+
         .confirm-logout {
             border: none;
             background: var(--dashboard-red);
             color: white;
         }
+
         .confirm-logout:hover {
             background: var(--dashboard-red-hover);
         }
+
         @keyframes popupFadeIn {
             from {
                 opacity: 0;
                 transform: translateY(10px) scale(.98);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
             }
         }
+
+        @keyframes productCardIn {
+            from {
+                opacity: 0;
+                transform: translateY(13px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         /* ================= RESPONSIVE ================= */
+
         @media(max-width: 1280px) {
             .product-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
+
         @media(max-width: 1000px) {
             .product-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 19px;
+            }
+
+            .product-image {
+                height: 205px;
             }
         }
+
         @media(max-width: 800px) {
             .sidebar {
                 transform: translateX(-100%);
             }
+
             .sidebar.open {
                 transform: translateX(0);
             }
+
             .main-wrapper {
                 margin-left: 0;
             }
+
             .mobile-menu {
                 display: inline-flex;
             }
+
             .content {
                 padding: 22px 18px 110px;
             }
+
             .floating-cart-bar {
                 left: 50%;
                 width: calc(100% - 28px);
@@ -801,240 +1009,69 @@
                 padding: 14px 18px;
             }
         }
+
         @media(max-width: 550px) {
             .topbar {
                 padding: 12px 15px;
                 gap: 10px;
             }
+
             .topbar-heading {
                 min-width: 0;
                 flex: 1;
             }
+
             .topbar-title {
                 font-size: 20px;
             }
+
             .topbar-description {
                 font-size: 12.5px;
             }
+
             .topbar-actions {
                 gap: 8px;
             }
+
             .btn-saya,
             .login-button {
                 padding: 10px 12px;
             }
+
             .content {
                 padding: 20px 14px 110px;
             }
+
             .product-grid {
                 grid-template-columns: 1fr;
+                gap: 17px;
             }
+
+            .product-card {
+                border-radius: 18px;
+            }
+
             .product-image {
-                height: 220px;
+                height: 225px;
             }
+
+            .product-content {
+                padding: 16px;
+            }
+
             .search-form {
                 gap: 7px;
             }
+
             .search-form button {
                 padding: 0 13px;
             }
+
             .floating-checkout-pill {
                 display: none;
             }
         }
-        /* =====================================================
-           POLISH KHUSUS AREA PRODUK - MODERN PIZZAMOZZA
-           Tidak mengubah route, query, form, atau fungsi Laravel.
-        ====================================================== */
-        .page-title {
-            color: #3b211d;
-            letter-spacing: -.7px;
-            font-size: 31px;
-            font-weight: 800;
-        }
-        .page-subtitle {
-            color: #927b70;
-            margin-bottom: 22px;
-            line-height: 1.6;
-        }
-        .search-form {
-            padding: 9px;
-            gap: 10px;
-            background: #fff;
-            border: 1px solid #f0dfd3;
-            border-radius: 15px;
-            box-shadow: 0 7px 22px rgba(83, 38, 22, .045);
-        }
-        .search-input-wrapper input {
-            min-height: 45px;
-            border: 1px solid transparent;
-            border-radius: 10px;
-            background: #fffaf6;
-            transition: .25s ease;
-        }
-        .search-input-wrapper input:focus {
-            border-color: #d9a29a;
-            background: #fff;
-            box-shadow: 0 0 0 4px rgba(148, 25, 25, .07);
-        }
-        .search-form button {
-            min-height: 45px;
-            padding: 0 24px;
-            border-radius: 10px;
-            box-shadow: 0 5px 12px rgba(148, 25, 25, .16);
-            transition: transform .2s ease, box-shadow .2s ease, *background* .2s ease;
-        }
-        .search-form button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 17px rgba(148, 25, 25, .22);
-        }
-        .product-grid {
-            gap: 25px;
-            align-items: stretch;
-        }
-        .product-card {
-            position: relative;
-            border: 1px solid #f0dfd3;
-            border-radius: 21px;
-            background: linear-gradient(180deg, #ffffff 0%, #fffdfb 100%);
-            box-shadow: 0 5px 17px rgba(75, 34, 20, .045);
-            transition: transform .32s cubic-bezier(.2,.8,.2,1),
-                        box-shadow .32s ease, border-color .32s ease;
-            animation: productCardIn .55s both;
-        }
-        .product-card:nth-child(4n + 2) { animation-delay: .05s; }
-        .product-card:nth-child(4n + 3) { animation-delay: .1s; }
-        .product-card:nth-child(4n + 4) { animation-delay: .15s; }
-        .product-card:hover {
-            transform: translateY(-8px);
-            border-color: #e7c4b5;
-            box-shadow: 0 18px 35px rgba(89, 37, 20, .13);
-        }
-        .product-image {
-            position: relative;
-            height: 225px;
-            background:
-                radial-gradient(circle at 50% 40%, #fff7ed 0%, #f4e4d5 100%);
-            isolation: isolate;
-        }
-        .product-image img {
-            display: block;
-            transition: transform .65s cubic-bezier(.2,.8,.2,1),
-                        filter .4s ease;
-        }
-        .product-card:hover .product-image img {
-            transform: scale(1.075);
-            filter: saturate(1.08);
-        }
-        .product-content {
-            padding: 18px 18px 19px;
-        }
-        .product-content h3 {
-            margin-bottom: 8px;
-            color: #35221d;
-            font-size: 18px;
-            line-height: 1.3;
-            font-weight: 800;
-            letter-spacing: .1px;
-        }
-        .product-content h3 a {
-            transition: color .2s ease;
-        }
-        .product-content h3 a:hover {
-            color: #a51f1f;
-        }
-        .product-rating {
-            width: fit-content;
-            min-height: 27px;
-            margin-bottom: 12px;
-            padding: 4px 9px;
-            border-radius: 999px;
-            background: #fff6e8;
-            color: #92704e;
-            font-size: 12px;
-        }
-        .product-rating i {
-            color: #f3a51b;
-        }
-        .product-rating strong {
-            color: #5c4030;
-        }
-        .product-price {
-            margin-bottom: 17px;
-            color: #a21e1e;
-            font-size: 19px;
-            font-weight: 800;
-            letter-spacing: -.2px;
-        }
-        .product-price small {
-            margin-top: 5px;
-            color: #9a887e;
-            font-size: 12px;
-            font-weight: 500;
-        }
-        .product-actions {
-            gap: 9px;
-        }
-        .btn-detail,
-        .btn-add-cart,
-        .btn-preorder {
-            min-height: 42px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
-            transition: transform .2s ease, box-shadow .2s ease,
-                        *background* .2s ease, border-color .2s ease;
-        }
-        .btn-detail {
-            background: #fffaf7;
-            border-color: #e6b9b0;
-        }
-        .btn-detail:hover {
-            transform: translateY(-2px);
-            background: #fff0ec;
-            box-shadow: 0 5px 12px rgba(148, 25, 25, .08);
-        }
-        .btn-add-cart {
-            background: linear-gradient(135deg, #941919 0%, #b52d2d 100%);
-            box-shadow: 0 5px 12px rgba(148, 25, 25, .15);
-        }
-        .btn-add-cart:hover {
-            transform: translateY(-2px);
-            background: linear-gradient(135deg, #a51f1f 0%, #c43b32 100%);
-            box-shadow: 0 8px 16px rgba(148, 25, 25, .22);
-        }
-        .btn-preorder {
-            box-shadow: 0 5px 12px rgba(22, 135, 75, .14);
-        }
-        .btn-preorder:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(22, 135, 75, .2);
-        }
-        .result-info {
-            padding: 10px 13px;
-            border-left: 3px solid #d99b32;
-            border-radius: 0 9px 9px 0;
-            background: #fff6e8;
-        }
-        .empty-products {
-            padding: 55px 24px;
-            background: linear-gradient(145deg, #fff 0%, #fff8f1 100%);
-            box-shadow: 0 8px 24px rgba(75, 34, 20, .045);
-        }
-        @keyframes productCardIn {
-            from { opacity: 0; transform: translateY(13px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @media (max-width: 1000px) {
-            .product-grid { gap: 19px; }
-            .product-image { height: 205px; }
-        }
-        @media (max-width: 550px) {
-            .product-grid { gap: 17px; }
-            .product-card { border-radius: 18px; }
-            .product-image { height: 225px; }
-            .product-content { padding: 16px; }
-        }
+
         @media (prefers-reduced-motion: reduce) {
             .product-card,
             .product-image img,
@@ -1047,6 +1084,7 @@
         }
     </style>
 </head>
+
 <body>
     @php
         $cartItems = session()->get('cart', []);
@@ -1059,17 +1097,19 @@
             $qty = (int) ($item['quantity'] ?? 1);
             return $price * $qty;
         });
-        // Tujuan saat floating cart bar diklik
+
         $checkoutUrl = \Illuminate\Support\Facades\Route::has('checkout.index')
             ? route('checkout.index')
             : (\Illuminate\Support\Facades\Route::has('checkout')
                 ? route('checkout')
                 : route('cart.index'));
+
         $addToCartUrl = \Illuminate\Support\Facades\Route::has('cart.add')
             ? route('cart.add')
             : (\Illuminate\Support\Facades\Route::has('cart.store')
                 ? route('cart.store')
                 : url('/cart/add'));
+
         $userFotoUrl = null;
         if (auth()->check() && auth()->user()->foto_profile) {
             $rawFoto = ltrim(auth()->user()->foto_profile, '/');
@@ -1082,6 +1122,7 @@
             $userFotoUrl ??= asset('profile/' . $rawFoto);
         }
     @endphp
+
     <div class="app">
         <!-- ================= SIDEBAR ================= -->
         <aside class="sidebar" id="sidebar">
@@ -1094,6 +1135,7 @@
                     <div class="brand-subtitle">Fresh, Tasty, Happiness!</div>
                 </div>
             </div>
+
             <div class="sidebar-section">
                 <div class="sidebar-title">Main Menu</div>
                 <ul class="sidebar-menu">
@@ -1134,6 +1176,7 @@
                     @endauth
                 </ul>
             </div>
+
             <div class="sidebar-bottom">
                 @auth
                     <div class="user-mini">
@@ -1155,7 +1198,11 @@
                         </div>
                     </div>
 
+
                     <button type="button" class="sidebar-logout" style="position:relative; z-index:30; cursor:pointer;" onclick="openCustomerLogoutModal()">
+
+
+                    <button type="button" class="sidebar-logout" onclick="openCustomerLogoutModal()">
 
                         <i class="bi bi-box-arrow-right"></i>
                         Logout
@@ -1168,6 +1215,7 @@
                 @endauth
             </div>
         </aside>
+
         <!-- ================= MAIN WRAPPER ================= -->
         <div class="main-wrapper">
             <!-- ================= TOPBAR ================= -->
@@ -1175,6 +1223,16 @@
                 <button type="button" class="mobile-menu" onclick="toggleSidebar()" aria-label="Buka menu">
                     <i class="bi bi-list"></i>
                 </button>
+
+                <div class="topbar-heading">
+                    <div class="topbar-title">
+                        Produk
+                    </div>
+                    <div class="topbar-description">
+                        Temukan pizza favorit kamu.
+                    </div>
+                </div>
+
                 <div class="topbar-actions">
                     <a href="{{ route('cart.index') }}" class="cart-button" aria-label="Keranjang">
                         <i class="bi bi-cart3"></i>
@@ -1183,6 +1241,7 @@
                             {{ $cartCount }}
                         </span>
                     </a>
+
                     @guest
                         <a href="{{ route('login') }}" class="login-button">
                             Login
@@ -1195,6 +1254,7 @@
                     @endguest
                 </div>
             </header>
+
             <!-- ================= CONTENT ================= -->
             <main class="content">
                 @if (session('success'))
@@ -1205,6 +1265,7 @@
                         </div>
                     </div>
                 @endif
+
                 @if (session('error'))
                     <div class="flash-alert error">
                         <div class="flash-alert-left">
@@ -1213,12 +1274,14 @@
                         </div>
                     </div>
                 @endif
+
                 <div id="ajaxErrorBanner" class="flash-alert error" style="display: none;">
                     <div class="flash-alert-left">
                         <i class="bi bi-exclamation-circle-fill"></i>
                         <span id="ajaxErrorText"></span>
                     </div>
                 </div>
+
                 @if ($errors->any())
                     <div class="flash-alert error">
                         <div class="flash-alert-left">
@@ -1227,6 +1290,7 @@
                         </div>
                     </div>
                 @endif
+
                 <!-- PENCARIAN PRODUK -->
 
                 <form action="{{ route('products.index') }}" method="GET" class="search-form">
@@ -1238,12 +1302,14 @@
                     </div>
                     <button type="submit">Cari</button>
                 </form>
+
                 @if (request('search'))
                     <p class="result-info">
                         Menampilkan hasil pencarian untuk:
                         <strong>"{{ request('search') }}"</strong>
                     </p>
                 @endif
+
                 <!-- GRID DAFTAR PRODUK -->
                 <div class="product-grid" id="daftar-produk">
 
@@ -1257,10 +1323,10 @@
                                 $variants->count() > 0
                                     ? (float) $variants->min('price')
                                     : (float) ($product->price ?? 0);
-                            // Hitung rata-rata rating dan jumlah ulasan
+
                             $avgRating = round((float) ($product->ratings->avg('rating') ?? 0), 1);
                             $totalReviews = $product->ratings->count();
-                            // Resolusi gambar produk lintas folder (image/, images/, storage/)
+
                             $rawImg = $product->image ? ltrim($product->image, '/') : null;
                             $productImgUrl = null;
                             if ($rawImg) {
@@ -1287,6 +1353,7 @@
                             $isOutOfStock = isset($product->stock) && (int) $product->stock <= 0;
                         @endphp
 
+
                         <article class="product-card" @if ($product->is_best_seller) style="border: 2px solid #7B1E2B;" @endif>
 
                             <a href="{{ route('products.show', $product->id) }}" class="product-image" style="position: relative;">
@@ -1297,6 +1364,10 @@
                                     </span>
                                 @endif
 
+
+                        <article class="product-card">
+                            <a href="{{ route('products.show', $product->id) }}" class="product-image">
+
                                 @if ($productImgUrl)
                                     <img src="{{ $productImgUrl }}" alt="{{ $product->name }}"
                                         onerror="this.style.display='none'; this.parentElement.textContent='🍕';">
@@ -1304,12 +1375,14 @@
                                     🍕
                                 @endif
                             </a>
+
                             <div class="product-content">
                                 <h3>
                                     <a href="{{ route('products.show', $product->id) }}">
                                         {{ $product->name }}
                                     </a>
                                 </h3>
+
                                 {{-- RATING BINTANG PRODUK --}}
                                 <div class="product-rating">
                                     <i class="bi bi-star-fill"></i>
@@ -1318,6 +1391,7 @@
                                         <span>({{ $totalReviews }} ulasan)</span>
                                     @endif
                                 </div>
+
                                 <div class="product-price">
                                     Rp{{ number_format($displayPrice, 0, ',', '.') }}
                                     @if ($variants->count() > 1)
@@ -1326,11 +1400,13 @@
                                         <small>Ukuran {{ $firstVariant->name }}</small>
                                     @endif
                                 </div>
+
                                 <div class="product-actions">
                                     <a href="{{ route('products.show', $product->id) }}" class="btn-detail">
                                         <i class="bi bi-eye"></i>
                                         <span>Detail</span>
                                     </a>
+
                                     @if ($isOutOfStock)
                                         <a href="{{ route('products.show', $product->id) }}" class="btn-preorder">
                                             <i class="bi bi-clock-history"></i>
@@ -1365,12 +1441,14 @@
                     @endforelse
                 </div>
             </main>
+
             <!-- ================= FOOTER ================= -->
             <footer class="footer">
                 © {{ date('Y') }} PizzaMozza. All Rights Reserved.
             </footer>
         </div>
     </div>
+
     <!-- ================= FLOATING BOTTOM CART BAR ================= -->
     <a href="{{ $checkoutUrl }}" id="floatingCartBar"
         class="floating-cart-bar {{ $cartCount > 0 ? 'visible' : '' }}">
@@ -1384,6 +1462,7 @@
                 <span>Klik untuk lanjut ke pembayaran</span>
             </div>
         </div>
+
         <div class="floating-cart-right">
             <span class="floating-cart-total" id="floatingCartTotal">
                 Rp{{ number_format($cartTotal, 0, ',', '.') }}
@@ -1394,12 +1473,14 @@
             </span>
         </div>
     </a>
+
     <!-- ================= LOGOUT FORM & MODAL ================= -->
     @auth
         <form action="{{ route('logout') }}" method="POST" id="customerLogoutForm" style="display:none;">
             @csrf
         </form>
     @endauth
+
     <div class="logout-modal" id="customerLogoutModal">
         <div class="logout-dialog" role="dialog" aria-modal="true" aria-labelledby="customerLogoutTitle">
             <div class="logout-modal-icon">
@@ -1413,6 +1494,7 @@
             </div>
         </div>
     </div>
+
     <!-- ================= JAVASCRIPT ================= -->
     <script>
         function toggleSidebar() {
@@ -1421,11 +1503,12 @@
                 sidebar.classList.toggle('open');
             }
         }
+
         document.addEventListener('click', function(event) {
             const sidebar = document.getElementById('sidebar');
             const toggleBtn = document.querySelector('.mobile-menu');
             if (
-                window\\.innerWidth <= 800 &&
+                window.innerWidth <= 800 &&
                 sidebar &&
                 toggleBtn &&
                 sidebar.classList.contains('open') &&
@@ -1435,32 +1518,37 @@
                 sidebar.classList.remove('open');
             }
         });
-        // Modal Logout
+
         function openCustomerLogoutModal() {
             const modal = document.getElementById('customerLogoutModal');
             if (modal) modal.classList.add('show');
         }
+
         function closeCustomerLogoutModal() {
             const modal = document.getElementById('customerLogoutModal');
             if (modal) modal.classList.remove('show');
         }
+
         function confirmCustomerLogout() {
             const form = document.getElementById('customerLogoutForm');
             if (form) form.submit();
         }
+
         const logoutModal = document.getElementById('customerLogoutModal');
         if (logoutModal) {
             logoutModal.addEventListener('click', function(event) {
                 if (event.target === this) closeCustomerLogoutModal();
             });
         }
+
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') closeCustomerLogoutModal();
         });
-        // AJAX Tambah ke Keranjang & Update Floating Cart Bar
+
         function formatRupiah(angka) {
             return 'Rp' + new Intl.NumberFormat('id-ID').format(angka);
         }
+
         function showAjaxError(message) {
             const banner = document.getElementById('ajaxErrorBanner');
             const text = document.getElementById('ajaxErrorText');
@@ -1473,20 +1561,24 @@
                 });
             }
         }
+
         document.querySelectorAll('.js-ajax-cart-form').forEach(function(form) {
             form.addEventListener('submit', async function(event) {
                 event.preventDefault();
                 const submitBtn = form.querySelector('button[type="submit"]');
                 const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+
                 if (submitBtn) {
                     submitBtn.disabled = true;
                     submitBtn.innerHTML =
                         '<i class="bi bi-hourglass-split"></i><span>Menambah...</span>';
                 }
+
                 try {
                     const formData = new FormData(form);
                     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute(
                         'content');
+
                     const response = await fetch(form.action, {
                         method: 'POST',
                         headers: {
@@ -1498,30 +1590,37 @@
                         },
                         body: formData
                     });
+
                     const contentType = response.headers.get('content-type') || '';
                     if (!contentType.includes('application/json')) {
                         form.submit();
                         return;
                     }
+
                     const data = await response.json();
                     if (!response.ok) {
                         showAjaxError(data.message || 'Gagal menambahkan produk ke keranjang.');
                         return;
                     }
+
                     const count = Number(data.cart_count ?? data.count ?? 0);
                     const total = Number(data.cart_total ?? data.total ?? 0);
+
                     const topBadge = document.getElementById('topbarCartBadge');
                     if (topBadge) {
                         topBadge.textContent = count;
                         topBadge.style.display = count > 0 ? 'grid' : 'none';
                     }
+
                     const floatingBar = document.getElementById('floatingCartBar');
                     const floatingBagBadge = document.getElementById('floatingBagBadge');
                     const floatingCountText = document.getElementById('floatingCartCountText');
                     const floatingTotal = document.getElementById('floatingCartTotal');
+
                     if (floatingBagBadge) floatingBagBadge.textContent = count;
                     if (floatingCountText) floatingCountText.textContent = count + ' Item di Keranjang';
                     if (floatingTotal) floatingTotal.textContent = formatRupiah(total);
+
                     if (floatingBar) {
                         if (count > 0) {
                             floatingBar.classList.add('visible');
@@ -1532,6 +1631,7 @@
                             floatingBar.classList.remove('visible');
                         }
                     }
+
                     if (submitBtn) {
                         submitBtn.innerHTML = '<i class="bi bi-check-lg"></i><span>Ditambah</span>';
                         setTimeout(() => {
@@ -1543,6 +1643,7 @@
                 } finally {
                     if (submitBtn) {
                         submitBtn.disabled = false;
+                    }
                 }
             });
         });
@@ -1550,4 +1651,5 @@
 
 @includeIf('partials.logout-modal')
 </body>
+
 </html>

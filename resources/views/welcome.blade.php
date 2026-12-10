@@ -435,9 +435,14 @@
             <button class="category-btn" data-category="snack" type="button">
                 <i class="fa-solid fa-burger"></i> Snack
             </button>
+
             <button class="category-btn" data-category="paket" type="button">
                 <i class="fa-solid fa-box"></i> Paket Hemat
             </button>
+
+
+
+
         </div>
 
         <div class="product-grid" id="productGrid">
