@@ -1012,6 +1012,54 @@
     {{-- MODAL KONFIRMASI LOGOUT --}}
     <div id="logoutModal" class="modal-overlay">
 
+<<<<<<< Updated upstream
+=======
+            <form action="{{ route('karyawan.products.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                    <div style="grid-column:1/-1;">
+                        <label class="block text-sm font-semibold mb-1">Nama Produk <span style="color:#b91c1c">*</span></label>
+                        <input name="name" value="{{ old('name') }}" required maxlength="255" class="w-full border rounded-lg px-3 py-2" placeholder="Contoh: Pizza Mozzarella">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Kategori <span style="color:#b91c1c">*</span></label>
+                        <select name="category" required class="w-full border rounded-lg px-3 py-2">
+                            <option value="">Pilih kategori</option>
+                            <option value="Pizza" @selected(old('category') == 'Pizza')>Pizza</option>
+                            <option value="Snack" @selected(old('category') == 'Snack')>Snack</option>
+                           
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Harga Dasar (Rp) <span style="color:#b91c1c">*</span></label>
+                        <input type="number" name="price" value="{{ old('price') }}" min="0" step="1" required class="w-full border rounded-lg px-3 py-2" placeholder="30000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Stok <span style="color:#b91c1c">*</span></label>
+                        <input type="number" name="stock" value="{{ old('stock', 0) }}" min="0" required class="w-full border rounded-lg px-3 py-2" placeholder="10">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Foto Produk</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="w-full border rounded-lg px-3 py-2">
+                        <small style="color:#888;">JPG, PNG, WEBP. Maksimal 2 MB.</small>
+                    </div>
+                    <div style="grid-column:1/-1;">
+                        <label class="block text-sm font-semibold mb-1">Deskripsi</label>
+                        <textarea name="description" rows="3" class="w-full border rounded-lg px-3 py-2" placeholder="Deskripsi produk...">{{ old('description') }}</textarea>
+                    </div>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+                    <button type="button" onclick="closeProductModal()" class="cancel-button" style="padding:10px 18px;">Batal</button>
+                    <button type="submit" class="confirm-button" style="padding:10px 20px;">Simpan Produk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {{-- MODAL LOGOUT --}}
+    <div id="logoutModal" class="modal-overlay" onclick="closeLogoutModal()">
+>>>>>>> Stashed changes
         <div class="modal-box" onclick="event.stopPropagation()">
 
             <div class="modal-icon">
