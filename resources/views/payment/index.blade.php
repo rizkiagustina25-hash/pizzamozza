@@ -642,17 +642,17 @@ body {
 <header class="header">
 
     <a href="{{ route('dashboard') }}" class="logo">
-        ðŸ• PizzaMozza
+        🍕 PizzaMozza
     </a>
 
     <div class="header-actions">
 
         <a href="{{ route('checkout.index') }}" class="back-checkout">
-            â† Kembali ke Checkout
+            ← Kembali ke Checkout
         </a>
 
         <span class="header-title">
-            ðŸ’³ Pembayaran
+            💳 Pembayaran
         </span>
 
     </div>
@@ -800,7 +800,7 @@ body {
      style="{{ ($payment_method ?? 'qris') === 'cash' ? 'display:none;' : '' }}">
 
     <div class="guide-heading">
-        <span class="guide-icon">ðŸ’¡</span>
+        <span class="guide-icon">💡</span>
         <div>
             <strong>Cara Melakukan Pembayaran QRIS</strong>
             <p>Ikuti langkah berikut untuk menyelesaikan pesanan.</p>
@@ -840,7 +840,7 @@ body {
     </div>
 
     <div class="guide-note">
-        ðŸ”’ Pembayaran QRIS diproses melalui Midtrans.
+        🔒 Pembayaran QRIS diproses melalui Midtrans.
     </div>
 </div>
 
@@ -860,7 +860,7 @@ body {
 <div class="qris-info">
 
     <div class="guide-heading">
-        <span class="guide-icon">ðŸ’¡</span>
+        <span class="guide-icon">💡</span>
         <div>
             <strong>Cara Melakukan Pembayaran</strong>
             <p>Ikuti langkah mudah berikut untuk menyelesaikan pesanan.</p>
@@ -900,7 +900,7 @@ body {
     </div>
 
     <div class="guide-note">
-        ðŸ”’ Pembayaran diproses melalui sistem Midtrans.
+        🔒 Pembayaran diproses melalui sistem Midtrans.
     </div>
 
 </div>
@@ -916,7 +916,7 @@ body {
             <div class="card">
 
                 <h2>
-                    ðŸ›’ Ringkasan Pesanan
+                    🛒 Ringkasan Pesanan
                 </h2>
 
                 @foreach ($order->items as $item)
@@ -933,7 +933,7 @@ body {
                                 {{ $item->variant->name }}
                             @endif
 
-                            Ã— {{ $item->quantity }}
+                            × {{ $item->quantity }}
 
                         </div>
 

@@ -1377,7 +1377,7 @@
 
                         <div class="price-range">
                             @if ($minimumPrice !== $maximumPrice)
-                                Rp{{ number_format($minimumPrice, 0, ',', '.') }} â€“ Rp{{ number_format($maximumPrice, 0, ',', '.') }}
+                                Rp{{ number_format($minimumPrice, 0, ',', '.') }} – Rp{{ number_format($maximumPrice, 0, ',', '.') }}
                             @else
                                 Rp{{ number_format($minimumPrice, 0, ',', '.') }}
                             @endif
@@ -1465,7 +1465,7 @@
                             <div class="quantity-area">
                                 <label class="section-label" for="quantityInput">Jumlah Pesanan</label>
                                 <div class="quantity-control">
-                                    <button type="button" id="qtyMinusBtn" aria-label="Kurangi jumlah">âˆ’</button>
+                                    <button type="button" id="qtyMinusBtn" aria-label="Kurangi jumlah">−</button>
                                     <input type="number" name="quantity" id="quantityInput" value="1" min="1" max="99">
                                     <button type="button" id="qtyPlusBtn" aria-label="Tambah jumlah">+</button>
                                 </div>
@@ -1527,7 +1527,7 @@
                 <div class="info-panel">
 
                     <span class="category-pill">
-                        {{ $isPizza ? 'ðŸ•' : 'ðŸ½ï¸' }}
+                        {{ $isPizza ? '🍕' : '🍽️' }}
                         {{ ucfirst($product->category ?? 'Menu') }}
                     </span>
 
@@ -1569,7 +1569,7 @@
 
                         @if ($minimumPrice !== $maximumPrice)
                             Rp{{ number_format($minimumPrice, 0, ',', '.') }}
-                            â€“ Rp{{ number_format($maximumPrice, 0, ',', '.') }}
+                            – Rp{{ number_format($maximumPrice, 0, ',', '.') }}
                         @else
                             Rp{{ number_format($minimumPrice, 0, ',', '.') }}
                         @endif
@@ -1663,7 +1663,7 @@
                             </label>
 
                             <div class="quantity-control">
-                                <button type="button" id="qtyMinusBtn" aria-label="Kurangi jumlah">âˆ’</button>
+                                <button type="button" id="qtyMinusBtn" aria-label="Kurangi jumlah">−</button>
 
                                 <input type="number" name="quantity" id="quantityInput" value="1"
                                     min="1" max="99">
@@ -1876,7 +1876,7 @@
 
     {{-- FOOTER --}}
     <footer class="site-footer">
-        Â© {{ date('Y') }} PizzaMozza. All Rights Reserved.
+        © {{ date('Y') }} PizzaMozza. All Rights Reserved.
     </footer>
 
 
