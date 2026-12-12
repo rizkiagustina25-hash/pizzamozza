@@ -1012,8 +1012,7 @@
     {{-- MODAL KONFIRMASI LOGOUT --}}
     <div id="logoutModal" class="modal-overlay">
 
-<<<<<<< Updated upstream
-=======
+
             <form action="{{ route('karyawan.products.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
@@ -1059,7 +1058,7 @@
 
     {{-- MODAL LOGOUT --}}
     <div id="logoutModal" class="modal-overlay" onclick="closeLogoutModal()">
->>>>>>> Stashed changes
+
         <div class="modal-box" onclick="event.stopPropagation()">
 
             <div class="modal-icon">

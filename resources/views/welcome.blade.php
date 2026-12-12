@@ -435,14 +435,14 @@
             <button class="category-btn" data-category="snack" type="button">
                 <i class="fa-solid fa-burger"></i> Snack
             </button>
-<<<<<<< Updated upstream
+
             <button class="category-btn" data-category="paket" type="button">
                 <i class="fa-solid fa-box"></i> Paket Hemat
             </button>
-=======
 
 
->>>>>>> Stashed changes
+
+
         </div>
 
         <div class="product-grid" id="productGrid">

@@ -983,7 +983,6 @@
 
         /* ================= ORDERS ================= */
 
-<<<<<<< Updated upstream
         .orders-card {
             overflow: hidden;
         }
@@ -1047,7 +1046,7 @@
         .status-cancelled {
             background: #ffe8e8;
             color: #d12d2d;
-=======
+
         .star-rating-wrap {
             display: inline-flex;
             align-items: center;
@@ -1088,7 +1087,7 @@
             font-weight: 700;
             color: #b45309;
             min-width: 72px;
->>>>>>> Stashed changes
+
         }
 
         /* ================= PROFILE ================= */
@@ -1831,8 +1830,7 @@
         $menu = request('menu', 'home');
         $currentMenu = $menu;
 
-<<<<<<< Updated upstream
-=======
+
         $allOrders = $allOrders ?? (auth()->check()
             ? \App\Models\Order::with(['items.product'])->where('user_id', auth()->id())->latest()->get()
             : collect());
@@ -1865,7 +1863,7 @@
                     ->count();
             });
 
->>>>>>> Stashed changes
+
         $pageTitles = [
             'home' => 'Dashboard',
             'products' => 'Produk',
@@ -2610,8 +2608,7 @@
 
                             </div>
                         @endif
-<<<<<<< Updated upstream
-=======
+
 
                     </section>
 
@@ -3328,7 +3325,7 @@
                             @endif
 
                         </div>
->>>>>>> Stashed changes
+
                     @else
                         <div class="empty-state">
 
@@ -3680,8 +3677,8 @@
 
 </body>
 
-<<<<<<< Updated upstream
+
 </html>
-=======
+
 </html>
->>>>>>> Stashed changes
+
