@@ -584,7 +584,6 @@
             mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
         }
 
-        /* Dekorasi lingkaran pada banner dihilangkan agar tampilan lebih bersih. */
         .customer-banner-decoration {
             display: none !important;
         }
@@ -908,144 +907,7 @@
             font-size: 15px;
         }
 
-        /* ================= PRODUCT (BEST SELLER) ================= */
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .product-card {
-            overflow: hidden;
-            background: white;
-            border: 1px solid #f0e1d5;
-            border-radius: 16px;
-            transition: .2s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px #0000000b;
-        }
-
-        .product-image {
-            position: relative;
-            height: 180px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f8f0e9;
-            overflow: hidden;
-        }
-
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-.product-placeholder {
-            font-size: 55px;
-        }
-
-        .product-info {
-            padding: 15px;
-        }
-
-        .product-name {
-            margin-bottom: 6px;
-            font-size: 17px;
-            font-weight: 600;
-        }
-
-        .product-price {
-            color: var(--dashboard-red);
-            font-size: 16.5px;
-            font-weight: 600;
-        }
-
-        .product-button {
-            display: block;
-            margin-top: 12px;
-            padding: 10px;
-            border-radius: 8px;
-            background: var(--dashboard-red);
-            color: white;
-            text-align: center;
-            font-size: 14.5px;
-            font-weight: 600;
-            transition: .2s ease;
-        }
-
-        .product-button:hover {
-            background: var(--dashboard-red-hover);
-        }
-
         /* ================= ORDERS ================= */
-
-        .orders-card {
-            overflow: hidden;
-        }
-
-        .order-row {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 17px 20px;
-            border-bottom: 1px solid #f0e1d5;
-        }
-
-        .order-row:last-child {
-            border-bottom: 0;
-        }
-
-        .order-number {
-            font-size: 15.5px;
-            font-weight: 600;
-        }
-
-        .order-date {
-            margin-top: 4px;
-            color: #99877e;
-            font-size: 13.5px;
-        }
-
-        .order-total {
-            margin-left: auto;
-            font-size: 15.5px;
-            font-weight: 600;
-        }
-
-        .status {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12.5px;
-            font-weight: 600;
-        }
-
-        .status-pending {
-            background: #fff4d6;
-            color: #a47700;
-        }
-
-        .status-processing {
-            background: #e7f1ff;
-            color: #2671c9;
-        }
-
-        .status-shipped {
-            background: #e8f7ff;
-            color: #1582a8;
-        }
-
-        .status-completed {
-            background: #e6f7ec;
-            color: #208447;
-        }
-
-        .status-cancelled {
-            background: #ffe8e8;
-            color: #d12d2d;
 
         .star-rating-wrap {
             display: inline-flex;
@@ -1087,7 +949,6 @@
             font-weight: 700;
             color: #b45309;
             min-width: 72px;
-
         }
 
         /* ================= PROFILE ================= */
@@ -1501,10 +1362,6 @@
             .quick-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-
-            .product-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
         }
 
         @media(max-width: 800px) {
@@ -1555,10 +1412,6 @@
                 width: 140px;
                 height: 140px;
                 font-size: 65px;
-            }
-
-            .product-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -1637,7 +1490,6 @@
 
             .dashboard-summary,
             .quick-grid,
-            .product-grid,
             .profile-grid {
                 grid-template-columns: 1fr;
             }
@@ -1663,11 +1515,9 @@
                 margin-left: 0;
             }
         }
-    
+
         /* =====================================================
            KARTU MENU DASHBOARD - DISELARASKAN DENGAN HALAMAN PRODUK
-           Hanya memperbarui tampilan Produk Best Seller.
-           Route, data, dan fungsi Blade tetap dipertahankan.
         ====================================================== */
 
         .product-grid {
@@ -1719,7 +1569,8 @@
         .product-card:hover .product-image img {
             transform: scale(1.06);
         }
-.product-placeholder {
+
+        .product-placeholder {
             font-size: 55px;
         }
 
@@ -1820,7 +1671,6 @@
                 transition: none !important;
             }
         }
-
     </style>
 </head>
 
@@ -1829,7 +1679,6 @@
     @php
         $menu = request('menu', 'home');
         $currentMenu = $menu;
-
 
         $allOrders = $allOrders ?? (auth()->check()
             ? \App\Models\Order::with(['items.product'])->where('user_id', auth()->id())->latest()->get()
@@ -1862,7 +1711,6 @@
                     ->filter(fn($item) => !in_array($item->product_id, $reviewedProductIds))
                     ->count();
             });
-
 
         $pageTitles = [
             'home' => 'Dashboard',
@@ -2144,7 +1992,6 @@
                         @php
                             $customerName = trim((string) auth()->user()->name);
 
-                            // Jika nama akun berupa alamat email, gunakan bagian nama sebelum @.
                             if (filter_var($customerName, FILTER_VALIDATE_EMAIL)) {
                                 $customerName = explode('@', $customerName)[0];
                                 $customerName = preg_replace('/[0-9._-]+/', ' ', $customerName);
@@ -2177,7 +2024,7 @@
                             </div>
 
                             <img class="customer-banner-image"
-                               src="{{ asset('images/pizza-banner.jpg') }}"
+                                src="{{ asset('images/pizza-banner.jpg') }}"
                                 alt="Pizza hangat dengan topping lezat"
                                 onerror="this.style.display='none'">
                         </section>
@@ -2487,7 +2334,7 @@
                                     <div class="product-card">
 
                                         <div class="product-image">
-@if ($resolvedImage)
+                                            @if ($resolvedImage)
                                                 <img src="{{ $resolvedImage }}" alt="{{ $product->name }}"
                                                     onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'product-placeholder\'>🍕</div>');">
                                             @else
@@ -2536,79 +2383,6 @@
                             </div>
 
                         @endif
-
-                    </section>
-                @elseif($menu === 'orders')
-                    @auth
-
-                        @if ($allOrders->count())
-                            <div class="orders-card">
-
-                                @foreach ($allOrders as $order)
-                                    @php
-                                        $status = strtolower((string) $order->status);
-
-                                        $statusClass = match ($status) {
-                                            'pending' => 'status-pending',
-                                            'processing' => 'status-processing',
-                                            'shipped' => 'status-shipped',
-                                            'completed' => 'status-completed',
-                                            'cancelled' => 'status-cancelled',
-                                            default => 'status-pending',
-                                        };
-
-                                        $statusLabel = match ($status) {
-                                            'pending' => 'Menunggu',
-                                            'processing' => 'Diproses',
-                                            'shipped' => 'Dikirim',
-                                            'completed' => 'Selesai',
-                                            'cancelled' => 'Dibatalkan',
-                                            default => ucfirst($status),
-                                        };
-                                    @endphp
-
-                                    <a href="{{ route('customer.orders.show', $order->id) }}" class="order-row">
-
-                                        <div>
-
-                                            <div class="order-number">
-                                                #{{ $order->id }}
-                                            </div>
-
-                                            <div class="order-date">
-                                                {{ $order->created_at?->format('d M Y, H:i') ?? '-' }}
-                                            </div>
-
-                                        </div>
-
-                                        <div class="order-total">
-                                            Rp {{ number_format($order->total_price ?? 0, 0, ',', '.') }}
-                                        </div>
-
-                                        <span class="status {{ $statusClass }}">
-                                            {{ $statusLabel }}
-                                        </span>
-
-                                    </a>
-                                @endforeach
-
-                            </div>
-                        @else
-                            <div class="empty-state">
-
-                                <div class="empty-icon">🛒</div>
-
-                                <h3>Belum ada pesanan</h3>
-
-                                <p>Kamu belum melakukan transaksi.</p>
-
-                                <a href="{{ route('products.index') }}" class="btn-primary">
-                                    Mulai Belanja
-                                </a>
-
-                            </div>
-                        @endif
-
 
                     </section>
 
@@ -3325,7 +3099,6 @@
                             @endif
 
                         </div>
-
                     @else
                         <div class="empty-state">
 
@@ -3342,6 +3115,7 @@
                         </div>
 
                     @endauth
+
                 @elseif($menu === 'profile')
                     @auth
 
@@ -3676,9 +3450,4 @@
     </script>
 
 </body>
-
-
 </html>
-
-</html>
-
