@@ -1080,10 +1080,36 @@
                                     <div>
                                         <div class="info-label">Status Pembayaran</div>
                                         @if ($order->payment_status === 'paid')
-                                            <span class="status paid">Lunas</span>
-                                        @else
-                                            <span class="status unpaid">Belum Dibayar</span>
-                                        @endif
+    <span class="status paid">Lunas</span>
+@elseif ($order->payment_status === 'failed')
+    <span class="status unpaid">Pembayaran Gagal</span>
+@else
+    <span class="status unpaid">Belum Dibayar</span>
+
+    @if ($order->snap_token)
+        <form
+            action="{{ route('customer.orders.check-payment', $order->id) }}"
+            method="POST"
+            style="margin-top: 10px;"
+        >
+            @csrf
+            <button
+                type="submit"
+                style="
+                    padding: 9px 14px;
+                    background: #941919;
+                    color: white;
+                    border: none;
+                    border-radius: 6px;
+                    cursor: pointer;
+                "
+            >
+                <i class="bi bi-arrow-clockwise"></i>
+                Periksa Status Pembayaran
+            </button>
+        </form>
+    @endif
+@endif
                                     </div>
                                 </div>
                             </section>
@@ -1133,9 +1159,39 @@
                                             </div>
 
                                             <div class="item-detail">
-                                                Ukuran: {{ $item->variant->name ?? '-' }}<br>
-                                                Jumlah: {{ $item->quantity }}
-                                            </div>
+    Ukuran: {{ $item->variant->name ?? '-' }}<br>
+    Jumlah: {{ $item->quantity }}
+</div>
+
+@if (!empty($item->toppings))
+    <div style="margin-top: 8px; font-size: 11px; color: #555;">
+        <strong>Topping:</strong>
+        @foreach ($item->toppings as $topping)
+            <div>
+                {{ $topping['name'] ?? 'Topping' }}
+                (+Rp{{ number_format((float) ($topping['price'] ?? 0), 0, ',', '.') }})
+            </div>
+        @endforeach
+    </div>
+@endif
+
+@if (!empty($item->notes))
+    <div style="
+        margin-top: 9px;
+        padding: 9px 11px;
+        background: #fff5f2;
+        border-left: 3px solid #941919;
+        border-radius: 6px;
+        color: #941919;
+        font-size: 11px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    ">
+        <i class="bi bi-chat-left-text"></i>
+        <strong>Catatan Pembeli:</strong><br>
+        {{ $item->notes }}
+    </div>
+@endif
                                         </div>
 
                                         <div class="item-price">
@@ -1197,7 +1253,7 @@
             </main>
 
             <footer class="footer">
-                © {{ date('Y') }} PizzaMozza. All Rights Reserved.
+                ┬⌐ {{ date('Y') }} PizzaMozza. All Rights Reserved.
             </footer>
 
         </div>

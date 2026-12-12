@@ -462,8 +462,378 @@
         .panel-header {
             padding: 17px;
         }
+
     }
-</style>
+
+
+        tbody tr {
+            transition: background .15s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fcf9f8;
+        }
+
+        tbody tr:hover {
+            background: #fff1ef;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .order-number {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .customer {
+            max-width: 190px;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .customer-email {
+            color: #999;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .product-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #66564e;
+            white-space: nowrap;
+        }
+
+        .product-count i {
+            color: var(--red-hover);
+        }
+
+        .total {
+            color: #29201d;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* =====================================
+           STATUS
+        ===================================== */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fff2ca;
+            color: #a66f00;
+        }
+
+        .status-processing {
+            background: #e6f2ff;
+            color: #2773ad;
+        }
+
+        .status-shipped {
+            background: #fff0d7;
+            color: #c47a00;
+        }
+
+        .status-completed {
+            background: #e4f7eb;
+            color: #27814c;
+        }
+
+        .status-cancelled {
+            background: #eee;
+            color: #666;
+        }
+
+        .payment-paid {
+            color: #27814c;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .payment-pending {
+            color: #b77b00;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .date-text {
+            color: #655b56;
+            font-size: 11px;
+            line-height: 1.7;
+            white-space: nowrap;
+        }
+
+        /* =====================================
+           DETAIL BUTTON
+        ===================================== */
+
+        .detail-button {
+            min-height: 35px;
+            padding: 0 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid var(--red);
+            border-radius: 8px;
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: .2s ease;
+        }
+
+        .detail-button:hover {
+            background: var(--red);
+            color: #fff;
+        }
+
+        /* =====================================
+           EMPTY STATE
+        ===================================== */
+
+        .empty {
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 17px;
+            border-radius: 50%;
+            background: #fff0f0;
+            color: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .empty strong {
+            display: block;
+            color: #34241f;
+            font-size: 15px;
+        }
+
+        .empty p {
+            margin-top: 8px;
+            color: #999;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* =====================================
+           LOGOUT MODAL
+        ===================================== */
+
+        .logout-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(35, 15, 15, .55);
+        }
+
+        .logout-modal.show {
+            display: flex;
+        }
+
+        .logout-dialog {
+            width: 100%;
+            max-width: 380px;
+            padding: 30px 25px;
+            text-align: center;
+            background: #fffaf3;
+            border: 1px solid #f0e1d5;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+            animation: popupFadeIn .2s ease;
+        }
+
+        .logout-modal-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f8e5e2;
+            color: var(--red);
+            font-size: 28px;
+        }
+
+        .logout-dialog h3 {
+            margin-bottom: 10px;
+            color: #34241f;
+            font-size: 21px;
+        }
+
+        .logout-dialog p {
+            margin-bottom: 24px;
+            color: #81716a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .logout-modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .logout-modal-actions button {
+            flex: 1;
+            min-height: 42px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .cancel-logout {
+            border: 1px solid #e5d4c9;
+            background: #fff;
+            color: #59453d;
+        }
+
+        .cancel-logout:hover {
+            background: #f5ebe3;
+        }
+
+        .confirm-logout {
+            border: none;
+            background: var(--red);
+            color: #fff;
+        }
+
+        .confirm-logout:hover {
+            background: var(--red-hover);
+        }
+
+        @keyframes popupFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 1250px) {
+            .filter-form {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .search-input {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 220px;
+            }
+
+            .main-wrapper {
+                margin-left: 220px;
+            }
+
+            .content {
+                padding: 25px 20px 40px;
+            }
+
+            .topbar {
+                padding: 12px 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+            }
+
+            .admin-layout {
+                display: block;
+            }
+
+            .sidebar-menu {
+                padding: 12px 15px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 0;
+            }
+
+            .topbar {
+                padding: 12px 15px;
+            }
+
+            .topbar-title {
+                font-size: 11px;
+            }
+
+            .content {
+                padding: 22px 14px 35px;
+            }
+
+            .page-heading h2 {
+                font-size: 25px;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            .search-input {
+                grid-column: auto;
+            }
+
+            .panel-header {
+                padding: 17px;
+            }
+
+            .table-panel {
+                border-radius: 10px;
+            }
+        }
+    </style>
 @endpush
 
 @section('content')
@@ -529,7 +899,7 @@
             <div class="summary-pill">
                 <i class="bi bi-receipt-cutoff"></i>
                 <span>
-                    {{ $orders->count() }} Pesanan · Rp{{ number_format($orders->sum('total_price'), 0, ',', '.') }}
+                    {{ $orders->count() }} Pesanan Â· Rp{{ number_format($orders->sum('total_price'), 0, ',', '.') }}
                 </span>
             </div>
         </div>

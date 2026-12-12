@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use Illuminate\Http\Request;
+use App\Services\OrderPaymentService;
+use RuntimeException;
 
 class OrderController extends Controller
 {
@@ -124,4 +126,52 @@ class OrderController extends Controller
             ->back()
             ->with('success', 'Status pesanan berhasil diperbarui.');
     }
+
+    /**
+     * Mengonfirmasi pembayaran tunai.
+     */
+    
+public function confirmCashPayment(
+    Order $order,
+    OrderPaymentService $paymentService
+) {
+    if ($order->payment_method !== 'cash') {
+        return back()->with(
+            'error',
+            'Pesanan ini bukan menggunakan pembayaran tunai.'
+        );
+    }
+
+    if ($order->payment_status !== 'pending') {
+        return back()->with(
+            'error',
+            'Status pembayaran pesanan ini tidak dapat diubah.'
+        );
+    }
+
+    if ($order->status === 'cancelled') {
+        return back()->with(
+            'error',
+            'Pesanan yang dibatalkan tidak dapat dikonfirmasi pembayarannya.'
+        );
+    }
+
+    try {
+        $updated = $paymentService->markAsPaid($order);
+
+        if (!$updated) {
+            return back()->with(
+                'error',
+                'Pembayaran pesanan ini sudah dikonfirmasi sebelumnya.'
+            );
+        }
+
+        return back()->with(
+            'success',
+            'Pembayaran tunai berhasil dikonfirmasi dan stok produk telah diperbarui.'
+        );
+    } catch (RuntimeException $e) {
+        return back()->with('error', $e->getMessage());
+    }
+}
 }

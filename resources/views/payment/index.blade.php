@@ -642,17 +642,17 @@ body {
 <header class="header">
 
     <a href="{{ route('dashboard') }}" class="logo">
-        🍕 PizzaMozza
+        ðŸ• PizzaMozza
     </a>
 
     <div class="header-actions">
 
         <a href="{{ route('checkout.index') }}" class="back-checkout">
-            ← Kembali ke Checkout
+            â† Kembali ke Checkout
         </a>
 
         <span class="header-title">
-            💳 Pembayaran
+            ðŸ’³ Pembayaran
         </span>
 
     </div>
@@ -724,69 +724,143 @@ body {
                     Metode Pembayaran
                 </h2>
 
-                <form
-                    action="{{ route('payment.process') }}"
-                    method="POST"
-                    id="paymentForm"
-                >
 
-                    @csrf
+<form
+    action="{{ route('payment.process') }}"
+    method="POST"
+    id="paymentForm"
+>
+    @csrf
 
-                    <div class="payment-box">
+    <div style="display:grid; gap:14px;">
 
-                        <div class="payment-icon">
-                            📱
-                        </div>
+        <label style="display:flex; align-items:center; gap:14px; padding:18px; border:1px solid #ead4d4; border-radius:14px; cursor:pointer; background:#fffafa;">
+            <input
+                type="radio"
+                name="payment_method"
+                value="qris"
+                {{ ($payment_method ?? 'qris') === 'qris' ? 'checked' : '' }}
+                style="width:18px; height:18px; accent-color:#941919;"
+            >
 
-                        <div>
+            <div style="font-size:25px;"></div>
 
-                            <div class="payment-name">
-                                QRIS
-                            </div>
+            <div style="flex:1;">
+                <strong style="color:#941919; font-size:17px;">QRIS</strong>
+                <p style="margin:5px 0 0; color:#777; font-size:13px;">
+                    Bayar melalui e-wallet atau mobile banking menggunakan QRIS.
+                </p>
+            </div>
+        </label>
 
-                            <div class="payment-description">
-                                Bayar menggunakan aplikasi e-wallet
-                                atau mobile banking.
-                            </div>
+        <label style="display:flex; align-items:center; gap:14px; padding:18px; border:1px solid #ead4d4; border-radius:14px; cursor:pointer; background:#fffafa;">
+            <input
+                type="radio"
+                name="payment_method"
+                value="cash"
+                {{ ($payment_method ?? 'qris') === 'cash' ? 'checked' : '' }}
+                style="width:18px; height:18px; accent-color:#941919;"
+            >
 
-                        </div>
+            <div style="font-size:25px;"></div>
 
-                        <div class="check">
-                            ✓
-                        </div>
+            <div style="flex:1;">
+                <strong style="color:#941919; font-size:17px;">Cash / Tunai</strong>
+                <p style="margin:5px 0 0; color:#777; font-size:13px;">
+                    Bayar langsung kepada admin atau karyawan saat menerima pesanan.
+                </p>
+            </div>
+        </label>
 
-                    </div>
+    </div>
 
-                    <input
-                        type="hidden"
-                        name="payment_method"
-                        value="qris"
-                    >
+    <button
+        type="submit"
+        class="pay-button"
+        id="payButton"
+        @if ($order->payment_status === 'paid') disabled @endif
+    >
+        @if ($order->payment_status === 'paid')
+            Pesanan Sudah Dibayar
+        @elseif (($payment_method ?? 'qris') === 'cash')
+            Pilih Pembayaran Tunai
+        @else
+            Lanjutkan Pembayaran QRIS
+        @endif
+    </button>
 
-                    <button
-                        type="submit"
-                        class="pay-button"
-                        id="payButton"
-                        @if ($order->payment_status === 'paid') disabled @endif
-                    >
-                        @if ($order->payment_status === 'paid')
-                            ✓ Pesanan Sudah Dibayar
-                        @else
-                            Lanjutkan Pembayaran
-                        @endif
-                    </button>
+    <div class="security" id="paymentInfo">
+        {{ ($payment_method ?? 'qris') === 'cash'
+            ? 'Pembayaran tunai akan dikonfirmasi oleh admin atau karyawan setelah uang diterima.'
+            : 'Selesaikan pembayaran menggunakan QRIS melalui Midtrans.' }}
+    </div>
+</form>
 
-                    <div class="security">
-                        Selesaikan pembayaran menggunakan QRIS.
-                    </div>
+<div class="qris-info" id="qrisGuide"
+     style="{{ ($payment_method ?? 'qris') === 'cash' ? 'display:none;' : '' }}">
 
-                </form>
+    <div class="guide-heading">
+        <span class="guide-icon">ðŸ’¡</span>
+        <div>
+            <strong>Cara Melakukan Pembayaran QRIS</strong>
+            <p>Ikuti langkah berikut untuk menyelesaikan pesanan.</p>
+        </div>
+    </div>
+
+    <div class="guide-step">
+        <span class="step-number">1</span>
+        <div>
+            <strong>Klik Lanjutkan Pembayaran</strong>
+            <p>Halaman pembayaran Midtrans akan terbuka.</p>
+        </div>
+    </div>
+
+    <div class="guide-step">
+        <span class="step-number">2</span>
+        <div>
+            <strong>Pilih QRIS</strong>
+            <p>Pilih QRIS pada halaman Midtrans.</p>
+        </div>
+    </div>
+
+    <div class="guide-step">
+        <span class="step-number">3</span>
+        <div>
+            <strong>Scan kode QR</strong>
+            <p>Gunakan BRImo atau aplikasi pembayaran lain yang mendukung QRIS.</p>
+        </div>
+    </div>
+
+    <div class="guide-step">
+        <span class="step-number">4</span>
+        <div>
+            <strong>Selesaikan pembayaran</strong>
+            <p>Periksa nominal dan konfirmasi pembayaran.</p>
+        </div>
+    </div>
+
+    <div class="guide-note">
+        ðŸ”’ Pembayaran QRIS diproses melalui Midtrans.
+    </div>
+</div>
+
+<div id="cashGuide" class="qris-info"
+     style="{{ ($payment_method ?? 'qris') === 'cash' ? '' : 'display:none;' }}">
+
+    <strong>Informasi Pembayaran Tunai</strong>
+    <p>
+        Pesanan akan tercatat sebagai Menunggu Pembayaran.
+        Silakan serahkan uang kepada admin atau karyawan.
+        Status pembayaran akan berubah menjadi Lunas setelah pembayaran diterima dan dikonfirmasi.
+    </p>
+</div>
+
 
 
 <div class="qris-info">
 
     <div class="guide-heading">
-        <span class="guide-icon">💡</span>
+        <span class="guide-icon">ðŸ’¡</span>
         <div>
             <strong>Cara Melakukan Pembayaran</strong>
             <p>Ikuti langkah mudah berikut untuk menyelesaikan pesanan.</p>
@@ -826,7 +900,7 @@ body {
     </div>
 
     <div class="guide-note">
-        🔒 Pembayaran diproses melalui sistem Midtrans.
+        ðŸ”’ Pembayaran diproses melalui sistem Midtrans.
     </div>
 
 </div>
@@ -842,7 +916,7 @@ body {
             <div class="card">
 
                 <h2>
-                    🛒 Ringkasan Pesanan
+                    ðŸ›’ Ringkasan Pesanan
                 </h2>
 
                 @foreach ($order->items as $item)
@@ -859,7 +933,7 @@ body {
                                 {{ $item->variant->name }}
                             @endif
 
-                            × {{ $item->quantity }}
+                            Ã— {{ $item->quantity }}
 
                         </div>
 
@@ -946,13 +1020,15 @@ body {
 
 </main>
 
-{{-- MIDTRANS SNAP --}}
-<script
-    src="{{ $snapJsUrl }}"
-    data-client-key="{{ $clientKey }}">
-</script>
+{{-- MIDTRANS SNAP HANYA UNTUK QRIS --}}
+@if (($payment_method ?? 'qris') === 'qris')
+    <script
+        src="{{ $snapJsUrl }}"
+        data-client-key="{{ $clientKey }}">
+    </script>
+@endif
 
-@if (!empty($snapToken))
+@if (!empty($snapToken) && ($payment_method ?? 'qris') === 'qris')
 
     <script>
         window.addEventListener('load', function () {
@@ -999,15 +1075,41 @@ body {
 @endif
 
 <script>
-    document.getElementById('paymentForm')
-        .addEventListener('submit', function () {
+    const paymentForm = document.getElementById('paymentForm');
+    const payButton = document.getElementById('payButton');
+    const paymentInfo = document.getElementById('paymentInfo');
+    const qrisGuide = document.getElementById('qrisGuide');
+    const cashGuide = document.getElementById('cashGuide');
 
-            const button = document.getElementById('payButton');
+    document.querySelectorAll('input[name="payment_method"]')
+        .forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                const isCash = this.value === 'cash';
 
-            button.disabled = true;
-            button.textContent = 'Menghubungkan ke Midtrans...';
+                qrisGuide.style.display = isCash ? 'none' : 'block';
+                cashGuide.style.display = isCash ? 'block' : 'none';
 
+                payButton.textContent = isCash
+                    ? 'Pilih Pembayaran Tunai'
+                    : 'Lanjutkan Pembayaran QRIS';
+
+                paymentInfo.textContent = isCash
+                    ? 'Pembayaran tunai dikonfirmasi setelah uang diterima.'
+                    : 'Selesaikan pembayaran menggunakan QRIS melalui Midtrans.';
+            });
         });
+
+    paymentForm.addEventListener('submit', function () {
+        const selected = document.querySelector(
+            'input[name="payment_method"]:checked'
+        );
+
+        payButton.disabled = true;
+
+        payButton.textContent = selected.value === 'cash'
+            ? 'Menyimpan Pembayaran Tunai...'
+            : 'Menghubungkan ke Midtrans...';
+    });
 </script>
 
 </body>

@@ -1012,9 +1012,27 @@
                                     </div>
 
                                     <div class="item-detail">
-                                        Ukuran: {{ $item->variant->name ?? '-' }}<br>
-                                        Jumlah: {{ $item->quantity }}
-                                    </div>
+    Ukuran: {{ $item->variant->name ?? '-' }}<br>
+    Jumlah: {{ $item->quantity }}
+</div>
+
+@if(!empty($item->notes))
+    <div style="
+        margin-top: 9px;
+        padding: 9px 11px;
+        background: #fff5f2;
+        border-left: 3px solid #941919;
+        border-radius: 6px;
+        color: #941919;
+        font-size: 11px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    ">
+        <i class="bi bi-chat-left-text"></i>
+        <strong>Catatan Pembeli:</strong><br>
+        {{ $item->notes }}
+    </div>
+@endif
                                 </div>
 
                                 <div class="item-price">
@@ -1102,25 +1120,65 @@
                     </section>
 
                     <section class="card">
-                        <h2 class="card-title">
-                            <i class="bi bi-credit-card"></i>
-                            Pembayaran
-                        </h2>
+    <h2 class="card-title">
+        <i class="bi bi-credit-card"></i>
+        Pembayaran
+    </h2>
 
-                        <div class="summary-row">
-                            <span>Status</span>
+    <div class="summary-row">
+        <span>Metode Pembayaran</span>
 
-                            @if ($order->payment_status === 'paid')
-                                <span class="status payment-paid">
-                                    <i class="bi bi-check-circle"></i> Dibayar
-                                </span>
-                            @else
-                                <span class="status payment-pending">
-                                    Menunggu Pembayaran
-                                </span>
-                            @endif
-                        </div>
-                    </section>
+        <strong>
+            {{ $order->payment_method === 'cash' ? 'Cash / Tunai' : 'QRIS' }}
+        </strong>
+    </div>
+
+    <div class="summary-row">
+        <span>Status</span>
+
+        @if ($order->payment_status === 'paid')
+            <span class="status payment-paid">
+                <i class="bi bi-check-circle"></i> Lunas
+            </span>
+        @else
+            <span class="status payment-pending">
+                Menunggu Pembayaran
+            </span>
+        @endif
+    </div>
+
+    @if (
+        $order->payment_method === 'cash' &&
+        $order->payment_status === 'pending' &&
+        $order->status !== 'cancelled'
+    )
+        <div style="margin-top:18px; padding:15px; background:#fff8e8; border-radius:10px; border:1px solid #f1dfb5;">
+
+            <p style="margin:0 0 12px; color:#805b16; font-size:13px;">
+                Pastikan uang tunai sudah diterima sebelum mengonfirmasi pembayaran.
+            </p>
+
+            <form
+                action="{{ auth()->user()->role === 'karyawan'
+                    ? route('karyawan.orders.confirmCashPayment', $order->id)
+                    : route('admin.orders.confirmCashPayment', $order->id) }}"
+                method="POST"
+                onsubmit="return confirm('Pastikan uang tunai sudah diterima. Konfirmasi pembayaran sekarang?');"
+            >
+                @csrf
+                @method('PUT')
+
+                <button
+                    type="submit"
+                    style="width:100%; padding:12px; border:0; border-radius:8px; background:#941919; color:white; font-weight:600; cursor:pointer;"
+                >
+                    <i class="bi bi-check-circle"></i>
+                    Konfirmasi Pembayaran Tunai
+                </button>
+            </form>
+        </div>
+    @endif
+</section>
 
                     <section class="card">
                         <h2 class="card-title">

@@ -19,6 +19,7 @@ public function reviews()
     'status',
     'cancellation_reason',
     'payment_status',
+    'payment_method',
     'address',
     'delivery_method',
     'shipping_cost',

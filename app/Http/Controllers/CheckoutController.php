@@ -46,19 +46,19 @@ class CheckoutController extends Controller
 
         $deliveryMethod = $validated['delivery_method'];
 
-        // Delivery Rp10.000, Take Away gratis.
         $shippingCost = $deliveryMethod === 'delivery'
             ? 10000
             : 0;
 
-        // Alamat wajib untuk Delivery.
-        if ($deliveryMethod === 'delivery' && empty(trim((string) ($validated['address'] ?? '')))) {
+        if (
+            $deliveryMethod === 'delivery' &&
+            empty(trim((string) ($validated['address'] ?? '')))
+        ) {
             return back()
                 ->withErrors(['address' => 'Alamat pengiriman wajib diisi.'])
                 ->withInput();
         }
 
-        // Untuk Take Away, alamat diisi keterangan pengambilan.
         $address = $deliveryMethod === 'delivery'
             ? trim((string) $validated['address'])
             : 'Take Away - Diambil langsung di toko';
@@ -79,21 +79,29 @@ class CheckoutController extends Controller
             }
         }
 
-        // Validasi ketersediaan stok untuk setiap produk di keranjang.
+        // Validasi stok untuk setiap produk.
         $requestedQuantities = collect($cart)
             ->groupBy('product_id')
-            ->map(fn ($items) => $items->sum(fn ($item) => (int) $item['quantity']));
+            ->map(fn ($items) => $items->sum(
+                fn ($item) => (int) $item['quantity']
+            ));
 
-        $products = Product::whereIn('id', $requestedQuantities->keys())->get()->keyBy('id');
+        $products = Product::whereIn(
+            'id',
+            $requestedQuantities->keys()
+        )->get()->keyBy('id');
 
         foreach ($requestedQuantities as $productId => $qty) {
             $product = $products->get($productId);
+
             if (!$product || (int) $product->stock <= 0) {
                 $name = $product?->name ?? 'Produk';
+
                 return redirect()
                     ->route('cart.index')
                     ->with('error', "Stok produk {$name} sedang habis.");
             }
+
             if ((int) $product->stock < $qty) {
                 return redirect()
                     ->route('cart.index')
@@ -108,12 +116,11 @@ class CheckoutController extends Controller
             )
         );
 
-        // Total akhir termasuk ongkir.
         $total = $subtotal + $shippingCost;
 
+        // Gunakan kembali pesanan pending milik pelanggan.
         $orderId = session()->get('order_id');
 
-        // Gunakan kembali pesanan pending milik pelanggan ini.
         $order = null;
 
         if ($orderId) {
@@ -143,15 +150,15 @@ class CheckoutController extends Controller
                     'shipping_cost' => $shippingCost,
                 ]);
             } else {
-                // Perbarui pesanan pending yang sama.
                 $order->update([
                     'total_price' => $total,
                     'address' => $address,
                     'delivery_method' => $deliveryMethod,
                     'shipping_cost' => $shippingCost,
+                    'snap_token' => null,
                 ]);
 
-                // Sesuaikan item dengan keranjang terbaru.
+                // Hapus item lama sebelum menyimpan keranjang terbaru.
                 $order->items()->delete();
             }
 
@@ -171,6 +178,7 @@ class CheckoutController extends Controller
                     'subtotal' => (float) (
                         $item['subtotal'] ?? ($unitPrice * $quantity)
                     ),
+                    'notes' => $item['notes'] ?? null,
                 ]);
             }
 
@@ -178,6 +186,9 @@ class CheckoutController extends Controller
         });
 
         session()->put('order_id', $order->id);
+
+        // Hindari token pembayaran lama.
+        session()->forget('snap_token');
 
         return redirect()->route('payment.index');
     }

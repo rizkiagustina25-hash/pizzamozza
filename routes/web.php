@@ -119,6 +119,11 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::get('/payment', [PaymentController::class, 'index'])->name('payment.index');
     Route::post('/payment', [PaymentController::class, 'process'])->name('payment.process');
     Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
+
+    // Periksa status pembayaran Midtrans
+    Route::post('/pesanan/{id}/periksa-pembayaran', [PaymentController::class, 'checkStatus'])
+        ->name('customer.orders.check-payment');
+
 });
 
 
@@ -144,6 +149,9 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::put('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.updateStatus');
+
+        Route::put('/orders/{order}/confirm-cash-payment', [AdminOrderController::class, 'confirmCashPayment'])
+            ->name('orders.confirmCashPayment');
 
         // Laporan Penjualan
         Route::get('/laporan-penjualan', [SalesReportController::class, 'index'])->name('sales-report.index');
@@ -173,8 +181,42 @@ Route::middleware(['auth', 'role:karyawan'])
             return view('karyawan.dashboard');
         })->name('dashboard');
 
-        Route::get('/products', [KaryawanProductController::class, 'index'])->name('products.index');
-        Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
-        Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
-        Route::put('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.updateStatus');
+            // Menampilkan Data Produk Karyawan
+        Route::get('/products', [KaryawanProductController::class, 'index'])
+            ->name('products.index');
+
+        // Menyimpan Produk Baru Karyawan
+        Route::post('/products', [KaryawanProductController::class, 'store'])
+            ->name('products.store');
+
+        // Kelola Pesanan Karyawan
+        Route::get('/orders', [AdminOrderController::class, 'index'])
+            ->name('orders.index');
+
+        Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
+            ->name('orders.show');
+
+        Route::put('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
+            ->name('orders.updateStatus');
+
+        Route::put('/orders/{order}/confirm-cash-payment', [AdminOrderController::class, 'confirmCashPayment'])
+            ->name('orders.confirmCashPayment');
     });
+
+
+/*
+|--------------------------------------------------------------------------
+| MIDTRANS NOTIFICATION
+|--------------------------------------------------------------------------
+*/
+
+/*
+|--------------------------------------------------------------------------
+| MIDTRANS NOTIFICATION
+|--------------------------------------------------------------------------
+*/
+
+Route::post('/midtrans/notification', [
+    PaymentController::class,
+    'notification'
+])->name('midtrans.notification');
