@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-         {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -983,6 +983,71 @@
 
         /* ================= ORDERS ================= */
 
+<<<<<<< Updated upstream
+        .orders-card {
+            overflow: hidden;
+        }
+
+        .order-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 17px 20px;
+            border-bottom: 1px solid #f0e1d5;
+        }
+
+        .order-row:last-child {
+            border-bottom: 0;
+        }
+
+        .order-number {
+            font-size: 15.5px;
+            font-weight: 600;
+        }
+
+        .order-date {
+            margin-top: 4px;
+            color: #99877e;
+            font-size: 13.5px;
+        }
+
+        .order-total {
+            margin-left: auto;
+            font-size: 15.5px;
+            font-weight: 600;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff4d6;
+            color: #a47700;
+        }
+
+        .status-processing {
+            background: #e7f1ff;
+            color: #2671c9;
+        }
+
+        .status-shipped {
+            background: #e8f7ff;
+            color: #1582a8;
+        }
+
+        .status-completed {
+            background: #e6f7ec;
+            color: #208447;
+        }
+
+        .status-cancelled {
+            background: #ffe8e8;
+            color: #d12d2d;
+=======
         .star-rating-wrap {
             display: inline-flex;
             align-items: center;
@@ -1023,6 +1088,7 @@
             font-weight: 700;
             color: #b45309;
             min-width: 72px;
+>>>>>>> Stashed changes
         }
 
         /* ================= PROFILE ================= */
@@ -1765,6 +1831,8 @@
         $menu = request('menu', 'home');
         $currentMenu = $menu;
 
+<<<<<<< Updated upstream
+=======
         $allOrders = $allOrders ?? (auth()->check()
             ? \App\Models\Order::with(['items.product'])->where('user_id', auth()->id())->latest()->get()
             : collect());
@@ -1797,6 +1865,7 @@
                     ->count();
             });
 
+>>>>>>> Stashed changes
         $pageTitles = [
             'home' => 'Dashboard',
             'products' => 'Produk',
@@ -2541,6 +2610,8 @@
 
                             </div>
                         @endif
+<<<<<<< Updated upstream
+=======
 
                     </section>
 
@@ -3257,6 +3328,7 @@
                             @endif
 
                         </div>
+>>>>>>> Stashed changes
                     @else
                         <div class="empty-state">
 
@@ -3607,4 +3679,9 @@
     </script>
 
 </body>
+
+<<<<<<< Updated upstream
 </html>
+=======
+</html>
+>>>>>>> Stashed changes

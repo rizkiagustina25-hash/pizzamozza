@@ -1198,12 +1198,12 @@
                         </div>
                     </div>
 
-
+<<<<<<< Updated upstream
                     <button type="button" class="sidebar-logout" style="position:relative; z-index:30; cursor:pointer;" onclick="openCustomerLogoutModal()">
 
-
+=======
                     <button type="button" class="sidebar-logout" onclick="openCustomerLogoutModal()">
-
+>>>>>>> Stashed changes
                         <i class="bi bi-box-arrow-right"></i>
                         Logout
                     </button>
@@ -1353,7 +1353,7 @@
                             $isOutOfStock = isset($product->stock) && (int) $product->stock <= 0;
                         @endphp
 
-
+<<<<<<< Updated upstream
                         <article class="product-card" @if ($product->is_best_seller) style="border: 2px solid #7B1E2B;" @endif>
 
                             <a href="{{ route('products.show', $product->id) }}" class="product-image" style="position: relative;">
@@ -1364,10 +1364,10 @@
                                     </span>
                                 @endif
 
-
+=======
                         <article class="product-card">
                             <a href="{{ route('products.show', $product->id) }}" class="product-image">
-
+>>>>>>> Stashed changes
                                 @if ($productImgUrl)
                                     <img src="{{ $productImgUrl }}" alt="{{ $product->name }}"
                                         onerror="this.style.display='none'; this.parentElement.textContent='🍕';">
