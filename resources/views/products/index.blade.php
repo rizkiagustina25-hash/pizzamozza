@@ -1198,12 +1198,7 @@
                         </div>
                     </div>
 
-
-                    <button type="button" class="sidebar-logout" style="position:relative; z-index:30; cursor:pointer;" onclick="openCustomerLogoutModal()">
-
-
                     <button type="button" class="sidebar-logout" onclick="openCustomerLogoutModal()">
-
                         <i class="bi bi-box-arrow-right"></i>
                         Logout
                     </button>
@@ -1292,9 +1287,7 @@
                 @endif
 
                 <!-- PENCARIAN PRODUK -->
-
                 <form action="{{ route('products.index') }}" method="GET" class="search-form">
-
                     <div class="search-input-wrapper">
                         <i class="bi bi-search"></i>
                         <input type="search" name="search" placeholder="Cari nama produk..."
@@ -1312,10 +1305,8 @@
 
                 <!-- GRID DAFTAR PRODUK -->
                 <div class="product-grid" id="daftar-produk">
-
                     @php $sortedProducts = $products->sortByDesc('is_best_seller'); @endphp
                     @forelse ($sortedProducts as $product)
-
                         @php
                             $variants = $product->variants ?? collect();
                             $firstVariant = $variants->first();
@@ -1353,20 +1344,15 @@
                             $isOutOfStock = isset($product->stock) && (int) $product->stock <= 0;
                         @endphp
 
-
-                        <article class="product-card" @if ($product->is_best_seller) style="border: 2px solid #7B1E2B;" @endif>
-
-                            <a href="{{ route('products.show', $product->id) }}" class="product-image" style="position: relative;">
-
+                        <article class="product-card"
+                            @if ($product->is_best_seller) style="border: 2px solid #7B1E2B;" @endif>
+                            <a href="{{ route('products.show', $product->id) }}" class="product-image">
                                 @if ($product->is_best_seller)
-                                    <span style="position:absolute; top:12px; left:12px; background:#7B1E2B; color:#fff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,0.2); z-index:2;">
+                                    <span
+                                        style="position:absolute; top:12px; left:12px; background:#7B1E2B; color:#fff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,0.2); z-index:2;">
                                         Best Seller
                                     </span>
                                 @endif
-
-
-                        <article class="product-card">
-                            <a href="{{ route('products.show', $product->id) }}" class="product-image">
 
                                 @if ($productImgUrl)
                                     <img src="{{ $productImgUrl }}" alt="{{ $product->name }}"
@@ -1649,7 +1635,7 @@
         });
     </script>
 
-@includeIf('partials.logout-modal')
+    @includeIf('partials.logout-modal')
 </body>
 
 </html>
