@@ -839,24 +839,57 @@
                         </div>
 
                         {{-- ALAMAT PENGIRIMAN --}}
-                        <div class="mb-5" id="addressGroup" style="{{ $selectedMethod === 'take_away' ? 'display:none;' : '' }}">
-                            <label for="address" class="flex items-center gap-1.5 text-sm font-bold text-[#34241f] mb-2">
-                                <i class="bi bi-geo-alt-fill text-[#941919]"></i>
-                                <span>Alamat Pengiriman</span>
-                            </label>
 
-                            <textarea
-                                name="address"
-                                id="address"
-                                rows="3"
-                                placeholder="Masukkan alamat lengkap pengiriman..."
-                                class="w-full rounded-2xl border border-[#e2d1c5] bg-[#fffdfb] px-4 py-3 text-sm text-[#34241f] leading-relaxed focus:outline-none focus:border-[#941919] focus:bg-white focus:ring-3 focus:ring-[#941919]/10 transition"
-                            >{{ old('address', $user->address) }}</textarea>
+{{-- ALAMAT PENGIRIMAN --}}
+<div class="mb-5" id="addressGroup" style="{{ $selectedMethod === 'take_away' ? 'display:none;' : '' }}">
+    <label for="address" class="flex items-center gap-1.5 text-sm font-bold text-[#34241f] mb-2">
+        <i class="bi bi-geo-alt-fill text-[#941919]"></i>
+        <span>Alamat Pengiriman</span>
+    </label>
 
-                            @error('address')
-                                <p class="mt-1.5 text-xs font-semibold text-[#c62828]">{{ $message }}</p>
-                            @enderror
-                        </div>
+    @if(isset($addresses) && $addresses->isNotEmpty())
+        <label for="savedAddress" class="block text-xs font-semibold text-[#6b554b] mb-2">
+            Pilih alamat tersimpan
+        </label>
+
+        <select
+            id="savedAddress"
+            onchange="document.getElementById('address').value = this.value"
+            class="w-full mb-3 rounded-2xl border border-[#e2d1c5] bg-[#fffdfb] px-4 py-3 text-sm text-[#34241f] focus:outline-none focus:border-[#941919] focus:ring-3 focus:ring-[#941919]/10 transition"
+        >
+            <option value="">Pilih alamat tersimpan</option>
+            @foreach($addresses as $savedAddress)
+                <option
+                    value="{{ $savedAddress->address }}"
+                    {{ old('address', $primaryAddress->address ?? $user->address) === $savedAddress->address ? 'selected' : '' }}
+                >
+                    {{ $savedAddress->label }}
+                    @if($savedAddress->is_primary)
+                        (Utama)
+                    @endif
+                    — {{ $savedAddress->recipient_name }}
+                </option>
+            @endforeach
+        </select>
+    @endif
+
+    <label for="address" class="block text-xs font-semibold text-[#6b554b] mb-2">
+        Detail alamat (bisa diedit)
+    </label>
+
+    <textarea
+        name="address"
+        id="address"
+        rows="3"
+        placeholder="Masukkan alamat lengkap pengiriman..."
+        class="w-full rounded-2xl border border-[#e2d1c5] bg-[#fffdfb] px-4 py-3 text-sm text-[#34241f] leading-relaxed focus:outline-none focus:border-[#941919] focus:bg-white focus:ring-3 focus:ring-[#941919]/10 transition"
+    >{{ old('address', $primaryAddress->address ?? $user->address) }}</textarea>
+
+    @error('address')
+        <p class="mt-1.5 text-xs font-semibold text-[#c62828]">{{ $message }}</p>
+    @enderror
+</div>
+
 
                         {{-- INFO TAKE AWAY --}}
                         <div id="takeAwayInfo"

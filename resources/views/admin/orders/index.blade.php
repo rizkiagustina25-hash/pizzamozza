@@ -899,7 +899,7 @@
             <div class="summary-pill">
                 <i class="bi bi-receipt-cutoff"></i>
                 <span>
-                    {{ $orders->count() }} Pesanan Â· Rp{{ number_format($orders->sum('total_price'), 0, ',', '.') }}
+                    {{ $orders->count() }} Pesanan · Rp{{ number_format($orders->sum('total_price'), 0, ',', '.') }}
                 </span>
             </div>
         </div>

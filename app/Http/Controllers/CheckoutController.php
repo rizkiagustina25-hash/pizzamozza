@@ -30,11 +30,29 @@ class CheckoutController extends Controller
 
         $shippingCost = 10000;
 
-        return view('checkout.index', compact(
-            'cart',
-            'total',
-            'shippingCost'
-        ));
+        $user = Auth::user()->load('addresses');
+
+$addresses = $user->addresses;
+
+$primaryAddress = $addresses->firstWhere('is_primary', true)
+    ?? $addresses->first();
+
+
+$user = Auth::user()->load('addresses');
+
+$addresses = $user->addresses;
+
+$primaryAddress = $addresses->firstWhere('is_primary', true)
+    ?? $addresses->first();
+
+return view('checkout.index', compact(
+    'cart',
+    'total',
+    'shippingCost',
+    'addresses',
+    'primaryAddress'
+));
+
     }
 
     public function store(Request $request)
@@ -170,16 +188,17 @@ class CheckoutController extends Controller
                 $quantity = (int) $item['quantity'];
 
                 OrderItem::create([
-                    'order_id' => $order->id,
-                    'product_id' => $item['product_id'],
-                    'variant_id' => $item['variant_id'] ?? null,
-                    'quantity' => $quantity,
-                    'price' => $unitPrice,
-                    'subtotal' => (float) (
-                        $item['subtotal'] ?? ($unitPrice * $quantity)
-                    ),
-                    'notes' => $item['notes'] ?? null,
-                ]);
+                'order_id' => $order->id,
+                'product_id' => $item['product_id'],
+                'variant_id' => $item['variant_id'] ?? null,
+                'quantity' => $quantity,
+                'price' => $unitPrice,
+                'subtotal' => (float) (
+                    $item['subtotal'] ?? ($unitPrice * $quantity)
+                ),
+                'notes' => $item['notes'] ?? null,
+                'toppings' => $item['toppings'] ?? [],
+            ]);
             }
 
             return $order;

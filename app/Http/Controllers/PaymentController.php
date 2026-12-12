@@ -62,18 +62,35 @@ class PaymentController extends Controller
                 ->with('error', 'Pesanan tidak ditemukan.');
         }
 
-        return view('payment.index', [
+                $isProduction = (bool) config('services.midtrans.is_production');
+
+        $snapJsUrl = $isProduction
+            ? 'https://app.midtrans.com/snap/snap.js'
+            : 'https://app.sandbox.midtrans.com/snap/snap.js';
+
+        $paymentMethod = session()->get('payment_method') ?: ($order->payment_method ?: 'qris');
+
+        // Snap token hanya dipakai untuk QRIS yang belum dibayar.
+        $snapToken = null;
+        if ($paymentMethod === 'qris' && $order->payment_status !== 'paid') {
+            $snapToken = session()->get('snap_token') ?: $order->snap_token;
+        }
+
+                return view('payment.index', [
             'order' => $order,
             'total' => $order->total_price,
-            'payment_method' => session()->get('payment_method'),
+            'payment_method' => $paymentMethod,
+            'snapJsUrl' => $snapJsUrl,
+            'clientKey' => config('services.midtrans.client_key'),
+            'snapToken' => $snapToken,
         ]);
-    }
+    }   // <-- kurung penutup index() ini yang hilang
 
     /**
      * Memproses pembayaran
      */
     public function process(Request $request)
-{
+    {
     $validated = $request->validate([
         'payment_method' => ['required', 'in:qris,cash'],
     ]);

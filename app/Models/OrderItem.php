@@ -15,6 +15,11 @@ class OrderItem extends Model
         'price',
         'subtotal',
         'notes',
+        'toppings',
+    ];
+
+    protected $casts = [
+        'toppings' => 'array',
     ];
 
     public function order(): BelongsTo

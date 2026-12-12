@@ -9,10 +9,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('user_addresses', function (Blueprint $table) {
-            $table->id();$table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('label')->default('Rumah'); // Contoh: Rumah, Kantor, Kos$table->string('recipient_name')->nullable();
-            $table->string('phone')->nullable();$table->text('address');
-            $table->boolean('is_primary')->default(false);$table->timestamps();
+            $table->id();
+
+            $table->foreignId('user_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
+            $table->string('label')->default('Rumah');
+            $table->string('recipient_name')->nullable();
+            $table->string('phone')->nullable();
+            $table->text('address');
+            $table->boolean('is_primary')->default(false);
+
+            $table->timestamps();
         });
     }
 

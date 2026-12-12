@@ -1016,6 +1016,30 @@
     Jumlah: {{ $item->quantity }}
 </div>
 
+
+@if (!empty($item->toppings))
+    <div style="
+        margin-top: 8px;
+        padding: 9px 11px;
+        background: #fff8f0;
+        border-left: 3px solid #941919;
+        border-radius: 6px;
+        color: #7a2929;
+        font-size: 11px;
+        line-height: 1.6;
+    ">
+        <i class="bi bi-plus-circle"></i>
+        <strong>Topping Tambahan:</strong>
+        @foreach ($item->toppings as $topping)
+            <div>
+                {{ $topping['name'] ?? 'Topping' }}
+                (+Rp{{ number_format((float) ($topping['price'] ?? 0), 0, ',', '.') }})
+            </div>
+        @endforeach
+    </div>
+@endif
+
+
 @if(!empty($item->notes))
     <div style="
         margin-top: 9px;
@@ -1188,12 +1212,12 @@
 
                         <div class="summary-row">
                             <span>Subtotal</span>
-                            <span>Rp{{ number_format($order->total_price, 0, ',', '.') }}</span>
+                            <span>Rp{{ number_format($order->total_price - $order->shipping_cost, 0, ',', '.') }}</span>
                         </div>
 
                         <div class="summary-row">
                             <span>Ongkos Kirim</span>
-                            <span>Rp0</span>
+                            <span>Rp{{ number_format($order->shipping_cost, 0, ',', '.') }}</span>
                         </div>
 
                         <div class="total">
