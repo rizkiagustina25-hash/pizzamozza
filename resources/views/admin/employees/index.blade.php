@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -69,8 +69,9 @@
         }
 
         .sidebar-brand {
-            height: 88px;
-            padding: 18px 20px;
+            height: 76px;
+            min-height: 76px;
+            padding: 15px 22px;
             display: flex;
             align-items: center;
             gap: 12px;
@@ -89,46 +90,54 @@
         }
 
         .brand-name {
-            font-size: 23px;
+            font-size: 19px;
             font-weight: 700;
         }
 
         .brand-subtitle {
-            margin-top: 3px;
-            font-size: 11px;
+            margin-top: 4px;
+            font-size: 10px;
             color: #f5dede;
         }
 
         .sidebar-menu {
-            flex: 1;
-            padding: 22px 10px;
+            flex: 1 1 auto;
+            min-height: 0;
+            padding: 24px 12px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .sidebar-menu::-webkit-scrollbar {
+            display: none;
         }
 
         .menu-title {
-            margin: 0 10px 15px;
-            font-size: 11px;
+            margin: 0 13px 14px;
+            font-size: 10px;
             font-weight: 700;
             letter-spacing: 1px;
             color: #f5dede;
         }
 
         .menu-link {
-            min-height: 45px;
+            height: 44px;
+            min-height: 44px;
             padding: 0 14px;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
             gap: 12px;
             border-radius: 9px;
             color: white;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             transition: .25s ease;
         }
 
         .menu-link:hover {
             background: #b52d2d;
-            padding-left: 19px;
         }
 
         .menu-link.active {
@@ -137,9 +146,13 @@
         }
 
         .menu-icon {
-            width: 21px;
+            width: 20px;
+            min-width: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            font-size: 17px;
+            font-size: 16px;
         }
 
         .sidebar-bottom {
@@ -987,7 +1000,23 @@
 
         aside.sidebar > .brand,
         aside.sidebar > .sidebar-brand {
+            height: 76px;
+            min-height: 76px;
+            max-height: 76px;
+            padding: 15px 22px;
+            gap: 12px;
             flex-shrink: 0;
+        }
+
+        aside.sidebar .brand-name {
+            font-size: 19px;
+            line-height: 22px;
+        }
+
+        aside.sidebar .brand-subtitle {
+            margin-top: 4px;
+            font-size: 10px;
+            line-height: 12px;
         }
 
         aside.sidebar .brand-icon {
@@ -1008,8 +1037,50 @@
 
         aside.sidebar nav,
         aside.sidebar .sidebar-menu {
+            flex: 1 1 auto;
+            min-height: 0;
+            padding: 24px 12px;
             overflow-x: hidden;
             overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        aside.sidebar nav::-webkit-scrollbar,
+        aside.sidebar .sidebar-menu::-webkit-scrollbar {
+            display: none;
+        }
+
+        aside.sidebar .menu-title {
+            margin: 0 13px 14px;
+            font-size: 10px;
+            line-height: 14px;
+        }
+
+        aside.sidebar .menu-link {
+            height: 44px;
+            min-height: 44px;
+            padding: 0 14px;
+            margin: 0 0 6px;
+            gap: 12px;
+            font-size: 12px;
+            line-height: 44px;
+        }
+
+        aside.sidebar .menu-link:hover {
+            padding-left: 14px;
+        }
+
+        aside.sidebar .menu-icon,
+        aside.sidebar nav a i {
+            width: 20px;
+            min-width: 20px;
+            max-width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            line-height: 20px;
         }
 
         aside.sidebar .menu-title {
@@ -1152,7 +1223,96 @@
 
     {{-- ================= SIDEBAR ================= --}}
 
-    @include('admin.partials.sidebar')
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-pizza-slice"></i>
+            </div>
+
+            <div>
+                <div class="brand-name">PizzaMozza</div>
+                <div class="brand-subtitle">Admin Dashboard</div>
+            </div>
+
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <div class="menu-title">MAIN MENU</div>
+
+            <a href="{{ route('admin.dashboard') }}"
+                class="menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                <span class="menu-icon"><i class="bi bi-grid-1x2"></i></span>
+                Dashboard
+            </a>
+
+            <a href="{{ route('admin.employees.index') }}"
+                class="menu-link {{ request()->routeIs('admin.employees.*') ? 'active' : '' }}">
+                <span class="menu-icon"><i class="bi bi-people"></i></span>
+                Data Karyawan
+            </a>
+
+            <a href="{{ route('admin.customers.index') }}"
+                class="menu-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
+                <span class="menu-icon"><i class="bi bi-people"></i></span>
+                Data Pelanggan
+            </a>
+
+            <a href="{{ route('admin.products.index') }}"
+                class="menu-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
+                <span class="menu-icon"><i class="bi bi-box-seam"></i></span>
+                Data Produk
+            </a>
+
+            <a href="{{ route('admin.orders.index') }}"
+                class="menu-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
+                <span class="menu-icon"><i class="bi bi-receipt"></i></span>
+                Pesanan
+            </a>
+
+            <a href="{{ route('admin.sales-report.index') }}"
+                class="menu-link {{ request()->routeIs('admin.sales-report.*') ? 'active' : '' }}">
+                <span class="menu-icon"><i class="bi bi-bar-chart-line"></i></span>
+                Laporan Penjualan
+            </a>
+
+            <a href="{{ route('admin.best-seller.index') }}"
+                class="menu-link {{ request()->routeIs('admin.best-seller.*') ? 'active' : '' }}">
+                <span class="menu-icon"><i class="bi bi-trophy"></i></span>
+                Best Seller
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div class="admin-info">
+                    <strong>{{ auth()->user()->name ?? 'Admin PizzaMozza' }}</strong>
+                    <span>Administrator</span>
+                </div>
+
+            </div>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+
+                <button type="submit" class="logout-button">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Keluar
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
 
 
     {{-- ================= MAIN CONTENT ================= --}}

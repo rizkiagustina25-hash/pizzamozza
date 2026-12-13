@@ -2,14 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SawEvaluation extends Model
 {
-    use HasFactory;
-
     protected $table = 'saw_evaluations';
 
     protected $fillable = [
@@ -18,12 +14,16 @@ class SawEvaluation extends Model
         'value',
     ];
 
-    public function product(): BelongsTo
+    protected $casts = [
+        'value' => 'float',
+    ];
+
+    public function product()
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Product::class, 'product_id');
     }
 
-    public function criteria(): BelongsTo
+    public function criteria()
     {
         return $this->belongsTo(SawCriteria::class, 'criteria_id');
     }

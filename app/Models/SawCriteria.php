@@ -2,14 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SawCriteria extends Model
 {
-    use HasFactory;
-
     protected $table = 'saw_criteria';
 
     protected $fillable = [
@@ -20,7 +16,12 @@ class SawCriteria extends Model
         'order',
     ];
 
-    public function evaluations(): HasMany
+    protected $casts = [
+        'weight' => 'float',
+        'order' => 'integer',
+    ];
+
+    public function evaluations()
     {
         return $this->hasMany(SawEvaluation::class, 'criteria_id');
     }

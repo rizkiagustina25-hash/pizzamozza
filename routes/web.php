@@ -29,6 +29,7 @@ use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\SalesReportController;
 use App\Http\Controllers\Admin\SawController;
+use App\Http\Controllers\Admin\BestSellerController;
 
 // Karyawan
 use App\Http\Controllers\Karyawan\ProductController as KaryawanProductController;
@@ -123,7 +124,6 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     // Periksa status pembayaran Midtrans
     Route::post('/pesanan/{id}/periksa-pembayaran', [PaymentController::class, 'checkStatus'])
         ->name('customer.orders.check-payment');
-
 });
 
 
@@ -164,6 +164,10 @@ Route::middleware(['auth', 'role:admin'])
         Route::delete('/saw/criteria/{id}', [SawController::class, 'destroyCriteria'])->name('saw.criteria.destroy');
         Route::post('/saw/evaluations', [SawController::class, 'saveEvaluations'])->name('saw.evaluations.save');
         Route::post('/saw/apply', [SawController::class, 'apply'])->name('saw.apply');
+
+        // Best Seller dengan Metode SAW
+        Route::get('/best-seller', [BestSellerController::class, 'index'])
+            ->name('best-seller.index');
     });
 
 
@@ -181,7 +185,7 @@ Route::middleware(['auth', 'role:karyawan'])
             return view('karyawan.dashboard');
         })->name('dashboard');
 
-            // Menampilkan Data Produk Karyawan
+        // Menampilkan Data Produk Karyawan
         Route::get('/products', [KaryawanProductController::class, 'index'])
             ->name('products.index');
 
@@ -203,12 +207,6 @@ Route::middleware(['auth', 'role:karyawan'])
             ->name('orders.confirmCashPayment');
     });
 
-
-/*
-|--------------------------------------------------------------------------
-| MIDTRANS NOTIFICATION
-|--------------------------------------------------------------------------
-*/
 
 /*
 |--------------------------------------------------------------------------
