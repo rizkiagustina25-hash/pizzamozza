@@ -1082,7 +1082,7 @@
                             <option value="">Pilih kategori</option>
                             <option value="Pizza" @selected(old('category') == 'Pizza')>Pizza</option>
                             <option value="Snack" @selected(old('category') == 'Snack')>Snack</option>
-                            <option value="Paket" @selected(old('category') == 'Paket')>Paket Hemat</option>
+                           
                         </select>
                     </div>
                     <div>
