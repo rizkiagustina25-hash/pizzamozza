@@ -37,6 +37,7 @@
             width: 52px; height: 52px; border-radius: 50%;
             background: var(--red); color: white;
             display: flex; justify-content: center; align-items: center; font-size: 23px;
+            flex-shrink: 0;
         }
         .logo-text h2 { color: var(--red); font-size: 25px; font-weight: 800; line-height: 1.2; }
         .logo-text p { color: var(--muted); font-size: 10px; }
@@ -45,6 +46,12 @@
         .nav-links a { font-size: 14px; font-weight: 600; transition: .3s; }
         .nav-links a:hover, .nav-links a.active { color: var(--red); }
 
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
         .login-btn {
             padding: 11px 23px; background: var(--red); color: white;
             border-radius: 13px; font-weight: 600; font-size: 14px;
@@ -52,7 +59,18 @@
             display: inline-flex; align-items: center; gap: 7px;
         }
         .login-btn:hover { background: var(--dark-red); transform: translateY(-2px); }
-        .menu-toggle { display: none; background: none; border: none; color: var(--red); font-size: 24px; }
+        .menu-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            background: #fdece8;
+            border: none;
+            border-radius: 10px;
+            color: var(--red);
+            font-size: 20px;
+        }
 
         .hero-wrapper { position: relative; padding: 12px 7% 0; }
         .hero-slider { position: relative; height: 310px; border-radius: 25px; overflow: hidden; box-shadow: var(--shadow); }
@@ -212,15 +230,37 @@
         }
 
         @media (max-width: 700px) {
-            .navbar { flex-wrap: wrap; min-height: 70px; padding: 10px 5%; }
-            .logo-icon { width: 43px; height: 43px; }
-            .logo-text h2 { font-size: 20px; }
-            .menu-toggle { display: block; }
+            .navbar { flex-wrap: wrap; min-height: 70px; padding: 10px 4%; gap: 8px; }
+            .logo { gap: 8px; }
+            .logo-icon { width: 38px; height: 38px; font-size: 18px; }
+            .logo-text h2 { font-size: 18px; }
+            .logo-text p { font-size: 9px; }
+
+            .nav-actions {
+                margin-left: auto;
+                gap: 8px;
+                order: 2;
+            }
+            .login-btn {
+                padding: 8px 14px;
+                font-size: 12px;
+                border-radius: 10px;
+            }
+            .menu-toggle {
+                display: inline-flex;
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+            }
             .nav-links {
                 display: none; width: 100%; flex-direction: column;
-                align-items: flex-start; padding: 15px 0; gap: 18px;
+                align-items: flex-start; padding: 15px 0 6px; gap: 14px;
+                order: 3;
+                border-top: 1px solid #f3e4dc;
+                margin-top: 4px;
             }
             .nav-links.show { display: flex; }
+
             .hero-wrapper { padding: 10px 4% 0; }
             .hero-slider { height: 330px; }
             .slide-content { padding: 25px 8%; }
@@ -232,8 +272,24 @@
             .feature-item i { font-size: 23px; }
             .section { padding-left: 5%; padding-right: 5%; }
             .section-heading h2 { font-size: 19px; }
-            .categories { justify-content: flex-start; gap: 9px; }
-            .category-btn { min-width: 0; padding: 10px 14px; font-size: 11px; }
+            .categories {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 6px;
+                margin-bottom: 22px;
+            }
+            .category-btn {
+                min-width: 0;
+                width: 100%;
+                padding: 8px 4px;
+                gap: 4px;
+                font-size: 10.5px;
+                border-radius: 20px;
+                white-space: nowrap;
+            }
+            .category-btn i {
+                font-size: 12px;
+            }
             .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .product-image { height: 150px; }
             .product-info h3 { font-size: 12px; }
@@ -308,10 +364,6 @@
             </div>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Produk">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
         <nav class="nav-links" id="navLinks">
             <a href="#beranda" class="active">Beranda</a>
             <a href="#produk">Produk</a>
@@ -319,17 +371,23 @@
             <a href="#kontak">Kontak</a>
         </nav>
 
-        @auth
-            <a href="{{ route('dashboard') }}" class="login-btn">
-                <i class="fa-regular fa-user"></i>
-                Dashboard
-            </a>
-        @else
-            <a href="{{ route('login') }}" class="login-btn">
-                <i class="fa-regular fa-user"></i>
-                Login
-            </a>
-        @endauth
+        <div class="nav-actions">
+            @auth
+                <a href="{{ route('dashboard') }}" class="login-btn">
+                    <i class="fa-regular fa-user"></i>
+                    Dashboard
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="login-btn">
+                    <i class="fa-regular fa-user"></i>
+                    Login
+                </a>
+            @endauth
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu Navigasi">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
     </header>
 
     <section class="hero-wrapper" id="beranda">
@@ -344,7 +402,7 @@
                         hanya di PizzaMozza.
                     </p>
 
-                    <a href="#menu" class="promo-btn">
+                    <a href="#produk" class="promo-btn">
                         Lihat Produk
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
@@ -421,8 +479,6 @@
 
         <div class="section-heading">
             <h2>Pilih Kategori Produk</h2>
-
-            
         </div>
 
         <div class="categories">
@@ -435,14 +491,9 @@
             <button class="category-btn" data-category="snack" type="button">
                 <i class="fa-solid fa-burger"></i> Snack
             </button>
-
-            <button class="category-btn" data-category="paket" type="button">
-                <i class="fa-solid fa-box"></i> Paket Hemat
+            <button class="category-btn" data-category="minuman" type="button">
+                <i class="fa-solid fa-mug-saucer"></i> Minuman
             </button>
-
-
-
-
         </div>
 
         <div class="product-grid" id="productGrid">
@@ -537,7 +588,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>&copy; 2026 PizzaMozza. All Rights Reserved.</span>
+            <span>© 2026 PizzaMozza. All Rights Reserved.</span>
             <span>Fresh, Tasty, Happiness!</span>
         </div>
     </footer>
@@ -547,7 +598,7 @@
             const menuToggle = document.getElementById('menuToggle');
             const navLinksContainer = document.getElementById('navLinks');
             const navLinks = document.querySelectorAll('#navLinks a');
-            const sections = ['beranda', 'menu', 'tentang', 'kontak']
+            const sections = ['beranda', 'produk', 'tentang', 'kontak']
                 .map(id => document.getElementById(id))
                 .filter(Boolean);
 

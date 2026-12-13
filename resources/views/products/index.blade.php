@@ -54,8 +54,20 @@
             color: white;
             display: flex;
             flex-direction: column;
-            z-index: 100;
+            z-index: 1000;
             transition: transform .25s ease;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 12, 10, 0.45);
+            z-index: 990;
+        }
+
+        .sidebar-backdrop.show {
+            display: block;
         }
 
         .brand {
@@ -236,7 +248,7 @@
             min-height: 88px;
             position: sticky;
             top: 0;
-            z-index: 50;
+            z-index: 500;
             padding: 15px 30px;
             display: flex;
             align-items: center;
@@ -266,6 +278,41 @@
             font-size: 14px;
         }
 
+        /* Searchbar khusus header mobile (tersembunyi di desktop) */
+        .topbar-mobile-search {
+            display: none;
+            flex: 1;
+            min-width: 0;
+            position: relative;
+        }
+
+        .topbar-mobile-search i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #99877e;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .topbar-mobile-search input {
+            width: 100%;
+            height: 38px;
+            padding: 0 12px 0 34px;
+            border: 1px solid #ead6c9;
+            border-radius: 10px;
+            background: #fff7f1;
+            color: #34241f;
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .topbar-mobile-search input:focus {
+            border-color: var(--dashboard-red);
+            background: #ffffff;
+        }
+
         .topbar-actions {
             margin-left: auto;
             display: flex;
@@ -277,15 +324,16 @@
 
         .mobile-menu {
             display: none;
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             flex-shrink: 0;
             align-items: center;
             justify-content: center;
             border: 0;
-            border-radius: 8px;
+            border-radius: 10px;
             background: #fbe9e4;
             color: var(--dashboard-red);
+            font-size: 20px;
         }
 
         .cart-button {
@@ -297,6 +345,7 @@
             place-items: center;
             background: #fbe9e4;
             color: var(--dashboard-red);
+            flex-shrink: 0;
         }
 
         .cart-badge {
@@ -319,7 +368,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 7px;
             padding: 11px 18px;
             border: none;
             border-radius: 8px;
@@ -328,6 +377,7 @@
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .btn-saya:hover {
@@ -345,6 +395,7 @@
             color: white;
             font-size: 15px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .login-button:hover {
@@ -387,7 +438,7 @@
             gap: 10px;
         }
 
-        /* ================= SEARCH ================= */
+        /* ================= SEARCH (DESKTOP) ================= */
 
         .search-form {
             display: flex;
@@ -703,17 +754,9 @@
         }
 
         @keyframes cartBarBounce {
-            0% {
-                transform: translate(-50%, 0) scale(1);
-            }
-
-            50% {
-                transform: translate(-50%, -4px) scale(1.02);
-            }
-
-            100% {
-                transform: translate(-50%, 0) scale(1);
-            }
+            0% { transform: translate(-50%, 0) scale(1); }
+            50% { transform: translate(-50%, -4px) scale(1.02); }
+            100% { transform: translate(-50%, 0) scale(1); }
         }
 
         .floating-cart-left {
@@ -939,27 +982,13 @@
         }
 
         @keyframes popupFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px) scale(.98);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(10px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         @keyframes productCardIn {
-            from {
-                opacity: 0;
-                transform: translateY(13px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(13px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* ================= RESPONSIVE ================= */
@@ -981,6 +1010,7 @@
             }
         }
 
+        /* MOBILE SHOPEE-STYLE HEADER */
         @media(max-width: 800px) {
             .sidebar {
                 transform: translateX(-100%);
@@ -994,12 +1024,55 @@
                 margin-left: 0;
             }
 
+            .topbar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 62px;
+                min-height: 62px;
+                padding: 10px 14px;
+                gap: 10px;
+                box-shadow: 0 3px 14px rgba(80, 34, 20, 0.08);
+            }
+
+            .topbar-heading {
+                display: none;
+            }
+
             .mobile-menu {
                 display: inline-flex;
             }
 
+            .topbar-mobile-search {
+                display: block;
+            }
+
+            .topbar-actions {
+                margin-left: 0;
+                gap: 8px;
+            }
+
+            .cart-button {
+                width: 38px;
+                height: 38px;
+            }
+
+            .btn-saya,
+            .login-button {
+                height: 38px;
+                padding: 0 12px;
+                font-size: 13.5px;
+                border-radius: 10px;
+            }
+
+            /* Sembunyikan searchbar lama di konten karena sudah pindah ke header */
+            .search-form {
+                display: none;
+            }
+
             .content {
-                padding: 22px 18px 110px;
+                padding: 78px 14px 110px;
             }
 
             .floating-cart-bar {
@@ -1011,60 +1084,50 @@
         }
 
         @media(max-width: 550px) {
-            .topbar {
-                padding: 12px 15px;
-                gap: 10px;
-            }
-
-            .topbar-heading {
-                min-width: 0;
-                flex: 1;
-            }
-
-            .topbar-title {
-                font-size: 20px;
-            }
-
-            .topbar-description {
-                font-size: 12.5px;
-            }
-
-            .topbar-actions {
-                gap: 8px;
-            }
-
-            .btn-saya,
-            .login-button {
-                padding: 10px 12px;
-            }
-
-            .content {
-                padding: 20px 14px 110px;
-            }
-
             .product-grid {
-                grid-template-columns: 1fr;
-                gap: 17px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
             }
 
             .product-card {
-                border-radius: 18px;
+                border-radius: 16px;
             }
 
             .product-image {
-                height: 225px;
+                height: 150px;
             }
 
             .product-content {
-                padding: 16px;
+                padding: 12px;
             }
 
-            .search-form {
-                gap: 7px;
+            .product-content h3 {
+                font-size: 14.5px;
+                margin-bottom: 6px;
             }
 
-            .search-form button {
-                padding: 0 13px;
+            .product-rating {
+                font-size: 11px;
+                padding: 3px 7px;
+                margin-bottom: 8px;
+            }
+
+            .product-price {
+                font-size: 15px;
+                margin-bottom: 12px;
+            }
+
+            .product-actions {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+
+            .btn-detail,
+            .btn-add-cart,
+            .btn-preorder {
+                min-height: 36px;
+                font-size: 12px;
+                padding: 6px 8px;
             }
 
             .floating-checkout-pill {
@@ -1122,6 +1185,8 @@
             $userFotoUrl ??= asset('profile/' . $rawFoto);
         }
     @endphp
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
     <div class="app">
         <!-- ================= SIDEBAR ================= -->
@@ -1220,13 +1285,16 @@
                 </button>
 
                 <div class="topbar-heading">
-                    <div class="topbar-title">
-                        Produk
-                    </div>
-                    <div class="topbar-description">
-                        Temukan pizza favorit kamu.
-                    </div>
+                    <div class="topbar-title">Produk</div>
+                    <div class="topbar-description">Temukan pizza favorit kamu.</div>
                 </div>
+
+                <!-- SEARCHBAR HEADER KHUSUS MOBILE (SHOPEE STYLE) -->
+                <form action="{{ route('products.index') }}" method="GET" class="topbar-mobile-search">
+                    <i class="bi bi-search"></i>
+                    <input type="search" name="search" placeholder="Cari pizza, snack..."
+                        value="{{ request('search') }}">
+                </form>
 
                 <div class="topbar-actions">
                     <a href="{{ route('cart.index') }}" class="cart-button" aria-label="Keranjang">
@@ -1286,7 +1354,7 @@
                     </div>
                 @endif
 
-                <!-- PENCARIAN PRODUK -->
+                <!-- PENCARIAN PRODUK (DESKTOP) -->
                 <form action="{{ route('products.index') }}" method="GET" class="search-form">
                     <div class="search-input-wrapper">
                         <i class="bi bi-search"></i>
@@ -1349,7 +1417,7 @@
                             <a href="{{ route('products.show', $product->id) }}" class="product-image">
                                 @if ($product->is_best_seller)
                                     <span
-                                        style="position:absolute; top:12px; left:12px; background:#7B1E2B; color:#fff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,0.2); z-index:2;">
+                                        style="position:absolute; top:10px; left:10px; background:#7B1E2B; color:#fff; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,0.2); z-index:2;">
                                         Best Seller
                                     </span>
                                 @endif
@@ -1372,9 +1440,9 @@
                                 {{-- RATING BINTANG PRODUK --}}
                                 <div class="product-rating">
                                     <i class="bi bi-star-fill"></i>
-                                    <strong>{{ $totalReviews > 0 ? number_format($avgRating, 1) : 'Belum ada ulasan' }}</strong>
+                                    <strong>{{ $totalReviews > 0 ? number_format($avgRating, 1) : 'Baru' }}</strong>
                                     @if ($totalReviews > 0)
-                                        <span>({{ $totalReviews }} ulasan)</span>
+                                        <span>({{ $totalReviews }})</span>
                                     @endif
                                 </div>
 
@@ -1485,25 +1553,17 @@
     <script>
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
-            if (sidebar) {
-                sidebar.classList.toggle('open');
-            }
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (sidebar) sidebar.classList.toggle('open');
+            if (backdrop) backdrop.classList.toggle('show');
         }
 
-        document.addEventListener('click', function(event) {
+        function closeSidebar() {
             const sidebar = document.getElementById('sidebar');
-            const toggleBtn = document.querySelector('.mobile-menu');
-            if (
-                window.innerWidth <= 800 &&
-                sidebar &&
-                toggleBtn &&
-                sidebar.classList.contains('open') &&
-                !sidebar.contains(event.target) &&
-                !toggleBtn.contains(event.target)
-            ) {
-                sidebar.classList.remove('open');
-            }
-        });
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (sidebar) sidebar.classList.remove('open');
+            if (backdrop) backdrop.classList.remove('show');
+        }
 
         function openCustomerLogoutModal() {
             const modal = document.getElementById('customerLogoutModal');
@@ -1528,7 +1588,10 @@
         }
 
         document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') closeCustomerLogoutModal();
+            if (event.key === 'Escape') {
+                closeCustomerLogoutModal();
+                closeSidebar();
+            }
         });
 
         function formatRupiah(angka) {
