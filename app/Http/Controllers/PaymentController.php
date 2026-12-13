@@ -16,7 +16,6 @@ use Midtrans\Transaction;
 class PaymentController extends Controller
 {
     /**
-    /**
      * Konfigurasi Midtrans.
      */
     private function configureMidtrans(): void
@@ -37,7 +36,6 @@ class PaymentController extends Controller
     /**
      * Menampilkan halaman pembayaran.
      */
-
     public function index()
     {
         $orderId = session()->get('order_id');
@@ -62,7 +60,7 @@ class PaymentController extends Controller
                 ->with('error', 'Pesanan tidak ditemukan.');
         }
 
-                $isProduction = (bool) config('services.midtrans.is_production');
+        $isProduction = (bool) config('services.midtrans.is_production');
 
         $snapJsUrl = $isProduction
             ? 'https://app.midtrans.com/snap/snap.js'
@@ -76,7 +74,7 @@ class PaymentController extends Controller
             $snapToken = session()->get('snap_token') ?: $order->snap_token;
         }
 
-                return view('payment.index', [
+        return view('payment.index', [
             'order' => $order,
             'total' => $order->total_price,
             'payment_method' => $paymentMethod,
@@ -84,26 +82,25 @@ class PaymentController extends Controller
             'clientKey' => config('services.midtrans.client_key'),
             'snapToken' => $snapToken,
         ]);
-    }   // <-- kurung penutup index() ini yang hilang
+    }
 
     /**
-     * Memproses pembayaran
+     * Memproses pembayaran.
      */
     public function process(Request $request)
     {
-    $validated = $request->validate([
-        'payment_method' => ['required', 'in:qris,cash'],
-    ]);
+        $validated = $request->validate([
+            'payment_method' => ['required', 'in:qris,cash'],
+        ]);
 
-    $paymentMethod = $validated['payment_method'];
+        $paymentMethod = $validated['payment_method'];
 
-    $orderId = session()->get('order_id');
+        $orderId = session()->get('order_id');
         if (!$orderId) {
             return redirect()
                 ->route('cart.index')
                 ->with('error', 'Pesanan tidak ditemukan.');
         }
-
 
         $order = Order::with(['items.product', 'items.variant'])
             ->where('id', $orderId)
@@ -164,9 +161,7 @@ class PaymentController extends Controller
             return redirect()->route('payment.index');
         }
 
-
         $this->configureMidtrans();
-
 
         $itemDetails = [];
         $itemTotal = 0;
@@ -224,7 +219,7 @@ class PaymentController extends Controller
             );
         }
 
-        $midtransOrderId = 'PIZZAMOZZA-' . $order->id;
+        $midtransOrderId = 'PIZZAMOZZA-' . $order->id . '-' . time();
 
         $user = Auth::user();
 
@@ -252,204 +247,101 @@ class PaymentController extends Controller
 
             // Simpan token agar transaksi yang sama tidak dibuat berulang.
             $order->update([
-    'payment_method' => 'qris',
-    'snap_token' => $snapToken,
-]);
+                'payment_method' => 'qris',
+                'snap_token' => $snapToken,
+            ]);
 
             session()->put('payment_method', 'qris');
             session()->flash('snap_token', $snapToken);
 
             return redirect()->route('payment.index');
+        } catch (\Throwable $e) {
+            Log::error('Midtrans Snap error', [
+                'order_id' => $order->id,
+                'exception' => get_class($e),
+                'message' => $e->getMessage(),
+                'code' => $e->getCode(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
 
-
-} catch (\Throwable $e) {
-    Log::error('Midtrans Snap error', [
-        'order_id' => $order->id,
-        'exception' => get_class($e),
-        'message' => $e->getMessage(),
-        'code' => $e->getCode(),
-        'file' => $e->getFile(),
-        'line' => $e->getLine(),
-        'trace' => $e->getTraceAsString(),
-    ]);
-
-    return redirect()->route('payment.index')
-        ->with(
-            'error',
-            'Gagal membuat pembayaran. Silakan coba lagi.'
-        );
-}
+            return redirect()->route('payment.index')
+                ->with(
+                    'error',
+                    'Gagal membuat pembayaran. Silakan coba lagi.'
+                );
+        }
     }
 
     /**
      * Menerima notifikasi pembayaran dari Midtrans.
      */
-    
-public function notification(
-    Request $request,
-    \App\Services\OrderPaymentService $paymentService
-) {
-    $payload = $request->all();
-    $signatureSecretKey = config('services.midtrans.signature_key');
-
-    if (
-        empty($signatureSecretKey) ||
-        empty($payload['order_id']) ||
-        empty($payload['status_code']) ||
-        !isset($payload['gross_amount']) ||
-        empty($payload['signature_key'])
+    public function notification(
+        Request $request,
+        OrderPaymentService $paymentService
     ) {
-        return response()->json([
-            'message' => 'Invalid notification data',
-        ], 400);
-    }
+        $payload = $request->all();
+        $signatureSecretKey = config('services.midtrans.signature_key');
 
-    $signature = hash(
-        'sha512',
-        $payload['order_id'] .
-        $payload['status_code'] .
-        $payload['gross_amount'] .
-        $signatureSecretKey
-    );
+        if (
+            empty($signatureSecretKey) ||
+            empty($payload['order_id']) ||
+            empty($payload['status_code']) ||
+            !isset($payload['gross_amount']) ||
+            empty($payload['signature_key'])
+        ) {
+            return response()->json([
+                'message' => 'Invalid notification data',
+            ], 400);
+        }
 
-    if (!hash_equals($signature, $payload['signature_key'])) {
-        Log::warning('Midtrans notification signature tidak valid.');
+        $signature = hash(
+            'sha512',
+            $payload['order_id'] .
+            $payload['status_code'] .
+            $payload['gross_amount'] .
+            $signatureSecretKey
+        );
 
-        return response()->json([
-            'message' => 'Invalid signature',
-        ], 403);
-    }
-
-    $merchantId = config('services.midtrans.merchant_id');
-
-    if (
-        !empty($merchantId) &&
-        isset($payload['merchant_id']) &&
-        $payload['merchant_id'] !== $merchantId
-    ) {
-        return response()->json([
-            'message' => 'Merchant ID mismatch',
-        ], 403);
-    }
-
-    $midtransOrderId = $payload['order_id'];
-
-    if (!preg_match('/^PIZZAMOZZA-(\d+)$/', $midtransOrderId, $matches)) {
-        return response()->json([
-            'message' => 'Invalid order ID',
-        ], 400);
-    }
-
-    $order = Order::find($matches[1]);
-
-    if (!$order) {
-        return response()->json([
-            'message' => 'Order not found',
-        ], 404);
-    }
-
-    $receivedAmount = number_format(
-        (float) $payload['gross_amount'],
-        2,
-        '.',
-        ''
-    );
-
-    $expectedAmount = number_format(
-        (float) $order->total_price,
-        2,
-        '.',
-        ''
-    );
-
-    if ($receivedAmount !== $expectedAmount) {
-        Log::warning('Midtrans notification amount mismatch.', [
-            'order_id' => $order->id,
-            'received_amount' => $receivedAmount,
-            'expected_amount' => $expectedAmount,
-        ]);
-
-        return response()->json([
-            'message' => 'Amount mismatch',
-        ], 400);
-    }
-
-    $transactionStatus = $payload['transaction_status'] ?? '';
-    $fraudStatus = $payload['fraud_status'] ?? '';
-
-    if (
-        $transactionStatus === 'settlement' ||
-        (
-            $transactionStatus === 'capture' &&
-            $fraudStatus === 'accept'
-        )
-    ) {
-        try {
-            $paymentService->markAsPaid($order, [
-                'midtrans_transaction_id' => $payload['transaction_id'] ?? null,
-                'payment_type' => $payload['payment_type'] ?? null,
-            ]);
-        } catch (\RuntimeException $e) {
-            Log::error('Gagal memproses pembayaran Midtrans.', [
-                'order_id' => $order->id,
-                'error' => $e->getMessage(),
-            ]);
+        if (!hash_equals($signature, $payload['signature_key'])) {
+            Log::warning('Midtrans notification signature tidak valid.');
 
             return response()->json([
-                'message' => 'Payment processing failed',
-            ], 500);
-        }
-    } else {
-        Log::info('Status notifikasi Midtrans belum lunas.', [
-            'order_id' => $order->id,
-            'transaction_status' => $transactionStatus,
-        ]);
-    }
-
-    return response()->json([
-        'message' => 'Notification processed',
-    ], 200);
-}
-
-
-    /**
-     * Halaman pembayaran berhasil
-     */
-
-    /**
- * Memeriksa status pembayaran langsung ke Midtrans.
- */
-public function checkStatus(
-    $id,
-    \App\Services\OrderPaymentService $paymentService
-)
-{
-    $order = Order::where('id', $id)
-        ->where('user_id', Auth::id())
-        ->firstOrFail();
-
-    if ($order->payment_status === 'paid') {
-        return back()->with('success', 'Pembayaran pesanan ini sudah lunas.');
-    }
-
-    if (!$order->snap_token) {
-        return back()->with('error', 'Token pembayaran tidak ditemukan.');
-    }
-
-    try {
-        $this->configureMidtrans();
-        Config::$serverKey = config('services.midtrans.read_key');
-
-        $midtransStatus = Transaction::status('PIZZAMOZZA-' . $order->id);
-
-        // Pastikan respons berasal dari transaksi pesanan ini.
-        if (($midtransStatus->order_id ?? '') !== 'PIZZAMOZZA-' . $order->id) {
-            return back()->with('error', 'ID transaksi Midtrans tidak cocok.');
+                'message' => 'Invalid signature',
+            ], 403);
         }
 
-        // Pastikan nominal pembayaran sesuai dengan pesanan.
+        $merchantId = config('services.midtrans.merchant_id');
+
+        if (
+            !empty($merchantId) &&
+            isset($payload['merchant_id']) &&
+            $payload['merchant_id'] !== $merchantId
+        ) {
+            return response()->json([
+                'message' => 'Merchant ID mismatch',
+            ], 403);
+        }
+
+        $midtransOrderId = $payload['order_id'];
+
+        if (!preg_match('/^PIZZAMOZZA-(\d+)(?:-\d+)?$/', $midtransOrderId, $matches)) {
+            return response()->json([
+                'message' => 'Invalid order ID',
+            ], 400);
+        }
+
+        $order = Order::find($matches[1]);
+
+        if (!$order) {
+            return response()->json([
+                'message' => 'Order not found',
+            ], 404);
+        }
+
         $receivedAmount = number_format(
-            (float) ($midtransStatus->gross_amount ?? 0),
+            (float) $payload['gross_amount'],
             2,
             '.',
             ''
@@ -463,75 +355,176 @@ public function checkStatus(
         );
 
         if ($receivedAmount !== $expectedAmount) {
-            Log::warning('Midtrans status check amount mismatch.', [
+            Log::warning('Midtrans notification amount mismatch.', [
                 'order_id' => $order->id,
+                'received_amount' => $receivedAmount,
+                'expected_amount' => $expectedAmount,
             ]);
 
-            return back()->with('error', 'Nominal transaksi tidak cocok.');
+            return response()->json([
+                'message' => 'Amount mismatch',
+            ], 400);
         }
 
-        $transactionStatus = $midtransStatus->transaction_status ?? '';
-        $fraudStatus = $midtransStatus->fraud_status ?? '';
+        $transactionStatus = $payload['transaction_status'] ?? '';
+        $fraudStatus = $payload['fraud_status'] ?? '';
 
-        
         if (
             $transactionStatus === 'settlement' ||
-            ($transactionStatus === 'capture' && $fraudStatus === 'accept')
+            (
+                $transactionStatus === 'capture' &&
+                $fraudStatus === 'accept'
+            )
         ) {
-            $paymentService->markAsPaid($order, [
-                'midtrans_transaction_id' => $midtransStatus->transaction_id ?? null,
-                'payment_type' => $midtransStatus->payment_type ?? null,
+            try {
+                $paymentService->markAsPaid($order, [
+                    'midtrans_transaction_id' => $payload['transaction_id'] ?? null,
+                    'payment_type' => $payload['payment_type'] ?? null,
+                ]);
+            } catch (\RuntimeException $e) {
+                Log::error('Gagal memproses pembayaran Midtrans.', [
+                    'order_id' => $order->id,
+                    'error' => $e->getMessage(),
+                ]);
+
+                return response()->json([
+                    'message' => 'Payment processing failed',
+                ], 500);
+            }
+        } else {
+            Log::info('Status notifikasi Midtrans belum lunas.', [
+                'order_id' => $order->id,
+                'transaction_status' => $transactionStatus,
             ]);
-        } elseif (in_array($transactionStatus, ['pending', 'expire', 'cancel', 'deny'], true)) {
-            DB::transaction(function () use ($order, $midtransStatus, $transactionStatus) {
-                $lockedOrder = Order::whereKey($order->id)
-                    ->lockForUpdate()
-                    ->first();
-
-                if (!$lockedOrder || $lockedOrder->payment_status === 'paid') {
-                    return;
-                }
-
-                $updateData = [
-                    'midtrans_transaction_id' => $midtransStatus->transaction_id ?? null,
-                    'payment_type' => $midtransStatus->payment_type ?? null,
-                ];
-
-                if ($transactionStatus === 'pending') {
-                    $updateData['payment_status'] = 'pending';
-                } else {
-                    $updateData['payment_status'] = 'failed';
-                }
-
-                $lockedOrder->update($updateData);
-            });
         }
 
+        return response()->json([
+            'message' => 'Notification processed',
+        ], 200);
+    }
 
-        $order->refresh();
+    /**
+     * Memeriksa status pembayaran langsung ke Midtrans.
+     */
+    public function checkStatus(
+        $id,
+        OrderPaymentService $paymentService
+    ) {
+        $order = Order::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
 
         if ($order->payment_status === 'paid') {
-            return back()->with('success', 'Pembayaran berhasil dikonfirmasi oleh Midtrans.');
+            return back()->with('success', 'Pembayaran pesanan ini sudah lunas.');
         }
 
-        if ($order->payment_status === 'failed') {
-            return back()->with('error', 'Pembayaran dinyatakan gagal atau kedaluwarsa.');
+        if (!$order->snap_token) {
+            return back()->with('error', 'Token pembayaran tidak ditemukan.');
         }
 
-        return back()->with('info', 'Pembayaran masih menunggu konfirmasi Midtrans.');
-    } catch (\Throwable $e) {
-        Log::error('Midtrans manual status check failed.', [
-            'order_id' => $order->id,
-            'exception' => get_class($e),
-            'message' => $e->getMessage(),
-        ]);
+        try {
+            $this->configureMidtrans();
+            Config::$serverKey = config('services.midtrans.read_key');
 
-        return back()->with(
-            'error',
-            'Gagal memeriksa pembayaran. Silakan coba beberapa saat lagi.'
-        );
+            $lookupId = $order->midtrans_transaction_id ?: ('PIZZAMOZZA-' . $order->id);
+            $midtransStatus = Transaction::status($lookupId);
+
+            // Pastikan respons berasal dari transaksi pesanan ini (format lama maupun bertimestamp).
+            $returnedOrderId = $midtransStatus->order_id ?? '';
+            $isValidOrderId = $returnedOrderId === 'PIZZAMOZZA-' . $order->id
+                || str_starts_with($returnedOrderId, 'PIZZAMOZZA-' . $order->id . '-');
+
+            if (!$isValidOrderId) {
+                return back()->with('error', 'ID transaksi Midtrans tidak cocok.');
+            }
+
+            // Pastikan nominal pembayaran sesuai dengan pesanan.
+            $receivedAmount = number_format(
+                (float) ($midtransStatus->gross_amount ?? 0),
+                2,
+                '.',
+                ''
+            );
+
+            $expectedAmount = number_format(
+                (float) $order->total_price,
+                2,
+                '.',
+                ''
+            );
+
+            if ($receivedAmount !== $expectedAmount) {
+                Log::warning('Midtrans status check amount mismatch.', [
+                    'order_id' => $order->id,
+                ]);
+
+                return back()->with('error', 'Nominal transaksi tidak cocok.');
+            }
+
+            $transactionStatus = $midtransStatus->transaction_status ?? '';
+            $fraudStatus = $midtransStatus->fraud_status ?? '';
+
+            if (
+                $transactionStatus === 'settlement' ||
+                ($transactionStatus === 'capture' && $fraudStatus === 'accept')
+            ) {
+                $paymentService->markAsPaid($order, [
+                    'midtrans_transaction_id' => $midtransStatus->transaction_id ?? null,
+                    'payment_type' => $midtransStatus->payment_type ?? null,
+                ]);
+            } elseif (in_array($transactionStatus, ['pending', 'expire', 'cancel', 'deny'], true)) {
+                DB::transaction(function () use ($order, $midtransStatus, $transactionStatus) {
+                    $lockedOrder = Order::whereKey($order->id)
+                        ->lockForUpdate()
+                        ->first();
+
+                    if (!$lockedOrder || $lockedOrder->payment_status === 'paid') {
+                        return;
+                    }
+
+                    $updateData = [
+                        'midtrans_transaction_id' => $midtransStatus->transaction_id ?? null,
+                        'payment_type' => $midtransStatus->payment_type ?? null,
+                    ];
+
+                    if ($transactionStatus === 'pending') {
+                        $updateData['payment_status'] = 'pending';
+                    } else {
+                        $updateData['payment_status'] = 'failed';
+                    }
+
+                    $lockedOrder->update($updateData);
+                });
+            }
+
+            $order->refresh();
+
+            if ($order->payment_status === 'paid') {
+                return back()->with('success', 'Pembayaran berhasil dikonfirmasi oleh Midtrans.');
+            }
+
+            if ($order->payment_status === 'failed') {
+                return back()->with('error', 'Pembayaran dinyatakan gagal atau kedaluwarsa.');
+            }
+
+            return back()->with('info', 'Pembayaran masih menunggu konfirmasi Midtrans.');
+        } catch (\Throwable $e) {
+            Log::error('Midtrans manual status check failed.', [
+                'order_id' => $order->id,
+                'exception' => get_class($e),
+                'message' => $e->getMessage(),
+            ]);
+
+            return back()->with(
+                'error',
+                'Gagal memeriksa pembayaran. Silakan coba beberapa saat lagi.'
+            );
+        }
     }
-}
+
+    /**
+     * Halaman pembayaran berhasil.
+     */
     public function success()
     {
         $orderId = session()->get('order_id');
