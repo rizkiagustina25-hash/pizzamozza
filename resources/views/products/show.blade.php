@@ -1225,6 +1225,35 @@
                 text-align: center;
             }
         }
+        .notes-area {
+            margin-top: 20px;
+        }
+
+        .notes-optional {
+            font-weight: 400;
+            color: #888;
+        }
+
+        .notes-area textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e9dfd9;
+            border-radius: 10px;
+            font: inherit;
+            font-size: 13px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .notes-area textarea:focus {
+            outline: none;
+            border-color: #c41e24;
+        }
+
+        .notes-hint {
+            color: #888;
+        }
+
     </style>
 </head>
 
@@ -1357,163 +1386,6 @@
                             Menu Pilihan
                         </span>
 
-                        <h1 class="product-title">{{ $product->name }}</h1>
-
-                        <p class="product-subtitle">
-                            {{ $product->description ?: 'Nikmati ' . $product->name . ' dengan cita rasa khas PizzaMozza dari bahan pilihan.' }}
-                        </p>
-
-                        <div class="product-meta">
-                            <a href="#ulasan-produk">
-                                <i class="bi bi-star-fill"></i>
-                                <strong>{{ $ratingCount > 0 ? number_format($averageRating, 1) : 'Baru' }}</strong>
-                                ({{ $ratingCount }} ulasan)
-                            </a>
-                            <span class="meta-separator"></span>
-                            <span><i class="bi bi-check-circle-fill"></i> Dibuat dengan bahan pilihan</span>
-                            <span class="meta-separator"></span>
-                            <span><i class="bi bi-shop"></i> PizzaMozza</span>
-                        </div>
-
-                        <div class="price-range">
-                            @if ($minimumPrice !== $maximumPrice)
-                                Rp{{ number_format($minimumPrice, 0, ',', '.') }} – Rp{{ number_format($maximumPrice, 0, ',', '.') }}
-                            @else
-                                Rp{{ number_format($minimumPrice, 0, ',', '.') }}
-                            @endif
-                        </div>
-
-                        <form action="{{ route('cart.add') }}" method="POST" id="productForm">
-                            @csrf
-                            <input type="hidden" name="product_id" value="{{ $product->id }}">
-
-                            @if ($variants->count() > 0)
-                                <div>
-                                    <label class="section-label">
-                                        {{ $isNastar ? 'Pilih Ukuran Toples' : ($isPizza ? 'Pilih Ukuran Pizza' : 'Pilih Varian') }}
-                                    </label>
-                                    <div class="variant-grid">
-                                        @foreach ($variants as $variant)
-                                            <label class="variant-option">
-                                                <input type="radio" name="variant_id" value="{{ $variant->id }}"
-                                                    class="variant-radio js-variant-input"
-                                                    data-price="{{ (float) $variant->price }}"
-                                                    {{ $loop->first ? 'checked' : '' }}>
-                                                <span class="variant-card">
-                                                    <span>
-                                                        <span class="variant-title">{{ $variant->name }}</span>
-                                                        <span class="variant-price">Rp{{ number_format((float) $variant->price, 0, ',', '.') }}</span>
-                                                    </span>
-                                                    <i class="bi bi-check-circle-fill variant-check"></i>
-                                                </span>
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            @endif
-
-                            @if ($isPizza && $toppings->count() > 0)
-                                <div class="topping-area">
-                                    <label class="section-label">Tambah Topping (Opsional)</label>
-                                    <div class="topping-list">
-                                        @foreach ($toppings as $topping)
-                                            <label class="topping-option">
-                                                <span>
-                                                    <span class="topping-name">{{ $topping->name }}</span>
-                                                    <span class="topping-price">+Rp{{ number_format((float) $topping->price, 0, ',', '.') }}</span>
-                                                </span>
-                                                <input type="checkbox" name="toppings[]" value="{{ $topping->id }}"
-                                                    class="js-topping-input" data-price="{{ (float) $topping->price }}">
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            @endif
-
-{{-- CATATAN PEMBELI --}}
-<div style="margin-top: 20px;">
-    <label class="section-label" for="notes">
-        Catatan untuk Penjual
-        <span style="font-weight: 400; color: #888;">
-            (Opsional)
-        </span>
-    </label>
-
-    <textarea
-        name="notes"
-        id="notes"
-        rows="3"
-        maxlength="1000"
-        placeholder="Contoh: Tambahkan daging ekstra..."
-        style="
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #e9dfd9;
-            border-radius: 10px;
-            font: inherit;
-            font-size: 13px;
-            resize: vertical;
-            box-sizing: border-box;
-        "
-    ></textarea>
-
-    <small style="color: #888;">
-        Maksimal 1000 karakter.
-    </small>
-</div>
-
-                            <div class="quantity-area">
-                                <label class="section-label" for="quantityInput">Jumlah Pesanan</label>
-                                <div class="quantity-control">
-                                    <button type="button" id="qtyMinusBtn" aria-label="Kurangi jumlah">−</button>
-                                    <input type="number" name="quantity" id="quantityInput" value="1" min="1" max="99">
-                                    <button type="button" id="qtyPlusBtn" aria-label="Tambah jumlah">+</button>
-                                </div>
-                            </div>
-
-                            <div class="total-box">
-                                <p>Total Harga</p>
-                                <strong id="totalPriceDisplay">Rp{{ number_format($initialSelectedPrice, 0, ',', '.') }}</strong>
-                            </div>
-
-                            @guest
-                                <div class="guest-notice">
-                                    <div class="guest-copy">
-                                        <i class="bi bi-info-circle-fill"></i>
-                                        <div>
-                                            <strong>Login untuk memesan lebih mudah</strong>
-                                            <span>Masuk ke akun PizzaMozza agar pesananmu tersimpan di riwayat.</span>
-                                        </div>
-                                    </div>
-                                    <a href="{{ route('login') }}" class="guest-login">Login</a>
-                                </div>
-                            @endguest
-
-                            @if ($isOutOfStock)
-                                <div class="preorder-box">
-                                    <label class="section-label" for="preorderDate">Tanggal Pengambilan Pre-Order</label>
-                                    <input type="date" name="preorder_date" id="preorderDate" min="{{ date('Y-m-d', strtotime('+1 day')) }}">
-                                    <p>Stok harian habis. Produk ini tersedia melalui sistem Pre-Order.</p>
-                                </div>
-                                <button type="submit" class="whatsapp-button">
-                                    <i class="bi bi-clock-history"></i> Pesan Pre-Order
-                                </button>
-                            @else
-                                <button type="submit" class="submit-button">
-                                    <i class="bi bi-cart-plus"></i> Tambah ke Keranjang
-                                </button>
-                            @endif
-                        </form>
-                    </div>
-                </div>
-            </section>
-
-            {{-- ULASAN & RATING PRODUK --}}
-            <section class="reviews-card" id="ulasan-produk">
-                <div class="reviews-header">
-                    <div class="reviews-tab-active">
-                        <i class="bi bi-star-fill"></i>
-                        <span>Ulasan ({{ $ratingCount }})</span>
                     </div>
 
                     <p class="photo-caption">
@@ -1656,6 +1528,17 @@
 
 
                         {{-- QUANTITY --}}
+                        {{-- CATATAN PEMBELI --}}
+                        <div class="notes-area">
+                            <label class="section-label" for="notes">
+                                Catatan untuk Penjual
+                                <span class="notes-optional">(Opsional)</span>
+                            </label>
+                            <textarea name="notes" id="notes" rows="3" maxlength="1000"
+                                placeholder="Contoh: Tambahkan daging ekstra...">{{ old('notes') }}</textarea>
+                            <small class="notes-hint">Maksimal 1000 karakter.</small>
+                        </div>
+
                         <div class="quantity-area">
 
                             <label class="section-label" for="quantityInput">
