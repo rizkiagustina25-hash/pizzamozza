@@ -108,7 +108,7 @@
         }
 
         .brand-text span {
-            color: #ffb4a9;
+            color: #ffffff !important;
         }
 
         .brand-subtitle {
@@ -775,8 +775,8 @@
 
         @media (max-width: 550px) {
             .topbar {
-                padding: 12px 15px;
-                gap: 10px;
+                padding: 12px 12px;
+                gap: 8px;
             }
 
             .topbar-heading {
@@ -785,16 +785,126 @@
             }
 
             .topbar-title {
-                font-size: 20px;
+                font-size: 19px;
             }
 
             .topbar-description {
-                font-size: 12.5px;
+                font-size: 11.5px;
+                line-height: 1.3;
             }
 
             .btn-saya,
             .login-button {
-                padding: 10px 12px;
+                padding: 9px 10px;
+                font-size: 13px;
+            }
+
+            .content {
+                padding: 16px 12px;
+            }
+
+            .cart-item {
+                display: grid;
+                grid-template-columns: 64px minmax(0, 1fr);
+                grid-template-areas:
+                    "image info"
+                    ". quantity"
+                    ". remove";
+                align-items: start;
+                gap: 10px 12px;
+                padding: 14px 12px;
+            }
+
+            .product-image {
+                grid-area: image;
+                width: 64px;
+                height: 64px;
+                border-radius: 10px;
+                font-size: 23px;
+            }
+
+            .product-info {
+                grid-area: info;
+                width: 100%;
+                min-width: 0;
+            }
+
+            .product-info h3 {
+                margin: 1px 0 5px;
+                font-size: 15px;
+                line-height: 1.3;
+                overflow-wrap: break-word;
+                word-break: normal;
+            }
+
+            .product-info p {
+                font-size: 12px;
+                line-height: 1.35;
+                overflow-wrap: break-word;
+            }
+
+            .price {
+                margin-top: 5px;
+                font-size: 14px;
+            }
+
+            .quantity-form {
+                grid-area: quantity;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 7px;
+                width: 100%;
+            }
+
+            .quantity-form input {
+                width: 58px;
+                height: 36px;
+            }
+
+            .quantity-form .btn,
+            .cart-item > form:not(.quantity-form) .btn {
+                height: 36px;
+                padding: 0 11px;
+                font-size: 12.5px;
+            }
+
+            .cart-item > form:not(.quantity-form) {
+                grid-area: remove;
+                width: fit-content;
+                max-width: 100%;
+            }
+
+            .cart-footer {
+                padding: 17px 14px;
+                gap: 14px;
+            }
+
+            .total-price {
+                font-size: 21px;
+            }
+
+            .actions {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 9px;
+                width: 100%;
+            }
+
+            .actions form,
+            .actions > a {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .actions button,
+            .actions > a {
+                width: 100%;
+                min-height: 42px;
+                justify-content: center;
+            }
+
+            .footer {
+                padding: 18px 12px;
             }
         }
     </style>

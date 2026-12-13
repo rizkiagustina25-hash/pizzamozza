@@ -47,13 +47,17 @@ class ProductController extends Controller
     /**
      * Upload gambar produk ke folder public/image.
      */
-    private function uploadImage(Request $request)
+    private function uploadImage(Request $request): ?string
     {
         if (!$request->hasFile('image')) {
             return null;
         }
 
         $file = $request->file('image');
+
+        if (!$file) {
+            return null;
+        }
 
         $folder = public_path('image');
 
@@ -73,7 +77,7 @@ class ProductController extends Controller
     /**
      * Menghapus gambar produk dari folder public/image.
      */
-    private function deleteImage($image)
+    private function deleteImage(?string $image): void
     {
         if (empty($image)) {
             return;
@@ -96,7 +100,7 @@ class ProductController extends Controller
     /**
      * Validasi data produk.
      */
-    private function validateProduct(Request $request)
+    private function validateProduct(Request $request): array
     {
         return $request->validate([
             'name' => 'required|string|max:255',

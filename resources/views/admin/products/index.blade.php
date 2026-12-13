@@ -1247,6 +1247,23 @@
 
                     </li>
 
+
+                    {{-- BEST SELLER --}}
+                    <li class="menu-item">
+
+                        <a href="{{ route('admin.best-seller.index') }}"
+                            class="menu-link {{ request()->routeIs('admin.best-seller.*') ? 'active' : '' }}">
+
+                            <span class="menu-icon">
+                                <i class="bi bi-trophy"></i>
+                            </span>
+
+                            <span>Best Seller</span>
+
+                        </a>
+
+                    </li>
+
                 </ul>
 
             </nav>

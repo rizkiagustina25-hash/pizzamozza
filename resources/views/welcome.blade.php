@@ -410,6 +410,30 @@
             color: white;
         }
 
+
+        /* BADGE BEST SELLER SAW */
+        .best-seller-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #f6bd42, #e58b16);
+            color: #54280b;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1;
+            box-shadow: 0 3px 10px rgba(80, 40, 5, .2);
+        }
+
+        .best-seller-badge i {
+            font-size: 10px;
+        }
+
         /* PRODUCT */
 
         .product-grid {
@@ -1048,7 +1072,7 @@
 
             <button class="category-btn" data-category="paket" type="button">
                 <i class="fa-solid fa-box"></i>
-                Paket Hemat
+               
             </button>
 
         </div>
@@ -1083,63 +1107,41 @@
                             : ($categoryValue ?? '')
                     );
 
-                    // SAMBUNGKAN KE FOLDER PUBLIC/IMAGES & PUBLIC/IMAGE (OTOMATIS COCOKKAN NAMA & EKSTENSI)
+                    // GAMBAR PRODUK
+                    // Mendukung file gambar yang tersimpan di public/images maupun public/image.
                     $rawImage = $product->image ?? $product->gambar ?? $product->foto ?? null;
-                    $rawImage = $rawImage ? ltrim($rawImage, '/') : null;
                     $imageUrl = null;
 
-                    if ($rawImage && (str_starts_with($rawImage, 'http://') || str_starts_with($rawImage, 'https://'))) {
-                        $imageUrl = $rawImage;
-                    } else {
-                        $baseFile = $rawImage ? basename($rawImage) : '';
-                        $candidates = [];
+                    if (!empty($rawImage)) {
+                        // Jika database menyimpan URL gambar eksternal, gunakan URL tersebut.
+                        if (filter_var($rawImage, FILTER_VALIDATE_URL)) {
+                            $imageUrl = $rawImage;
+                        } else {
+                            // Bersihkan path dan ambil nama file saja.
+                            $imageFile = basename(str_replace('\\', '/', $rawImage));
 
-                        if ($baseFile !== '') {
-                            $candidates = [
-                                'images/' . $baseFile,
-                                'images/' . $rawImage,
-                                'image/' . $baseFile,
-                                'image/' . $rawImage,
-                                'storage/' . $rawImage,
-                                'storage/products/' . $baseFile,
-                                $rawImage,
+                            // Periksa kedua kemungkinan folder penyimpanan gambar.
+                            $possibleImagePaths = [
+                                'images/' . $imageFile,
+                                'image/' . $imageFile,
                             ];
-                        }
 
-                        foreach ($candidates as $candidatePath) {
-                            if (file_exists(public_path($candidatePath))) {
-                                $imageUrl = asset($candidatePath);
-                                break;
-                            }
-                        }
-
-                        if (!$imageUrl) {
-                            $targetKeys = array_filter([
-                                $baseFile !== '' ? preg_replace('/[^a-z0-9]/', '', strtolower(pathinfo($baseFile, PATHINFO_FILENAME))) : null,
-                                preg_replace('/[^a-z0-9]/', '', strtolower($productName)),
-                            ]);
-
-                            foreach (['images', 'image'] as $dir) {
-                                $fullDir = public_path($dir);
-                                if (!is_dir($fullDir)) {
-                                    continue;
-                                }
-                                foreach (scandir($fullDir) as $file) {
-                                    if ($file === '.' || $file === '..' || is_dir($fullDir . DIRECTORY_SEPARATOR . $file)) {
-                                        continue;
-                                    }
-                                    $normalizedFile = preg_replace('/[^a-z0-9]/', '', strtolower(pathinfo($file, PATHINFO_FILENAME)));
-                                    if (in_array($normalizedFile, $targetKeys, true)) {
-                                        $imageUrl = asset($dir . '/' . $file);
-                                        break 2;
-                                    }
+                            foreach ($possibleImagePaths as $relativePath) {
+                                if (is_file(public_path($relativePath))) {
+                                    $imageUrl = asset(
+                                        str_replace(' ', '%20', $relativePath)
+                                    );
+                                    break;
                                 }
                             }
                         }
                     }
 
+                    // Gunakan placeholder hanya jika gambar tidak ditemukan.
+                    $fallbackImage = 'https://placehold.co/500x350/fff1e7/b51e20?text=' . urlencode($productName);
+
                     if (!$imageUrl) {
-                        $imageUrl = 'https://placehold.co/500x350/fff1e7/b51e20?text=' . urlencode($productName);
+                        $imageUrl = $fallbackImage;
                     }
                 @endphp
 
@@ -1147,13 +1149,19 @@
                     data-category="{{ $categoryName }}"
                     data-name="{{ strtolower($productName) }}">
 
+                    @if (strtolower(trim($productName)) === 'cheese volcano')
+                        <span class="best-seller-badge">
+                            <i class="fa-solid fa-trophy"></i> Best Seller
+                        </span>
+                    @endif
+
                     <a href="{{ route('products.show', $product->id) }}">
                         <div class="product-image">
                             <img
                                 src="{{ $imageUrl }}"
                                 alt="{{ $productName }}"
                                 loading="lazy"
-                                onerror="this.onerror=null; this.src='https://placehold.co/500x350/fff1e7/b51e20?text=PizzaMozza';">
+                                onerror="this.onerror=null; this.src='{{ $fallbackImage }}';">
                         </div>
                     </a>
 

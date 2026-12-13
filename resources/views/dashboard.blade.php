@@ -942,6 +942,30 @@
             font-size: 15px;
         }
 
+
+        /* BADGE BEST SELLER SAW */
+        .best-seller-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #f6bd42, #e58b16);
+            color: #54280b;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+            box-shadow: 0 3px 10px rgba(80, 40, 5, .2);
+        }
+
+        .best-seller-badge i {
+            font-size: 11px;
+        }
+
         /* ================= PRODUCT CARDS ================= */
 
         .product-grid {
@@ -952,6 +976,7 @@
         }
 
         .product-card {
+            position: relative;
             display: flex;
             flex-direction: column;
             min-width: 0;
@@ -2338,6 +2363,12 @@
 
                                     <div class="product-card">
 
+                                        @if (strtolower(trim($product->name ?? '')) === 'cheese volcano')
+                                            <span class="best-seller-badge">
+                                                <i class="bi bi-trophy-fill"></i> Best Seller
+                                            </span>
+                                        @endif
+
                                         <div class="product-image">
                                             @if ($resolvedImage)
                                                 <img src="{{ $resolvedImage }}" alt="{{ $product->name }}"
@@ -2450,6 +2481,12 @@
                                     @endphp
 
                                     <div class="product-card">
+
+                                        @if (strtolower(trim($product->name ?? '')) === 'cheese volcano')
+                                            <span class="best-seller-badge">
+                                                <i class="bi bi-trophy-fill"></i> Best Seller
+                                            </span>
+                                        @endif
 
                                         <div class="product-image">
                                             @if ($resolvedImage)
@@ -3555,4 +3592,3 @@
 </body>
 
 </html>
-```[cite: 12]

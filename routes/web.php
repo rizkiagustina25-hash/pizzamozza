@@ -28,6 +28,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\SalesReportController;
+use App\Http\Controllers\Admin\BestSellerController;
 
 // Karyawan
 use App\Http\Controllers\Karyawan\ProductController as KaryawanProductController;
@@ -244,6 +245,10 @@ Route::middleware(['auth', 'role:admin'])
         // Refresh Laporan Penjualan
         Route::get('/laporan-penjualan/refresh', [SalesReportController::class, 'refresh'])
             ->name('sales-report.refresh');
+
+        // Best Seller dengan Metode SAW
+        Route::get('/best-seller', [BestSellerController::class, 'index'])
+            ->name('best-seller.index');
 
     });
 

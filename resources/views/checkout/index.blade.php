@@ -96,7 +96,7 @@
         }
 
         .app-brand-name span {
-            color: #ffb4a9;
+            color: #ffffff !important;
         }
 
         .app-brand-subtitle {

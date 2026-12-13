@@ -608,6 +608,17 @@
                             <span>Laporan Penjualan</span>
                         </a>
                     </li>
+
+                    {{-- Fitur khusus Admin: Best Seller --}}
+                    <li class="menu-item">
+                        <a
+                            href="{{ route('admin.best-seller.index') }}"
+                            class="menu-link {{ request()->routeIs('admin.best-seller.*') ? 'active' : '' }}"
+                        >
+                            <i class="bi bi-trophy"></i>
+                            <span>Best Seller</span>
+                        </a>
+                    </li>
                 @endif
 
             </ul>

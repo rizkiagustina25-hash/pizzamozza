@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -1777,6 +1777,16 @@
                     >
                         <i class="bi bi-bar-chart-line"></i>
                         <span>Laporan Penjualan</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a
+                        href="{{ route('admin.best-seller.index') }}"
+                        class="menu-link {{ request()->routeIs('admin.best-seller.*') ? 'active' : '' }}"
+                    >
+                        <i class="bi bi-trophy"></i>
+                        <span>Best Seller</span>
                     </a>
                 </li>
 

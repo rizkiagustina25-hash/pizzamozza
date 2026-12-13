@@ -101,12 +101,23 @@
         button { cursor: pointer; }
 
         /* SIDEBAR & TOPBAR PELANGGAN */
-        .sidebar { position: fixed; inset: 0 auto 0 0; width: 265px; height: 100vh; background: var(--dashboard-red); color: white; display: flex; flex-direction: column; z-index: 100; transition: transform .25s ease; }
-        .sidebar .brand { height: 88px; min-height: 88px; padding: 18px 24px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #ffffff25; }
+        .sidebar { position: fixed !important; top: 0 !important; right: auto !important; bottom: 0 !important; left: 0 !important; width: 265px !important; min-width: 265px !important; max-width: 265px !important; height: 100vh !important; height: 100dvh !important; margin: 0 !important; padding: 0; overflow: hidden !important; overscroll-behavior: none; background: var(--dashboard-red); color: white; display: flex; flex-direction: column; z-index: 1000; transform: none !important; transition: none !important; zoom: 1 !important; }
+        .sidebar * { zoom: 1 !important; }
+        .sidebar .brand { flex: 0 0 88px; height: 88px; min-height: 88px; padding: 18px 24px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #ffffff25; }
         .sidebar .brand-icon { width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--dashboard-red-hover); color: white; font-size: 21px; }
-        .sidebar .brand-text { color: white; font-size: 24px; font-weight: 700; letter-spacing: -.3px; }
-        .sidebar .brand-text span { color: #ffb4a9; }
-        .sidebar .brand-subtitle { margin-top: 2px; color: #f2caca; font-size: 12px; }
+        .sidebar .brand-text {
+            color: #ffffff !important;
+            font-size: 26px !important;
+            font-weight: 600 !important;
+            letter-spacing: -.3px;
+            line-height: normal;
+            zoom: 1 !important;
+        }
+
+        .sidebar .brand-text span {
+            color: #ffffff !important;
+        }
+        .sidebar .brand-subtitle { margin-top: 2px; color: #f2caca; font-size: 13px !important; line-height: normal; }
         .sidebar-section { padding: 24px 15px; }
         .sidebar-title { padding: 0 12px 13px; color: #e9bdbd; font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; }
         .sidebar-menu { list-style: none; }
