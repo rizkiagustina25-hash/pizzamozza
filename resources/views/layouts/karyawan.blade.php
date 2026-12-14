@@ -79,39 +79,42 @@
         }
 
         .sidebar-brand {
-            height: 88px;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, .15);
-        }
+    height: 72px;
+    min-height: 72px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+    flex-shrink: 0;
+}
 
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            background: var(--pm-white);
-            color: var(--pm-maroon);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 19px;
-        }
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
 
         .brand-name {
-            font-size: 21px;
-            font-weight: 700;
-            color: var(--pm-white);
-            line-height: 1.1;
-        }
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+}
 
-        .brand-subtitle {
-            margin-top: 4px;
-            font-size: 11px;
-            color: #f2cccc;
-        }
+.brand-subtitle {
+    margin-top: 3px;
+    font-size: 10px;
+    color: #f5dede;
+}
 
         .sidebar-menu {
             padding: 24px 15px;
