@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +33,9 @@ use App\Http\Controllers\Admin\BestSellerController;
 
 // Karyawan
 use App\Http\Controllers\Karyawan\ProductController as KaryawanProductController;
+use App\Http\Controllers\Karyawan\DashboardController as KaryawanDashboardController;
+use App\Http\Controllers\Karyawan\OrderController as KaryawanOrderController;
+use App\Http\Controllers\Karyawan\ProfileController as KaryawanProfileController;
 
 
 /*
@@ -181,30 +184,32 @@ Route::middleware(['auth', 'role:karyawan'])
     ->prefix('karyawan')
     ->name('karyawan.')
     ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('karyawan.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [KaryawanDashboardController::class, 'index'])
+            ->name('dashboard');
 
-        // Menampilkan Data Produk Karyawan
-        Route::get('/products', [KaryawanProductController::class, 'index'])
-            ->name('products.index');
-
-        // Menyimpan Produk Baru Karyawan
-        Route::post('/products', [KaryawanProductController::class, 'store'])
-            ->name('products.store');
+        // Kelola Produk Karyawan (lihat, tambah, ubah, hapus)
+        Route::resource('products', KaryawanProductController::class)
+            ->except(['show']);
 
         // Kelola Pesanan Karyawan
-        Route::get('/orders', [AdminOrderController::class, 'index'])
+        Route::get('/orders', [KaryawanOrderController::class, 'index'])
             ->name('orders.index');
 
-        Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
+        Route::get('/orders/{order}', [KaryawanOrderController::class, 'show'])
             ->name('orders.show');
 
-        Route::put('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
+        Route::put('/orders/{order}/status', [KaryawanOrderController::class, 'updateStatus'])
             ->name('orders.updateStatus');
 
-        Route::put('/orders/{order}/confirm-cash-payment', [AdminOrderController::class, 'confirmCashPayment'])
+        Route::put('/orders/{order}/confirm-cash-payment', [KaryawanOrderController::class, 'confirmCashPayment'])
             ->name('orders.confirmCashPayment');
+
+        // Profil Karyawan
+        Route::get('/profile', [KaryawanProfileController::class, 'edit'])
+            ->name('profile.edit');
+
+        Route::put('/profile', [KaryawanProfileController::class, 'update'])
+            ->name('profile.update');
     });
 
 
