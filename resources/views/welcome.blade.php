@@ -300,6 +300,26 @@
             .footer-content { grid-template-columns: 1fr; gap: 25px; }
             .footer-bottom { flex-direction: column; gap: 10px; }
         }
+
+        /* BADGE BEST SELLER */
+        .best-seller-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border: 1px solid #f5d27a;
+            border-radius: 999px;
+            background: #fff0c2;
+            color: #9a6500;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.2;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, .12);
+        }
     </style>
 </head>
 <body>
@@ -513,9 +533,12 @@
 
                 <article class="product-card" data-category="{{ $categoryName }}">
                     <a href="{{ route('products.show', $product->id) }}">
-                        <div class="product-image" style="position:relative;">
-                            @if($product->is_best_seller)
-                                <span title="Best Seller" style="position:absolute; top:10px; left:10px; background:#941919; color:#ffffff; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; z-index:2; font-size:13px;"><i class="fa-solid fa-crown"></i></span>
+                        <div class="product-image">
+                            @if (strtolower(trim($productName)) === 'cheese volcano')
+                                <span class="best-seller-badge">
+                                    <i class="fa-solid fa-star"></i>
+                                    Best Seller
+                                </span>
                             @endif
                             <img src="{{ $imageUrl }}" alt="{{ $productName }}" loading="lazy"
                                  onerror="this.onerror=null; this.src='https://placehold.co/500x350/fff1e7/b51e20?text=PizzaMozza';">

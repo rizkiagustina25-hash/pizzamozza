@@ -1671,6 +1671,26 @@
                 transition: none !important;
             }
         }
+
+        /* BADGE BEST SELLER */
+        .best-seller-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border: 1px solid #f5d27a;
+            border-radius: 999px;
+            background: #fff0c2;
+            color: #9a6500;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.2;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, .12);
+        }
     </style>
 </head>
 
@@ -2334,6 +2354,13 @@
                                     <div class="product-card">
 
                                         <div class="product-image">
+                                            @if (strtolower(trim($product->name ?? '')) === 'cheese volcano')
+                                                <span class="best-seller-badge">
+                                                    <i class="bi bi-star-fill"></i>
+                                                    Best Seller
+                                                </span>
+                                            @endif
+
                                             @if ($resolvedImage)
                                                 <img src="{{ $resolvedImage }}" alt="{{ $product->name }}"
                                                     onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'product-placeholder\'>🍕</div>');">

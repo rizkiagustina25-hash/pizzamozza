@@ -1145,6 +1145,26 @@
                 transition: none !important;
             }
         }
+
+        /* BADGE BEST SELLER */
+        .best-seller-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border: 1px solid #f5d27a;
+            border-radius: 999px;
+            background: #fff0c2;
+            color: #9a6500;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.2;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, .12);
+        }
     </style>
 </head>
 
@@ -1412,12 +1432,11 @@
                             $isOutOfStock = isset($product->stock) && (int) $product->stock <= 0;
                         @endphp
 
-                        <article class="product-card"
-                            @if ($product->is_best_seller) style="border: 2px solid #7B1E2B;" @endif>
+                        <article class="product-card">
                             <a href="{{ route('products.show', $product->id) }}" class="product-image">
-                                @if ($product->is_best_seller)
-                                    <span
-                                        style="position:absolute; top:10px; left:10px; background:#7B1E2B; color:#fff; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,0.2); z-index:2;">
+                                @if (strtolower(trim($product->name ?? '')) === 'cheese volcano')
+                                    <span class="best-seller-badge">
+                                        <i class="bi bi-star-fill"></i>
                                         Best Seller
                                     </span>
                                 @endif
