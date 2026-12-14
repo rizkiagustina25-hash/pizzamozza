@@ -88,9 +88,9 @@
         }
 
         aside.sidebar .brand {
-            height: 76px;
-            min-height: 76px;
-            padding: 15px 22px;
+            height: 72px;
+            min-height: 72px;
+            padding: 14px 22px;
             display: flex;
             align-items: center;
             gap: 12px;
@@ -99,16 +99,16 @@
         }
 
         aside.sidebar .brand-icon {
-            width: 42px;
-            height: 42px;
-            min-width: 42px;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
             background: rgba(255,255,255,.18);
             color: #fff;
-            font-size: 19px;
+            font-size: 18px;
             flex-shrink: 0;
         }
 
@@ -121,7 +121,7 @@
         }
 
         aside.sidebar .brand p {
-            margin-top: 4px;
+            margin-top: 3px;
             color: #f5dede;
             font-size: 10px;
             line-height: 1.2;
@@ -130,13 +130,19 @@
         aside.sidebar .sidebar-menu {
             flex: 1 1 auto;
             min-height: 0;
-            padding: 24px 12px;
+            padding: 16px 12px;
             overflow-x: hidden;
             overflow-y: auto;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge lama */
+        }
+
+        aside.sidebar .sidebar-menu::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Edge */
         }
 
         aside.sidebar .menu-title {
-            margin: 0 13px 14px;
+            margin: 0 13px 10px;
             color: #f5dede;
             font-size: 10px;
             line-height: 14px;
@@ -148,7 +154,7 @@
         aside.sidebar .menu-list {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
             margin: 0;
             padding: 0;
             list-style: none;
@@ -161,14 +167,14 @@
         }
 
         aside.sidebar .menu-link {
-            min-height: 44px;
+            min-height: 40px;
             padding: 0 14px;
             display: flex;
             align-items: center;
             gap: 12px;
             border-radius: 9px;
             color: #fff;
-            font-size: 12px;
+            font-size: 12.5px;
             line-height: 1.2;
             font-weight: 600;
             transition: background .2s ease, color .2s ease;
@@ -197,7 +203,7 @@
 
         aside.sidebar .sidebar-bottom {
             margin-top: auto;
-            padding: 18px 14px;
+            padding: 14px;
             border-top: 1px solid rgba(255,255,255,.15);
             flex-shrink: 0;
         }
@@ -206,21 +212,21 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            margin: 0 0 14px;
-            padding: 0 7px;
+            margin: 0 0 11px;
+            padding: 0 6px;
         }
 
         aside.sidebar .admin-avatar {
-            width: 38px;
-            height: 38px;
-            min-width: 38px;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
             background: rgba(255,255,255,.18);
             color: #fff;
-            font-size: 16px;
+            font-size: 15px;
             flex-shrink: 0;
         }
 
@@ -232,7 +238,7 @@
             display: block;
             overflow: hidden;
             color: #fff;
-            font-size: 11px;
+            font-size: 11.5px;
             line-height: 14px;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -240,7 +246,7 @@
 
         aside.sidebar .admin-info span {
             display: block;
-            margin-top: 4px;
+            margin-top: 3px;
             color: #f5dede;
             font-size: 10px;
             line-height: 12px;
@@ -248,8 +254,8 @@
 
         aside.sidebar .logout-button {
             width: 100%;
-            height: 40px;
-            min-height: 40px;
+            height: 38px;
+            min-height: 38px;
             padding: 0 12px;
             display: flex;
             align-items: center;
@@ -282,8 +288,8 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            height: 68px;
-            min-height: 68px;
+            height: 72px;
+            min-height: 72px;
             padding: 0 30px;
             display: flex;
             align-items: center;
@@ -609,7 +615,6 @@
                         </a>
                     </li>
 
-                    {{-- Fitur khusus Admin: Best Seller --}}
                     <li class="menu-item">
                         <a
                             href="{{ route('admin.best-seller.index') }}"

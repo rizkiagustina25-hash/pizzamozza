@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -180,6 +179,10 @@
                         {{ old('category') == 'snack' ? 'selected' : '' }}>
                         Snack
                     </option>
+                    <option value="minuman"
+                        {{ old('category') == 'minuman' ? 'selected' : '' }}>
+                        Minuman
+                    </option>
                 </select>
             </div>
 
@@ -299,6 +302,58 @@
                                     <button type="button"
                                             class="remove-variant px-3 rounded-lg bg-red-50 text-red-600"
                                             aria-label="Hapus varian">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- EXTRA TOPPING -->
+            <div class="mb-8 pt-6" style="border-top:1px solid var(--border)">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="font-bold text-lg">Extra Topping</h3>
+                        <p class="text-sm mt-1" style="color:#81716a">
+                            Opsional. Tambahkan pilihan topping tambahan beserta harganya.
+                        </p>
+                    </div>
+
+                    <button type="button" id="addTopping"
+                            class="secondary-button">
+                        <i class="bi bi-plus-circle"></i>
+                        Tambah Topping
+                    </button>
+                </div>
+
+                <div id="toppingsContainer" class="space-y-4">
+                    @foreach(old('toppings', []) as $index => $topping)
+                        <div class="topping-row grid grid-cols-1 md:grid-cols-2 gap-4 border rounded-xl p-4"
+                             style="border-color:var(--border)">
+                            <div>
+                                <label class="field-label">Nama Extra Topping</label>
+                                <input type="text"
+                                       name="toppings[{{ $index }}][name]"
+                                       value="{{ $topping['name'] ?? '' }}"
+                                       class="topping-name form-input"
+                                       placeholder="Contoh: Extra Mozzarella">
+                            </div>
+
+                            <div>
+                                <label class="field-label">Harga Topping (Rp)</label>
+                                <div class="flex gap-2">
+                                    <input type="number"
+                                           name="toppings[{{ $index }}][price]"
+                                           value="{{ $topping['price'] ?? '' }}"
+                                           min="0" step="any"
+                                           class="topping-price form-input"
+                                           placeholder="10000">
+
+                                    <button type="button"
+                                            class="remove-topping px-3 rounded-lg bg-red-50 text-red-600"
+                                            aria-label="Hapus topping">
                                         <i class="bi bi-trash"></i>
                                     </button>
                                 </div>
@@ -454,6 +509,9 @@
         }
     });
 
+    // =====================================================
+    // TAMBAH & HAPUS VARIAN
+    // =====================================================
     const variantsContainer = document.getElementById('variantsContainer');
     const addVariant = document.getElementById('addVariant');
 
@@ -504,7 +562,61 @@
             button.closest('.variant-row').remove();
         }
     });
-    
+
+    // =====================================================
+    // TAMBAH & HAPUS EXTRA TOPPING
+    // =====================================================
+    const toppingsContainer = document.getElementById('toppingsContainer');
+    const addTopping = document.getElementById('addTopping');
+
+    let toppingIndex = {{ count(old('toppings', [])) }};
+
+    addTopping.addEventListener('click', function () {
+        const row = document.createElement('div');
+
+        row.className = 'topping-row grid grid-cols-1 md:grid-cols-2 gap-4 border rounded-xl p-4';
+        row.style.borderColor = 'var(--border)';
+
+        row.innerHTML = `
+            <div>
+                <label class="field-label">Nama Extra Topping</label>
+                <input type="text"
+                       name="toppings[${toppingIndex}][name]"
+                       class="topping-name form-input"
+                       placeholder="Contoh: Extra Mozzarella">
+            </div>
+
+            <div>
+                <label class="field-label">Harga Topping (Rp)</label>
+                <div class="flex gap-2">
+                    <input type="number"
+                           name="toppings[${toppingIndex}][price]"
+                           min="0"
+                           step="any"
+                           class="topping-price form-input"
+                           placeholder="10000">
+
+                    <button type="button"
+                            class="remove-topping px-3 rounded-lg bg-red-50 text-red-600"
+                            aria-label="Hapus topping">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+
+        toppingsContainer.appendChild(row);
+        toppingIndex++;
+    });
+
+    toppingsContainer.addEventListener('click', function (event) {
+        const button = event.target.closest('.remove-topping');
+
+        if (button) {
+            button.closest('.topping-row').remove();
+        }
+    });
+
     // =====================================================
     // KONFIRMASI SIMPAN PRODUK
     // =====================================================
@@ -529,6 +641,18 @@
 
     // Tampilkan popup ketika formulir akan dikirim.
     formProduk.addEventListener('submit', function (event) {
+        const toppingRows = toppingsContainer.querySelectorAll('.topping-row');
+        for (const row of toppingRows) {
+            const name = row.querySelector('.topping-name').value.trim();
+            const price = row.querySelector('.topping-price').value.trim();
+
+            if ((name && !price) || (!name && price)) {
+                event.preventDefault();
+                alert('Lengkapi nama dan harga setiap extra topping, atau kosongkan keduanya.');
+                return;
+            }
+        }
+
         if (produkSiapDisimpan) {
             return;
         }
@@ -591,7 +715,6 @@
             tutupKonfirmasiSimpan();
         }
     });
-
 </script>
 
 </body>

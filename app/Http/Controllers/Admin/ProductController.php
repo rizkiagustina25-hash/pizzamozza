@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Models\ProductTopping;
 use App\Models\ProductVariant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,10 +19,9 @@ class ProductController extends Controller
     {
         $search = trim((string) $request->input('search', ''));
 
-        $products = Product::with('variants')
+        $products = Product::with(['variants', 'toppings'])
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($subQuery) use ($search) {
-
                     $subQuery->where('name', 'like', "%{$search}%")
                         ->orWhere('category', 'like', "%{$search}%");
 
@@ -114,6 +114,10 @@ class ProductController extends Controller
             'variants' => 'nullable|array',
             'variants.*.name' => 'nullable|string|max:100',
             'variants.*.price' => 'nullable|numeric|min:0',
+
+            'toppings' => 'nullable|array',
+            'toppings.*.name' => 'nullable|string|max:100',
+            'toppings.*.price' => 'nullable|numeric|min:0',
         ]);
     }
 
@@ -127,9 +131,7 @@ class ProductController extends Controller
         $imageName = $this->uploadImage($request);
 
         try {
-
             DB::transaction(function () use ($data, $imageName) {
-
                 $product = Product::create([
                     'name' => $data['name'],
                     'category' => $data['category'],
@@ -141,7 +143,6 @@ class ProductController extends Controller
 
                 // Menyimpan varian produk.
                 foreach ($data['variants'] ?? [] as $index => $variant) {
-
                     if (
                         empty($variant['name']) ||
                         !isset($variant['price']) ||
@@ -157,10 +158,26 @@ class ProductController extends Controller
                         'sort_order' => $index,
                     ]);
                 }
+
+                // Menyimpan extra topping produk.
+                foreach ($data['toppings'] ?? [] as $index => $topping) {
+                    if (
+                        empty($topping['name']) ||
+                        !isset($topping['price']) ||
+                        $topping['price'] === ''
+                    ) {
+                        continue;
+                    }
+
+                    ProductTopping::create([
+                        'product_id' => $product->id,
+                        'name' => $topping['name'],
+                        'price' => $topping['price'],
+                        'sort_order' => $index,
+                    ]);
+                }
             });
-
         } catch (\Throwable $e) {
-
             // Hapus gambar jika penyimpanan database gagal.
             if ($imageName) {
                 $this->deleteImage($imageName);
@@ -179,7 +196,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        $product->load('variants');
+        $product->load(['variants', 'toppings']);
 
         return view('admin.products.show', compact('product'));
     }
@@ -189,7 +206,7 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
-        $product->load('variants');
+        $product->load(['variants', 'toppings']);
 
         return view('admin.products.edit', compact('product'));
     }
@@ -208,27 +225,20 @@ class ProductController extends Controller
         $newImage = $this->uploadImage($request);
 
         try {
-
             DB::transaction(function () use ($data, $product, $newImage) {
-
                 $product->update([
                     'name' => $data['name'],
                     'category' => $data['category'],
                     'description' => $data['description'] ?? null,
                     'price' => $data['price'],
                     'stock' => $data['stock'],
-
-                    // Jika tidak upload gambar baru,
-                    // gunakan gambar lama.
                     'image' => $newImage ?? $product->image,
                 ]);
 
-                // Menghapus varian lama.
+                // Menghapus varian lama & simpan yang terbaru.
                 $product->variants()->delete();
 
-                // Menyimpan varian terbaru.
                 foreach ($data['variants'] ?? [] as $index => $variant) {
-
                     if (
                         empty($variant['name']) ||
                         !isset($variant['price']) ||
@@ -244,10 +254,28 @@ class ProductController extends Controller
                         'sort_order' => $index,
                     ]);
                 }
+
+                // Menghapus extra topping lama & simpan yang terbaru.
+                $product->toppings()->delete();
+
+                foreach ($data['toppings'] ?? [] as $index => $topping) {
+                    if (
+                        empty($topping['name']) ||
+                        !isset($topping['price']) ||
+                        $topping['price'] === ''
+                    ) {
+                        continue;
+                    }
+
+                    ProductTopping::create([
+                        'product_id' => $product->id,
+                        'name' => $topping['name'],
+                        'price' => $topping['price'],
+                        'sort_order' => $index,
+                    ]);
+                }
             });
-
         } catch (\Throwable $e) {
-
             // Hapus gambar baru jika update gagal.
             if ($newImage) {
                 $this->deleteImage($newImage);
@@ -274,9 +302,9 @@ class ProductController extends Controller
         $oldImage = $product->image;
 
         DB::transaction(function () use ($product) {
-
-            // Hapus varian produk.
+            // Hapus varian & extra topping produk.
             $product->variants()->delete();
+            $product->toppings()->delete();
 
             // Hapus data produk.
             $product->delete();

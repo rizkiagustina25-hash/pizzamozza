@@ -1,274 +1,10 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.admin')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'Master Data Pelanggan')
+@section('page-title', 'Data Pelanggan')
 
-    <title>Master Data Pelanggan - PizzaMozza</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        body {
-            background: #f7f5f2;
-            color: #3d3029;
-        }
-
-        .layout {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* =====================================
-           SIDEBAR ADMIN
-        ===================================== */
-
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            width: 265px;
-            background: #941919;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            z-index: 100;
-        }
-
-        .brand {
-            height: 88px;
-            padding: 18px 24px;
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            border-bottom: 1px solid rgba(255, 255, 255, .15);
-            flex-shrink: 0;
-        }
-
-        .brand-icon {
-            width: 38px;
-            height: 38px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #b52d2d;
-            color: #fff;
-            font-size: 20px;
-        }
-
-        .brand-content h1 {
-            color: #fff;
-            font-size: 23px;
-            font-weight: 700;
-            line-height: 1.1;
-        }
-
-        .brand-content p {
-            margin-top: 4px;
-            color: #f5dede;
-            font-size: 11px;
-        }
-
-        .sidebar-menu {
-            padding: 24px 15px;
-        }
-
-        .menu-title {
-            margin: 0 12px 12px;
-            color: #f5dede;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .8px;
-            text-transform: uppercase;
-        }
-
-        .menu-list {
-            list-style: none;
-        }
-
-        .menu-item {
-            margin-bottom: 5px;
-        }
-
-        .menu-link {
-            min-height: 45px;
-            padding: 0 14px;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #fff;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: .2s ease;
-        }
-
-        .menu-link:hover,
-        .menu-link.active {
-            background: #b52d2d;
-            color: #fff;
-        }
-
-        .menu-icon {
-            width: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-
-        .sidebar-bottom {
-            margin-top: auto;
-            padding: 18px 16px;
-            border-top: 1px solid rgba(255, 255, 255, .15);
-        }
-
-        .admin-profile {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            margin-bottom: 15px;
-            padding: 5px 6px;
-        }
-
-        .profile-avatar {
-            width: 40px;
-            height: 40px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            background: #b52d2d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 17px;
-        }
-
-        .profile-info {
-            min-width: 0;
-        }
-
-        .profile-info strong {
-            display: block;
-            color: #fff;
-            font-size: 12px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .profile-info span {
-            display: block;
-            margin-top: 4px;
-            color: #f5dede;
-            font-size: 10px;
-        }
-
-        .logout-button {
-            width: 100%;
-            height: 38px;
-            border: 1px solid rgba(255, 255, 255, .4);
-            border-radius: 8px;
-            background: #fff;
-            color: #941919;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: .2s ease;
-        }
-
-        .logout-button:hover {
-            background: #f5dede;
-            color: #941919;
-        }
-
-        /* =====================================
-           MAIN CONTENT
-        ===================================== */
-
-        .main {
-            margin-left: 265px;
-            width: calc(100% - 265px);
-            min-height: 100vh;
-        }
-
-        /* =====================================
-           TOPBAR
-        ===================================== */
-
-        .topbar {
-            min-height: 72px;
-            padding: 12px 34px;
-            background: #fff;
-            border-bottom: 1px solid #e8e8e8;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
-
-        .topbar-title {
-            font-size: 13px;
-            color: #777;
-        }
-
-        .topbar-admin {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .topbar-admin-info {
-            text-align: right;
-        }
-
-        .topbar-admin-info strong {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            color: #333;
-        }
-
-        .topbar-admin-info span {
-            display: block;
-            margin-top: 3px;
-            font-size: 10px;
-            color: #999;
-        }
-
-        .topbar-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #fff0f4;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #941919;
-            font-size: 16px;
-        }
-
-        /* =====================================
-           CONTENT
-        ===================================== */
-
-        .content {
-            padding: 30px 35px;
-        }
-
+@push('styles')
+<style>
         .page-header {
             display: flex;
             justify-content: space-between;
@@ -285,7 +21,7 @@
         .breadcrumb {
             font-size: 13px;
             color: #8a7d75;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
 
         .breadcrumb span {
@@ -320,7 +56,7 @@
             background: #fff;
             border: 1px solid #eee5e0;
             border-radius: 10px;
-            padding: 20px;
+            padding: 18px;
             margin-bottom: 20px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
         }
@@ -392,7 +128,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 950px;
+            table-layout: auto;
         }
 
         thead {
@@ -401,7 +137,7 @@
 
         th {
             text-align: left;
-            padding: 15px 14px;
+            padding: 13px 10px;
             font-size: 12px;
             color: #75675f;
             font-weight: 700;
@@ -410,8 +146,8 @@
         }
 
         td {
-            padding: 15px 14px;
-            font-size: 13px;
+            padding: 12px 10px;
+            font-size: 12.5px;
             border: 1px solid #e8e1dc;
             vertical-align: middle;
             background: #fff;
@@ -428,16 +164,19 @@
         .customer-name {
             font-weight: 600;
             color: #3b2b23;
+            word-break: break-word;
         }
 
         .email {
             color: #71655e;
+            word-break: break-all;
         }
 
         .address {
-            max-width: 190px;
+            max-width: 150px;
             color: #71655e;
             line-height: 1.4;
+            word-break: break-word;
         }
 
         /* =====================================
@@ -446,10 +185,11 @@
 
         .status {
             display: inline-block;
-            padding: 5px 10px;
+            padding: 4px 10px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .status-active {
@@ -468,20 +208,20 @@
 
         .actions {
             display: flex;
-            gap: 6px;
+            gap: 5px;
             align-items: center;
         }
 
         .action-btn {
-            width: 31px;
-            height: 31px;
+            width: 30px;
+            height: 30px;
             border: none;
             border-radius: 6px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 13.5px;
             transition: .2s ease;
         }
 
@@ -528,7 +268,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 20px;
+            padding: 16px 20px;
             gap: 15px;
         }
 
@@ -760,128 +500,7 @@
             text-align: right;
         }
 
-        /* =====================================
-           MODAL LOGOUT
-        ===================================== */
-
-        .logout-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(35, 15, 15, .55);
-        }
-
-        .logout-modal.show {
-            display: flex;
-        }
-
-        .logout-dialog {
-            width: 100%;
-            max-width: 380px;
-            padding: 30px 25px;
-            text-align: center;
-            background: #fffaf3;
-            border: 1px solid #f0e1d5;
-            border-radius: 18px;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
-            animation: popupFadeIn .2s ease;
-        }
-
-        .logout-modal-icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #f8e5e2;
-            color: #941919;
-            font-size: 28px;
-        }
-
-        .logout-dialog h3 {
-            margin-bottom: 10px;
-            color: #34241f;
-            font-size: 21px;
-        }
-
-        .logout-dialog p {
-            margin-bottom: 24px;
-            color: #81716a;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .logout-modal-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .logout-modal-actions button {
-            flex: 1;
-            min-height: 42px;
-            border-radius: 9px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: .2s ease;
-        }
-
-        .cancel-logout {
-            border: 1px solid #e5d4c9;
-            background: #fff;
-            color: #59453d;
-        }
-
-        .cancel-logout:hover {
-            background: #f5ebe3;
-        }
-
-        .confirm-logout {
-            border: none;
-            background: #941919;
-            color: #fff;
-        }
-
-        .confirm-logout:hover {
-            background: #b52d2d;
-        }
-
-        @keyframes popupFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px) scale(.98);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* =====================================
-           RESPONSIVE
-        ===================================== */
-
         @media (max-width: 900px) {
-            .sidebar {
-                width: 220px;
-            }
-
-            .main {
-                margin-left: 220px;
-                width: calc(100% - 220px);
-            }
-
-            .content {
-                padding: 20px;
-            }
-
             .filter-form {
                 flex-wrap: wrap;
             }
@@ -894,48 +513,12 @@
                 flex: 1;
             }
 
-            .table-card {
-                overflow-x: auto;
-            }
-
             table {
-                min-width: 950px;
+                min-width: 720px;
             }
         }
 
         @media (max-width: 600px) {
-            .layout {
-                display: block;
-            }
-
-            .sidebar {
-                position: relative;
-                width: 100%;
-                min-height: auto;
-                bottom: auto;
-            }
-
-            .sidebar-menu {
-                padding: 15px;
-            }
-
-            .main {
-                margin-left: 0;
-                width: 100%;
-            }
-
-            .sidebar-bottom {
-                margin-top: 0;
-            }
-
-            .topbar {
-                padding: 0 18px;
-            }
-
-            .content {
-                padding: 20px 15px;
-            }
-
             .page-header {
                 align-items: flex-start;
                 gap: 12px;
@@ -952,628 +535,10 @@
                 gap: 0;
             }
         }
+</style>
+@endpush
 
-        aside.sidebar,
-        aside.sidebar *,
-        aside.sidebar *::before,
-        aside.sidebar *::after {
-            box-sizing: border-box;
-            transition: none;
-            animation: none;
-        }
-
-        aside.sidebar > .brand,
-        aside.sidebar > .sidebar-brand {
-            height: 76px;
-            min-height: 76px;
-            max-height: 76px;
-            padding: 15px 22px;
-            gap: 12px;
-            flex-shrink: 0;
-        }
-
-        aside.sidebar .brand-icon {
-            width: 42px;
-            height: 42px;
-            flex: 0 0 42px;
-        }
-
-        aside.sidebar .brand-icon i {
-            width: 20px;
-            height: 20px;
-            font-size: 19px;
-            line-height: 20px;
-            color: #ffffff;
-            opacity: 1;
-            visibility: visible;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        aside.sidebar .brand h1,
-        aside.sidebar .brand h2,
-        aside.sidebar .brand-name {
-            margin: 0;
-            padding: 0;
-            font-size: 19px;
-            font-weight: 700;
-            line-height: 22px;
-        }
-
-        aside.sidebar .brand p,
-        aside.sidebar .brand-subtitle {
-            margin: 4px 0 0;
-            padding: 0;
-            font-size: 10px;
-            line-height: 12px;
-        }
-
-        aside.sidebar nav,
-        aside.sidebar .sidebar-menu {
-            flex: 1 1 auto;
-            min-height: 0;
-            padding: 24px 12px;
-            overflow-x: hidden;
-            overflow-y: auto;
-        }
-
-        aside.sidebar .menu-title {
-            height: 14px;
-            margin: 0 13px 14px;
-            font-size: 10px;
-            line-height: 14px;
-        }
-
-        aside.sidebar .menu-list {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin: 0;
-            padding: 0;
-        }
-
-        aside.sidebar .menu-list > li {
-            height: 44px;
-            min-height: 44px;
-            max-height: 44px;
-            margin: 0;
-            padding: 0;
-            flex-shrink: 0;
-        }
-
-        aside.sidebar nav a {
-            height: 44px;
-            min-height: 44px;
-            max-height: 44px;
-            margin: 0;
-            padding: 0 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            line-height: 44px;
-            font-size: 12px;
-            font-weight: 600;
-            border-radius: 9px;
-            white-space: nowrap;
-        }
-
-        aside.sidebar nav a:hover,
-        aside.sidebar nav a.active,
-        aside.sidebar nav a.active:hover {
-            background: rgba(255, 255, 255, .18);
-            border: 0;
-            box-shadow: none;
-            color: #ffffff;
-            transform: none;
-        }
-
-        aside.sidebar nav a + a {
-            margin-top: 6px;
-        }
-
-        aside.sidebar .menu-icon,
-        aside.sidebar nav a i {
-            width: 20px;
-            min-width: 20px;
-            max-width: 20px;
-            height: 20px;
-            min-height: 20px;
-            max-height: 20px;
-            margin: 0;
-            padding: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            line-height: 20px;
-            color: #ffffff;
-            opacity: 1;
-            visibility: visible;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        aside.sidebar .sidebar-bottom {
-            padding: 18px 14px;
-            margin: auto 0 0;
-            flex-shrink: 0;
-        }
-
-        aside.sidebar .admin-profile {
-            min-height: 38px;
-            gap: 10px;
-            padding: 0 7px;
-            margin: 0 0 14px;
-        }
-
-        aside.sidebar .admin-info,
-        aside.sidebar .profile-info {
-            min-width: 0;
-        }
-
-        aside.sidebar .admin-info strong,
-        aside.sidebar .profile-info strong {
-            display: block;
-            margin: 0;
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 14px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        aside.sidebar .admin-info span,
-        aside.sidebar .profile-info span {
-            display: block;
-            margin: 4px 0 0;
-            font-size: 10px;
-            line-height: 12px;
-        }
-
-        aside.sidebar .admin-avatar,
-        aside.sidebar .profile-avatar {
-            width: 38px;
-            min-width: 38px;
-            max-width: 38px;
-            height: 38px;
-            min-height: 38px;
-            max-height: 38px;
-            padding: 0;
-            flex-shrink: 0;
-        }
-
-        aside.sidebar .admin-avatar i,
-        aside.sidebar .profile-avatar i {
-            width: 18px;
-            height: 18px;
-            font-size: 16px;
-            line-height: 18px;
-            color: #ffffff;
-            opacity: 1;
-            visibility: visible;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        aside.sidebar .logout-button {
-            width: 100%;
-            height: 40px;
-            min-height: 40px;
-            max-height: 40px;
-            margin: 0;
-            padding: 0 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        aside.sidebar .logout-button i {
-            width: 16px;
-            height: 16px;
-            font-size: 15px;
-            line-height: 16px;
-            color: #941919;
-            opacity: 1;
-            visibility: visible;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        @media (min-width: 701px) {
-            aside.sidebar {
-                width: 265px;
-                min-width: 265px;
-                max-width: 265px;
-            }
-
-            aside.sidebar ~ .main {
-                width: calc(100% - 265px);
-                margin-left: 265px;
-            }
-
-            aside.sidebar > .brand,
-            aside.sidebar > .sidebar-brand {
-                height: 76px;
-                min-height: 76px;
-                max-height: 76px;
-                padding: 15px 22px;
-                margin: 0;
-                gap: 12px;
-                flex-shrink: 0;
-            }
-
-            aside.sidebar .brand-icon {
-                width: 42px;
-                height: 42px;
-                flex: 0 0 42px;
-                padding: 0;
-            }
-
-            aside.sidebar .brand-icon i {
-                width: 20px;
-                height: 20px;
-                font-size: 19px;
-                line-height: 20px;
-                color: #ffffff;
-                opacity: 1;
-                visibility: visible;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            aside.sidebar nav,
-            aside.sidebar .sidebar-menu {
-                flex: 1 1 auto;
-                min-height: 0;
-                padding: 24px 12px;
-                overflow-x: hidden;
-                overflow-y: auto;
-            }
-
-            aside.sidebar .menu-title {
-                height: 14px;
-                margin: 0 13px 14px;
-                font-size: 10px;
-                line-height: 14px;
-            }
-
-            aside.sidebar .menu-list {
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-                margin: 0;
-                padding: 0;
-            }
-
-            aside.sidebar .menu-list > li {
-                height: 44px;
-                min-height: 44px;
-                max-height: 44px;
-                margin: 0;
-                padding: 0;
-                flex-shrink: 0;
-            }
-
-            aside.sidebar nav a {
-                height: 44px;
-                min-height: 44px;
-                max-height: 44px;
-                margin: 0;
-                padding: 0 14px;
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                line-height: 44px;
-                font-size: 12px;
-                font-weight: 600;
-                border-radius: 9px;
-                white-space: nowrap;
-            }
-
-            aside.sidebar nav a + a {
-                margin-top: 6px;
-            }
-
-            aside.sidebar .menu-icon,
-            aside.sidebar nav a i {
-                width: 20px;
-                min-width: 20px;
-                max-width: 20px;
-                height: 20px;
-                min-height: 20px;
-                max-height: 20px;
-                margin: 0;
-                padding: 0;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 16px;
-                line-height: 20px;
-                text-align: center;
-                color: #ffffff;
-                opacity: 1;
-                visibility: visible;
-                flex-shrink: 0;
-            }
-
-            aside.sidebar .sidebar-bottom {
-                padding: 18px 14px;
-                margin: auto 0 0;
-                flex-shrink: 0;
-            }
-
-            aside.sidebar .admin-profile {
-                min-height: 38px;
-                gap: 10px;
-                padding: 0 7px;
-                margin: 0 0 14px;
-            }
-
-            aside.sidebar .admin-avatar,
-            aside.sidebar .profile-avatar {
-                width: 38px;
-                min-width: 38px;
-                max-width: 38px;
-                height: 38px;
-                min-height: 38px;
-                max-height: 38px;
-                padding: 0;
-                flex-shrink: 0;
-            }
-
-            aside.sidebar .admin-avatar i,
-            aside.sidebar .profile-avatar i {
-                width: 18px;
-                height: 18px;
-                font-size: 16px;
-                line-height: 18px;
-                color: #ffffff;
-                opacity: 1;
-                visibility: visible;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            aside.sidebar .logout-button {
-                width: 100%;
-                height: 40px;
-                min-height: 40px;
-                max-height: 40px;
-                margin: 0;
-                padding: 0 12px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 8px;
-            }
-
-            aside.sidebar .logout-button i {
-                width: 16px;
-                height: 16px;
-                font-size: 15px;
-                line-height: 16px;
-                color: #941919;
-                opacity: 1;
-                visibility: visible;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="layout">
-
-    {{-- =====================================
-         SIDEBAR ADMIN
-    ====================================== --}}
-
-    <aside class="sidebar">
-
-        {{-- BRAND --}}
-        <div class="brand">
-
-            <div class="brand-icon">
-                <i class="fa-solid fa-pizza-slice"></i>
-            </div>
-
-            <div class="brand-content">
-                <h1>PizzaMozza</h1>
-                <p>Admin Dashboard</p>
-            </div>
-
-        </div>
-
-        {{-- MENU --}}
-        <nav class="sidebar-menu">
-
-            <div class="menu-title">
-                Main Menu
-            </div>
-
-            <ul class="menu-list">
-
-                {{-- DASHBOARD --}}
-                <li class="menu-item">
-                    <a href="{{ route('admin.dashboard') }}"
-                        class="menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-grid-1x2"></i>
-                        </span>
-
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-
-                {{-- DATA KARYAWAN --}}
-                <li class="menu-item">
-                    <a href="{{ route('admin.employees.index') }}"
-                        class="menu-link {{ request()->routeIs('admin.employees.*') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-people"></i>
-                        </span>
-
-                        <span>Data Karyawan</span>
-                    </a>
-                </li>
-
-                {{-- DATA PELANGGAN --}}
-                <li class="menu-item">
-                    <a href="{{ route('admin.customers.index') }}"
-                        class="menu-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-people"></i>
-                        </span>
-
-                        <span>Data Pelanggan</span>
-                    </a>
-                </li>
-
-                {{-- DATA PRODUK --}}
-                <li class="menu-item">
-                    <a href="{{ route('admin.products.index') }}"
-                        class="menu-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-box-seam"></i>
-                        </span>
-
-                        <span>Data Produk</span>
-                    </a>
-                </li>
-
-                {{-- PESANAN --}}
-                <li class="menu-item">
-                    <a href="{{ route('admin.orders.index') }}"
-                        class="menu-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-receipt"></i>
-                        </span>
-
-                        <span>Pesanan</span>
-                    </a>
-                </li>
-
-                {{-- LAPORAN PENJUALAN --}}
-                <li class="menu-item">
-                    <a href="{{ route('admin.sales-report.index') }}"
-                        class="menu-link {{ request()->routeIs('admin.sales-report.*') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-bar-chart-line"></i>
-                        </span>
-
-                        <span>Laporan Penjualan</span>
-                    </a>
-                </li>
-
-                {{-- BEST SELLER --}}
-                <li class="menu-item">
-                    <a href="{{ route('admin.best-seller.index') }}"
-                        class="menu-link {{ request()->routeIs('admin.best-seller.*') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <i class="bi bi-trophy"></i>
-                        </span>
-
-                        <span>Best Seller</span>
-                    </a>
-                </li>
-
-            </ul>
-
-        </nav>
-
-        {{-- SIDEBAR BOTTOM --}}
-        <div class="sidebar-bottom">
-
-            <div class="admin-profile">
-
-                <div class="profile-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
-
-                <div class="profile-info">
-
-                    <strong>
-                        {{ auth()->user()->name ?? 'Admin PizzaMozza' }}
-                    </strong>
-
-                    <span>PizzaMozza</span>
-
-                </div>
-
-            </div>
-
-            <form id="logoutForm" action="{{ route('logout') }}" method="POST">
-
-                @csrf
-
-                <button type="button"
-                    class="logout-button"
-                    onclick="openLogoutModal()">
-
-                    <i class="bi bi-box-arrow-right"></i>
-                    Keluar
-
-                </button>
-
-            </form>
-
-        </div>
-
-    </aside>
-
-
-    {{-- =====================================
-         MAIN CONTENT
-    ====================================== --}}
-
-    <main class="main">
-
-        {{-- TOPBAR --}}
-        <header class="topbar">
-
-            <div class="topbar-title"></div>
-
-            <div class="topbar-admin">
-
-                <div class="topbar-admin-info">
-
-                    <strong>
-                        {{ auth()->user()->name ?? 'Pengguna PizzaMozza' }}
-                    </strong>
-
-                    <span>
-                        {{ auth()->user()->role === 'admin' ? 'Administrator' : 'Karyawan' }}
-                    </span>
-
-                </div>
-
-                <div class="topbar-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
-
-            </div>
-
-        </header>
-
-
-        <section class="content">
+@section('content')
 
             {{-- PAGE HEADER --}}
             <div class="page-header">
@@ -1600,9 +565,9 @@
             <div class="breadcrumb">
 
                 Dashboard
-                &nbsp;›&nbsp;
+                 › 
                 Master Data
-                &nbsp;›&nbsp;
+                 › 
                 <span>Pelanggan</span>
 
             </div>
@@ -1610,33 +575,25 @@
 
             {{-- ALERT SUCCESS --}}
             @if(session('success'))
-
                 <div class="alert alert-success">
                     ✓ {{ session('success') }}
                 </div>
-
             @endif
 
 
             {{-- ALERT ERROR --}}
             @if($errors->any())
-
                 <div class="alert alert-error">
 
                     <strong>Data belum berhasil disimpan.</strong>
 
                     <ul style="margin-top: 8px; margin-left: 18px;">
-
                         @foreach($errors->all() as $error)
-
                             <li>{{ $error }}</li>
-
                         @endforeach
-
                     </ul>
 
                 </div>
-
             @endif
 
 
@@ -1651,34 +608,22 @@
                     class="filter-form">
 
                     <div class="search-wrapper">
-
                         <input type="text"
                             name="search"
                             placeholder="Cari nama, email, atau no. HP..."
                             value="{{ request('search') }}">
-
                     </div>
 
                     <div class="status-filter">
-
                         <select name="status">
-
-                            <option value="">
-                                Semua
-                            </option>
-
-                            <option value="active"
-                                {{ request('status') === 'active' ? 'selected' : '' }}>
+                            <option value="">Semua</option>
+                            <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>
                                 Aktif
                             </option>
-
-                            <option value="inactive"
-                                {{ request('status') === 'inactive' ? 'selected' : '' }}>
+                            <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>
                                 Tidak Aktif
                             </option>
-
                         </select>
-
                     </div>
 
                     <button type="submit" class="btn-search">
@@ -1705,14 +650,14 @@
 
                             <thead>
                                 <tr>
-                                    <th width="50">No</th>
+                                    <th width="45">No</th>
                                     <th>Nama</th>
                                     <th>Email</th>
                                     <th>No. HP</th>
                                     <th>Alamat</th>
                                     <th>Tanggal Daftar</th>
                                     <th>Status</th>
-                                    <th width="120">Aksi</th>
+                                    <th width="110">Aksi</th>
                                 </tr>
                             </thead>
 
@@ -1749,27 +694,15 @@
                                         </td>
 
                                         <td>
-                                            {{ $customer->created_at
-                                                ? $customer->created_at->format('d-m-Y')
-                                                : '-' }}
+                                            {{ $customer->created_at ? $customer->created_at->format('d-m-Y') : '-' }}
                                         </td>
 
                                         <td>
-
                                             @if($customer->status === 'active')
-
-                                                <span class="status status-active">
-                                                    Aktif
-                                                </span>
-
+                                                <span class="status status-active">Aktif</span>
                                             @else
-
-                                                <span class="status status-inactive">
-                                                    Tidak Aktif
-                                                </span>
-
+                                                <span class="status status-inactive">Tidak Aktif</span>
                                             @endif
-
                                         </td>
 
                                         <td>
@@ -1781,22 +714,16 @@
                                                     class="action-btn btn-detail"
                                                     title="Detail"
                                                     onclick="openModal('detailModal{{ $customer->id }}')">
-
                                                     <i class="bi bi-eye"></i>
-
                                                 </button>
-
 
                                                 {{-- EDIT --}}
                                                 <button type="button"
                                                     class="action-btn btn-edit"
                                                     title="Edit"
                                                     onclick="openModal('editModal{{ $customer->id }}')">
-
                                                     <i class="bi bi-pencil-fill"></i>
-
                                                 </button>
-
 
                                                 {{-- DELETE --}}
                                                 <form method="POST"
@@ -1809,9 +736,7 @@
                                                     <button type="submit"
                                                         class="action-btn btn-delete"
                                                         title="Hapus">
-
                                                         <i class="bi bi-trash"></i>
-
                                                     </button>
 
                                                 </form>
@@ -1835,7 +760,6 @@
                     <div class="pagination-area">
 
                         <div class="pagination-info">
-
                             Menampilkan
                             {{ $customers->firstItem() }}
                             -
@@ -1843,61 +767,28 @@
                             dari
                             {{ $customers->total() }}
                             pelanggan
-
                         </div>
 
                         <div class="pagination">
 
                             @if($customers->onFirstPage())
-
-                                <span class="disabled">
-                                    ‹
-                                </span>
-
+                                <span class="disabled">‹</span>
                             @else
-
-                                <a href="{{ $customers->previousPageUrl() }}">
-                                    ‹
-                                </a>
-
+                                <a href="{{ $customers->previousPageUrl() }}">‹</a>
                             @endif
 
-
-                            @for(
-                                $page = 1;
-                                $page <= $customers->lastPage();
-                                $page++
-                            )
-
+                            @for($page = 1; $page <= $customers->lastPage(); $page++)
                                 @if($page == $customers->currentPage())
-
-                                    <span class="active">
-                                        {{ $page }}
-                                    </span>
-
+                                    <span class="active">{{ $page }}</span>
                                 @else
-
-                                    <a href="{{ $customers->url($page) }}">
-                                        {{ $page }}
-                                    </a>
-
+                                    <a href="{{ $customers->url($page) }}">{{ $page }}</a>
                                 @endif
-
                             @endfor
 
-
                             @if($customers->hasMorePages())
-
-                                <a href="{{ $customers->nextPageUrl() }}">
-                                    ›
-                                </a>
-
+                                <a href="{{ $customers->nextPageUrl() }}">›</a>
                             @else
-
-                                <span class="disabled">
-                                    ›
-                                </span>
-
+                                <span class="disabled">›</span>
                             @endif
 
                         </div>
@@ -1912,9 +803,7 @@
                             <i class="bi bi-people"></i>
                         </div>
 
-                        <h3>
-                            Belum ada data pelanggan
-                        </h3>
+                        <h3>Belum ada data pelanggan</h3>
 
                         <p style="margin-top: 7px;">
                             Silakan tambahkan pelanggan baru.
@@ -1925,12 +814,6 @@
                 @endif
 
             </div>
-
-        </section>
-
-    </main>
-
-</div>
 
 
 {{-- =====================================
@@ -1952,9 +835,7 @@
             <button type="button"
                 class="close"
                 onclick="closeModal('addModal')">
-
                 ×
-
             </button>
 
         </div>
@@ -1968,94 +849,45 @@
             <div class="modal-body">
 
                 <div class="form-group">
-
                     <label>Nama Lengkap</label>
-
-                    <input type="text"
-                        name="name"
-                        value="{{ old('name') }}"
-                        required>
-
+                    <input type="text" name="name" value="{{ old('name') }}" required>
                 </div>
 
-
                 <div class="form-row">
-
                     <div class="form-group">
-
                         <label>Email</label>
-
-                        <input type="email"
-                            name="email"
-                            value="{{ old('email') }}"
-                            required>
-
+                        <input type="email" name="email" value="{{ old('email') }}" required>
                     </div>
 
                     <div class="form-group">
-
                         <label>No. HP</label>
-
-                        <input type="text"
-                            name="no_hp"
-                            value="{{ old('no_hp') }}"
-                            required>
-
+                        <input type="text" name="no_hp" value="{{ old('no_hp') }}" required>
                     </div>
-
                 </div>
-
 
                 <div class="form-group">
-
                     <label>Alamat</label>
-
                     <textarea name="address" required>{{ old('address') }}</textarea>
-
                 </div>
-
 
                 <div class="form-row">
-
                     <div class="form-group">
-
                         <label>Password</label>
-
-                        <input type="password"
-                            name="password"
-                            required>
-
+                        <input type="password" name="password" required>
                     </div>
 
                     <div class="form-group">
-
                         <label>Konfirmasi Password</label>
-
-                        <input type="password"
-                            name="password_confirmation"
-                            required>
-
+                        <input type="password" name="password_confirmation" required>
                     </div>
-
                 </div>
 
-
                 <div class="form-group">
-
                     <label>Status</label>
-
                     <select name="status" required>
-
-                        <option value="active">
-                            Aktif
-                        </option>
-
-                        <option value="inactive">
-                            Tidak Aktif
-                        </option>
-
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Tidak Aktif</option>
                     </select>
-
                 </div>
 
             </div>
@@ -2066,9 +898,7 @@
                 <button type="button"
                     class="btn-secondary"
                     onclick="closeModal('addModal')">
-
                     Batal
-
                 </button>
 
                 <button type="submit" class="btn-primary">
@@ -2106,9 +936,7 @@
                 <button type="button"
                     class="close"
                     onclick="closeModal('detailModal{{ $customer->id }}')">
-
                     ×
-
                 </button>
 
             </div>
@@ -2136,70 +964,31 @@
                 <div class="detail-list">
 
                     <div class="detail-row">
-
-                        <span class="detail-label">
-                            No. HP
-                        </span>
-
-                        <span class="detail-value">
-                            {{ $customer->no_hp ?? '-' }}
-                        </span>
-
+                        <span class="detail-label">No. HP</span>
+                        <span class="detail-value">{{ $customer->no_hp ?? '-' }}</span>
                     </div>
 
-
                     <div class="detail-row">
-
-                        <span class="detail-label">
-                            Alamat
-                        </span>
-
-                        <span class="detail-value">
-                            {{ $customer->address ?? '-' }}
-                        </span>
-
+                        <span class="detail-label">Alamat</span>
+                        <span class="detail-value">{{ $customer->address ?? '-' }}</span>
                     </div>
 
-
                     <div class="detail-row">
-
-                        <span class="detail-label">
-                            Tanggal Daftar
-                        </span>
-
+                        <span class="detail-label">Tanggal Daftar</span>
                         <span class="detail-value">
-                            {{ $customer->created_at
-                                ? $customer->created_at->format('d-m-Y')
-                                : '-' }}
+                            {{ $customer->created_at ? $customer->created_at->format('d-m-Y') : '-' }}
                         </span>
-
                     </div>
 
-
                     <div class="detail-row">
-
-                        <span class="detail-label">
-                            Status
-                        </span>
-
+                        <span class="detail-label">Status</span>
                         <span class="detail-value">
-
                             @if($customer->status === 'active')
-
-                                <span class="status status-active">
-                                    Aktif
-                                </span>
-
+                                <span class="status status-active">Aktif</span>
                             @else
-
-                                <span class="status status-inactive">
-                                    Tidak Aktif
-                                </span>
-
+                                <span class="status status-inactive">Tidak Aktif</span>
                             @endif
-
                         </span>
-
                     </div>
 
                 </div>
@@ -2212,9 +1001,7 @@
                 <button type="button"
                     class="btn-secondary"
                     onclick="closeModal('detailModal{{ $customer->id }}')">
-
                     Tutup
-
                 </button>
 
             </div>
@@ -2240,9 +1027,7 @@
                 <button type="button"
                     class="close"
                     onclick="closeModal('editModal{{ $customer->id }}')">
-
                     ×
-
                 </button>
 
             </div>
@@ -2257,94 +1042,52 @@
                 <div class="modal-body">
 
                     <div class="form-group">
-
                         <label>Nama Lengkap</label>
-
-                        <input type="text"
-                            name="name"
-                            value="{{ $customer->name }}"
-                            required>
-
+                        <input type="text" name="name" value="{{ $customer->name }}" required>
                     </div>
-
 
                     <div class="form-row">
-
                         <div class="form-group">
-
                             <label>Email</label>
-
-                            <input type="email"
-                                name="email"
-                                value="{{ $customer->email }}"
-                                required>
-
+                            <input type="email" name="email" value="{{ $customer->email }}" required>
                         </div>
 
                         <div class="form-group">
-
                             <label>No. HP</label>
-
-                            <input type="text"
-                                name="no_hp"
-                                value="{{ $customer->no_hp }}"
-                                required>
-
+                            <input type="text" name="no_hp" value="{{ $customer->no_hp }}" required>
                         </div>
-
                     </div>
 
-
                     <div class="form-group">
-
                         <label>Alamat</label>
-
                         <textarea name="address" required>{{ $customer->address }}</textarea>
-
                     </div>
 
-
                     <div class="form-group">
-
                         <label>
                             Password Baru
                             <small style="font-weight: normal; color: #999;">
                                 (kosongkan jika tidak ingin mengubah)
                             </small>
                         </label>
-
                         <input type="password" name="password">
-
                     </div>
 
-
                     <div class="form-group">
-
                         <label>Konfirmasi Password Baru</label>
-
                         <input type="password" name="password_confirmation">
-
                     </div>
 
-
                     <div class="form-group">
-
                         <label>Status</label>
-
                         <select name="status" required>
-
-                            <option value="active"
-                                {{ $customer->status === 'active' ? 'selected' : '' }}>
+                            <option value="active" {{ $customer->status === 'active' ? 'selected' : '' }}>
                                 Aktif
                             </option>
-
-                            <option value="inactive"
-                                {{ $customer->status === 'inactive' ? 'selected' : '' }}>
+                            <option value="inactive" {{ $customer->status === 'inactive' ? 'selected' : '' }}>
                                 Tidak Aktif
                             </option>
-
                         </select>
-
                     </div>
 
                 </div>
@@ -2355,9 +1098,7 @@
                     <button type="button"
                         class="btn-secondary"
                         onclick="closeModal('editModal{{ $customer->id }}')">
-
                         Batal
-
                     </button>
 
                     <button type="submit" class="btn-primary">
@@ -2374,138 +1115,39 @@
 
 @endforeach
 
+@endsection
 
-{{-- =====================================
-     POPUP KONFIRMASI LOGOUT
-====================================== --}}
-
-<div class="logout-modal" id="logoutModal">
-
-    <div class="logout-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="logoutTitle">
-
-        <div class="logout-modal-icon">
-            <i class="bi bi-box-arrow-right"></i>
-        </div>
-
-        <h3 id="logoutTitle">
-            Keluar dari Akun?
-        </h3>
-
-        <p>
-            Apakah kamu yakin ingin keluar dari dashboard admin PizzaMozza?
-        </p>
-
-        <div class="logout-modal-actions">
-
-            <button type="button"
-                class="cancel-logout"
-                onclick="closeLogoutModal()">
-
-                Batal
-
-            </button>
-
-            <button type="button"
-                class="confirm-logout"
-                onclick="confirmLogout()">
-
-                Ya, Keluar
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-{{-- =====================================
-     JAVASCRIPT
-====================================== --}}
-
+@push('scripts')
 <script>
-
-    // Membuka modal
     function openModal(id) {
         const modal = document.getElementById(id);
-
         if (modal) {
             modal.classList.add('show');
             document.body.style.overflow = 'hidden';
         }
     }
 
-
-    // Menutup modal
     function closeModal(id) {
         const modal = document.getElementById(id);
-
         if (modal) {
             modal.classList.remove('show');
             document.body.style.overflow = '';
         }
     }
 
-
-    // Menutup modal ketika klik area luar
     function closeOutside(event, id) {
         if (event.target.id === id) {
             closeModal(id);
         }
     }
 
-
-    // Menutup modal menggunakan tombol Escape
     document.addEventListener('keydown', function(event) {
-
         if (event.key === 'Escape') {
-
-            document
-                .querySelectorAll('.modal.show')
-                .forEach(function(modal) {
-                    modal.classList.remove('show');
-                });
-
+            document.querySelectorAll('.modal.show').forEach(function(modal) {
+                modal.classList.remove('show');
+            });
             document.body.style.overflow = '';
-
-            closeLogoutModal();
         }
-
     });
-
-
-    // Membuka popup logout
-    function openLogoutModal() {
-        document.getElementById('logoutModal').classList.add('show');
-    }
-
-
-    // Menutup popup logout
-    function closeLogoutModal() {
-        document.getElementById('logoutModal').classList.remove('show');
-    }
-
-
-    // Konfirmasi logout
-    function confirmLogout() {
-        document.getElementById('logoutForm').submit();
-    }
-
-
-    // Menutup popup logout ketika klik area luar
-    document.getElementById('logoutModal').addEventListener('click', function(event) {
-
-        if (event.target === this) {
-            closeLogoutModal();
-        }
-
-    });
-
 </script>
-
-</body>
-</html>
+@endpush
