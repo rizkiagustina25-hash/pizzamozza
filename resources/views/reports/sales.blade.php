@@ -5,31 +5,6 @@
 
 @push('styles')
 <style>
-
-        /* =========================
-           SIDEBAR
-        ========================= */
-
-        
-
-        /* =========================
-           PROFIL ADMIN
-        ========================= */
-
-    
-
-        /* =========================
-           MAIN CONTENT
-        ========================= */
-
-        
-
-
-        /* =========================
-           CONTENT
-        ========================= */
-
-    
         .page-heading{
             margin-bottom: 25px;
         }
@@ -67,11 +42,17 @@
         .panel-header{
             padding: 20px 23px;
             border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .panel-header h3{
             font-size: 15px;
             color: #333;
+            margin: 0;
         }
 
         .panel-header h3 i{
@@ -85,6 +66,19 @@
             font-size: 11px;
         }
 
+        .period-badge{
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 8px;
+            background: #fff5f3;
+            border: 1px solid #f0d6d2;
+            color: #941919;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
         /* =========================
            FILTER LAPORAN
         ========================= */
@@ -94,24 +88,40 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
+        }
+
+        .filter-select-group{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: auto;
+        }
+
+        .filter-select-group label{
+            font-size: 12px;
+            font-weight: 700;
+            color: #555;
+            white-space: nowrap;
         }
 
         .filter-select{
             height: 43px;
-            width: 210px;
+            width: 240px;
             padding: 0 14px;
-            margin-right: auto;
             border: 1px solid #dedede;
             border-radius: 8px;
             background: #fff;
-            color: #444;
-            font-size: 12px;
+            color: #333;
+            font-size: 12.5px;
+            font-weight: 600;
             outline: none;
+            cursor: pointer;
         }
 
         .filter-select:focus{
             border-color: #941919;
+            box-shadow: 0 0 0 3px rgba(148, 25, 25, .08);
         }
 
         .btn{
@@ -127,6 +137,7 @@
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            text-decoration: none;
             transition: .2s;
         }
 
@@ -326,7 +337,7 @@
 
         table{
             width: 100%;
-            min-width: 950px;
+            table-layout: fixed;
             border-collapse: separate;
             border-spacing: 0;
         }
@@ -336,22 +347,33 @@
         }
 
         th{
-            padding: 17px 18px;
+            padding: 15px 10px;
             text-align: left;
             color: #776a64;
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: 700;
-            letter-spacing: .5px;
-            white-space: nowrap;
+            letter-spacing: .4px;
+            border-bottom: 1px solid #eee5df;
         }
 
         td{
-            padding: 18px;
+            padding: 15px 10px;
             border-top: 1px solid #eee;
             font-size: 12px;
             color: #555;
             vertical-align: middle;
+            word-wrap: break-word;
         }
+
+        /* Proporsi lebar 8 kolom pas 100% tanpa scroll samping */
+        th:nth-child(1), td:nth-child(1) { width: 5%; text-align: center; }   /* NO */
+        th:nth-child(2), td:nth-child(2) { width: 12%; }                      /* PESANAN */
+        th:nth-child(3), td:nth-child(3) { width: 22%; }                      /* PELANGGAN */
+        th:nth-child(4), td:nth-child(4) { width: 18%; }                      /* PRODUK */
+        th:nth-child(5), td:nth-child(5) { width: 8%; text-align: center; }   /* JUMLAH */
+        th:nth-child(6), td:nth-child(6) { width: 12%; }                      /* TOTAL HARGA */
+        th:nth-child(7), td:nth-child(7) { width: 12%; }                      /* PEMBAYARAN */
+        th:nth-child(8), td:nth-child(8) { width: 11%; }                      /* TANGGAL */
 
         tbody tr:hover{
             background: #fffaf8;
@@ -367,17 +389,20 @@
             font-size: 12px;
             font-weight: 700;
             color: #333;
-            margin-bottom: 5px;
+            margin-bottom: 3px;
+            overflow-wrap: anywhere;
         }
 
         .customer-email{
             color: #999;
-            font-size: 10px;
+            font-size: 10.5px;
+            overflow-wrap: anywhere;
         }
 
         .product-name{
-            padding: 3px 0;
+            padding: 2px 0;
             color: #555;
+            font-size: 11.5px;
         }
 
         .total-price{
@@ -390,19 +415,19 @@
         .paid{
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 7px 11px;
+            gap: 5px;
+            padding: 5px 10px;
             border-radius: 20px;
             background: #e8f7ed;
             color: #27814c;
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: 700;
             white-space: nowrap;
         }
 
         .date{
             color: #777;
-            line-height: 1.7;
+            line-height: 1.5;
             font-size: 11px;
             white-space: nowrap;
         }
@@ -439,50 +464,6 @@
         }
 
         /* =========================
-           MODAL LOGOUT
-        ========================= */
-
-        
-
-        
-
-        .logout-box{
-            width: 350px;
-            background: #fff;
-            padding: 28px;
-            border-radius: 13px;
-            text-align: center;
-        }
-
-        .logout-box h3{
-            margin-bottom: 10px;
-        }
-
-        .logout-box p{
-            color: #888;
-            font-size: 12px;
-            margin-bottom: 20px;
-        }
-
-        .logout-actions{
-            display: flex;
-            gap: 10px;
-        }
-
-        .logout-actions button{
-            flex: 1;
-            height: 40px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        
-
-        
-
-        /* =========================
            RESPONSIVE
         ========================= */
 
@@ -490,28 +471,31 @@
             .stats-grid{
                 grid-template-columns: repeat(2, 1fr);
             }
+
+            table{
+                table-layout: auto;
+                min-width: 780px;
+            }
         }
 
         @media (max-width: 700px) {
-            
-
-            
-
-            
-
             .stats-grid{
                 grid-template-columns: 1fr;
             }
-
-            
 
             .filter-form{
                 gap: 10px;
             }
 
+            .filter-select-group{
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                margin-right: 0;
+            }
+
             .filter-select{
                 width: 100%;
-                margin-right: 0;
             }
         }
 
@@ -520,15 +504,9 @@
         ========================= */
 
         @media print {
-            
-
             .filter-panel{
                 display: none;
             }
-
-            
-
-            
 
             .panel, .stat-card{
                 break-inside: avoid;
@@ -543,90 +521,7 @@
                 height: 300px;
             }
         }
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        @media (min-width: 701px) {
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-
-            
-        }
-    
-    </style>
+</style>
 @endpush
 
 @section('content')
@@ -639,7 +534,7 @@
 
                 <p>
                     Informasi pendapatan, transaksi, dan produk terjual
-                    di sistem PizzaMozza.
+                    di sistem PizzaMozza ({{ $periodLabel }}: {{ $periodRange }}).
                 </p>
 
             </div>
@@ -649,45 +544,52 @@
             <section class="panel filter-panel">
 
                 <div class="panel-header">
+                    <div>
+                        <h3>
+                            <i class="bi bi-funnel"></i>
+                            Filter Laporan
+                        </h3>
 
-                    <h3>
-                        <i class="bi bi-funnel"></i>
-                        Filter Laporan
-                    </h3>
+                        <p>
+                            Pilih rentang waktu laporan penjualan yang ingin ditampilkan.
+                        </p>
+                    </div>
 
-                    <p>
-                        Pilih periode laporan penjualan.
-                    </p>
-
+                    <div class="period-badge">
+                        <i class="bi bi-calendar3"></i>
+                        <span>{{ $periodLabel }} · {{ $periodRange }}</span>
+                    </div>
                 </div>
 
                 <form action="{{ route('admin.sales-report.index') }}"
                     method="GET"
                     class="filter-form">
 
-                    <select name="period" class="filter-select">
+                    <div class="filter-select-group">
+                        <label for="periodSelect">Periode:</label>
 
-                        <option value="today"
-                            {{ $period === 'today' ? 'selected' : '' }}>
-                            Hari 
-                        </option>
+                        <select id="periodSelect" name="period" class="filter-select">
+                            <option value="today" {{ $period === 'today' ? 'selected' : '' }}>
+                                Hari Ini
+                            </option>
 
-                        <option value="week"
-                            {{ $period === 'week' ? 'selected' : '' }}>
-                            Minggu 
-                        </option>
+                            <option value="this_week" {{ $period === 'this_week' ? 'selected' : '' }}>
+                                Minggu Ini
+                            </option>
 
-                        <option value="month"
-                            {{ $period === 'month' ? 'selected' : '' }}>
-                            Bulan 
-                        </option>
+                            <option value="this_month" {{ $period === 'this_month' ? 'selected' : '' }}>
+                                Bulan Ini
+                            </option>
 
-                        <option value="year"
-                            {{ $period === 'year' ? 'selected' : '' }}>
-                            Tahun 
-                        </option>
+                            <option value="year" {{ $period === 'year' ? 'selected' : '' }}>
+                                Tahun Ini
+                            </option>
 
-                    </select>
+                            <option value="all" {{ $period === 'all' ? 'selected' : '' }}>
+                                Semua Waktu
+                            </option>
+                        </select>
+                    </div>
 
                     <button type="submit" class="btn btn-filter">
                         <i class="bi bi-search"></i>
@@ -725,7 +627,7 @@
 
                     <div class="stat-info">
 
-                        <span>Total Pendapatan</span>
+                        <span>Total Pendapatan ({{ $periodLabel }})</span>
 
                         <strong>
                             Rp{{ number_format($totalSales, 0, ',', '.') }}
@@ -743,7 +645,7 @@
 
                     <div class="stat-info">
 
-                        <span>Total Transaksi</span>
+                        <span>Total Transaksi ({{ $periodLabel }})</span>
 
                         <strong>
                             {{ number_format($totalTransactions, 0, ',', '.') }}
@@ -761,7 +663,7 @@
 
                     <div class="stat-info">
 
-                        <span>Produk Terjual</span>
+                        <span>Produk Terjual ({{ $periodLabel }})</span>
 
                         <strong>
                             {{ number_format($totalProducts, 0, ',', '.') }}
@@ -778,16 +680,16 @@
             <section class="panel">
 
                 <div class="panel-header">
+                    <div>
+                        <h3>
+                            <i class="bi bi-graph-up"></i>
+                            Grafik Penjualan
+                        </h3>
 
-                    <h3>
-                        <i class="bi bi-graph-up"></i>
-                        Grafik Penjualan
-                    </h3>
-
-                    <p>
-                        Grafik pendapatan berdasarkan tanggal transaksi.
-                    </p>
-
+                        <p>
+                            Grafik pendapatan periode {{ strtolower($periodLabel) }} ({{ $periodRange }}).
+                        </p>
+                    </div>
                 </div>
 
                 <div class="chart-container">
@@ -825,16 +727,16 @@
             <section class="panel">
 
                 <div class="panel-header">
+                    <div>
+                        <h3>
+                            <i class="bi bi-trophy"></i>
+                            Produk Terlaris
+                        </h3>
 
-                    <h3>
-                        <i class="bi bi-trophy"></i>
-                        Produk Terlaris
-                    </h3>
-
-                    <p>
-                        Lima produk dengan jumlah penjualan tertinggi.
-                    </p>
-
+                        <p>
+                            Lima produk dengan jumlah penjualan tertinggi pada periode {{ strtolower($periodLabel) }}.
+                        </p>
+                    </div>
                 </div>
 
                 <div class="ranking-list">
@@ -887,16 +789,16 @@
             <section class="panel">
 
                 <div class="panel-header">
+                    <div>
+                        <h3>
+                            <i class="bi bi-receipt"></i>
+                            Riwayat Penjualan
+                        </h3>
 
-                    <h3>
-                        <i class="bi bi-receipt"></i>
-                        Riwayat Penjualan
-                    </h3>
-
-                    <p>
-                        Daftar transaksi yang telah selesai dan dibayar.
-                    </p>
-
+                        <p>
+                            Daftar transaksi yang telah selesai dan dibayar ({{ $periodLabel }}).
+                        </p>
+                    </div>
                 </div>
 
                 <div class="table-wrapper">
@@ -948,13 +850,17 @@
 
                                     <td>
 
-                                        @foreach ($order->items as $item)
+                                        @forelse ($order->items as $item)
 
                                             <div class="product-name">
                                                 {{ $item->product->name ?? 'Produk dihapus' }}
                                             </div>
 
-                                        @endforeach
+                                        @empty
+
+                                            <span style="color:#aaa;font-size:11px;">-</span>
+
+                                        @endforelse
 
                                     </td>
 
@@ -1032,12 +938,6 @@
 
 @push('scripts')
     <script>
-        /*
-        |--------------------------------------------------------------------------
-        | GRAFIK PENJUALAN
-        |--------------------------------------------------------------------------
-        */
-
         const chartLabels = @json($chartLabels);
         const chartValues = @json($chartValues);
 
@@ -1062,14 +962,9 @@
                             hoverBackgroundColor: '#b52d2d',
 
                             borderColor: '#941919',
-                            borderWidth: 1,
-
-                            borderRadius: 6,
-                            borderSkipped: false,
-
-                            maxBarThickness: 46,
-                            categoryPercentage: 0.75,
-                            barPercentage: 0.8
+                            borderWidth: 2,
+                            tension: 0.25,
+                            fill: false
                         }
                     ]
                 },
@@ -1084,8 +979,6 @@
                     },
 
                     plugins: {
-
-                        // Legenda Pendapatan disembunyikan.
                         legend: {
                             display: false
                         },
@@ -1108,7 +1001,6 @@
                     },
 
                     scales: {
-
                         x: {
                             grid: {
                                 display: false
@@ -1116,7 +1008,6 @@
 
                             ticks: {
                                 color: '#888',
-
                                 font: {
                                     size: 11
                                 }
@@ -1128,7 +1019,6 @@
 
                             ticks: {
                                 color: '#888',
-
                                 precision: 0,
 
                                 callback: function(value) {
@@ -1148,6 +1038,5 @@
                 }
             });
         }
-
     </script>
 @endpush

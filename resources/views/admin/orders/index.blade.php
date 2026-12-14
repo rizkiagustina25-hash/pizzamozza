@@ -78,16 +78,17 @@
 
     .panel {
         background: #fff;
-        border: 1px solid #e3e3e3;
+        border: 1px solid #e6e0dc;
         border-radius: 14px;
         overflow: hidden;
         margin-bottom: 22px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .02);
     }
 
     .panel-header {
-        min-height: 74px;
+        min-height: 72px;
         padding: 18px 24px;
-        border-bottom: 1px solid #eee;
+        border-bottom: 1px solid #f0ece9;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -101,13 +102,18 @@
         margin: 0;
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 8px;
+        color: #231f1e;
+    }
+
+    .panel-header h3 i {
+        color: var(--red);
     }
 
     .panel-header p {
-        margin: 5px 0 0;
-        font-size: 12px;
-        color: #999;
+        margin: 4px 0 0;
+        font-size: 12.5px;
+        color: #8a817c;
     }
 
     .summary-pill {
@@ -124,62 +130,98 @@
     }
 
     .filter-form {
-        display: grid;
-        grid-template-columns:
-            minmax(200px, 1.5fr)
-            minmax(185px, 1fr)
-            minmax(175px, .9fr)
-            auto auto;
-        gap: 10px;
         padding: 20px 24px;
-        align-items: center;
+        background: #fcfaf9;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
     }
 
-    .filter-form.admin-filter-grid {
-        grid-template-columns:
-            minmax(160px, 1.3fr)
-            minmax(145px, .85fr)
-            minmax(145px, .85fr)
-            minmax(135px, .8fr)
-            minmax(145px, .85fr)
-            auto auto;
+    .filter-search-row {
+        position: relative;
+        width: 100%;
+    }
+
+    .filter-search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9b918c;
+        font-size: 14px;
+        pointer-events: none;
+    }
+
+    .filter-search-row .input {
+        padding-left: 38px;
+    }
+
+    .filter-fields-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .filter-fields-row.karyawan-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .filter-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #6e625c;
+        letter-spacing: .2px;
     }
 
     .input,
     .select {
         width: 100%;
-        height: 42px;
+        height: 41px;
         padding: 0 12px;
-        border: 1px solid #dedede;
-        border-radius: 8px;
+        border: 1px solid #dfd7d2;
+        border-radius: 9px;
         outline: none;
         background: #fff;
-        color: #333;
-        font-size: 12.5px;
+        color: #2e2927;
+        font-size: 13px;
         transition: .2s ease;
     }
 
     .input[type="date"] {
         cursor: pointer;
-        color: #333;
+        color: #2e2927;
     }
 
     .input:focus,
     .select:focus {
-        border-color: var(--red-hover);
-        box-shadow: 0 0 0 3px rgba(181, 45, 45, .08);
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px rgba(148, 25, 25, .09);
+    }
+
+    .filter-actions-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 4px;
     }
 
     .filter-button,
     .reset-button {
-        min-height: 42px;
-        padding: 0 16px;
-        border-radius: 8px;
+        height: 40px;
+        padding: 0 20px;
+        border-radius: 9px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 7px;
-        font-size: 12.5px;
+        font-size: 13px;
         font-weight: 700;
         cursor: pointer;
         text-decoration: none;
@@ -198,22 +240,24 @@
     }
 
     .reset-button {
-        border: 1px solid #e5d4c9;
+        border: 1px solid #ded5cf;
         background: #fff;
         color: #59453d;
     }
 
     .reset-button:hover {
         background: #f5ebe3;
+        border-color: #d2c3ba;
     }
 
     /* ================= TABLE ================= */
 
     .table-panel {
         background: #fff;
-        border: 1px solid #e3e3e3;
+        border: 1px solid #e6e0dc;
         border-radius: 14px;
         overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .02);
     }
 
     .table-wrapper {
@@ -430,14 +474,11 @@
         line-height: 1.6;
     }
 
-    @media (max-width: 1280px) {
-        .filter-form,
-        .filter-form.admin-filter-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
+    /* ================= RESPONSIVE ================= */
 
-        .search-input {
-            grid-column: 1 / -1;
+    @media (max-width: 1100px) {
+        .filter-fields-row {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
@@ -449,391 +490,25 @@
     }
 
     @media (max-width: 600px) {
-        .filter-form,
-        .filter-form.admin-filter-grid {
-            grid-template-columns: 1fr;
+        .filter-form {
             padding: 16px;
         }
 
-        .search-input {
-            grid-column: auto;
+        .filter-fields-row,
+        .filter-fields-row.karyawan-fields {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-actions-row {
+            flex-direction: column-reverse;
+            align-items: stretch;
         }
 
         .panel-header {
             padding: 17px;
         }
-
     }
-
-
-        tbody tr {
-            transition: background .15s ease;
-        }
-
-        tbody tr:nth-child(even) {
-            background: #fcf9f8;
-        }
-
-        tbody tr:hover {
-            background: #fff1ef;
-        }
-
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .order-number {
-            color: var(--red);
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .customer {
-            max-width: 190px;
-            margin-bottom: 5px;
-            color: #333;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .customer-email {
-            color: #999;
-            font-size: 10px;
-            overflow-wrap: anywhere;
-        }
-
-        .product-count {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: #66564e;
-            white-space: nowrap;
-        }
-
-        .product-count i {
-            color: var(--red-hover);
-        }
-
-        .total {
-            color: #29201d;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        /* =====================================
-           STATUS
-        ===================================== */
-
-        .status {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-size: 10px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .status-pending {
-            background: #fff2ca;
-            color: #a66f00;
-        }
-
-        .status-processing {
-            background: #e6f2ff;
-            color: #2773ad;
-        }
-
-        .status-shipped {
-            background: #fff0d7;
-            color: #c47a00;
-        }
-
-        .status-completed {
-            background: #e4f7eb;
-            color: #27814c;
-        }
-
-        .status-cancelled {
-            background: #eee;
-            color: #666;
-        }
-
-        .payment-paid {
-            color: #27814c;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .payment-pending {
-            color: #b77b00;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .date-text {
-            color: #655b56;
-            font-size: 11px;
-            line-height: 1.7;
-            white-space: nowrap;
-        }
-
-        /* =====================================
-           DETAIL BUTTON
-        ===================================== */
-
-        .detail-button {
-            min-height: 35px;
-            padding: 0 12px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            border: 1px solid var(--red);
-            border-radius: 8px;
-            color: var(--red);
-            font-size: 11px;
-            font-weight: 700;
-            white-space: nowrap;
-            transition: .2s ease;
-        }
-
-        .detail-button:hover {
-            background: var(--red);
-            color: #fff;
-        }
-
-        /* =====================================
-           EMPTY STATE
-        ===================================== */
-
-        .empty {
-            padding: 55px 20px;
-            text-align: center;
-        }
-
-        .empty-icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 17px;
-            border-radius: 50%;
-            background: #fff0f0;
-            color: var(--red);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 27px;
-        }
-
-        .empty strong {
-            display: block;
-            color: #34241f;
-            font-size: 15px;
-        }
-
-        .empty p {
-            margin-top: 8px;
-            color: #999;
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        /* =====================================
-           LOGOUT MODAL
-        ===================================== */
-
-        .logout-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(35, 15, 15, .55);
-        }
-
-        .logout-modal.show {
-            display: flex;
-        }
-
-        .logout-dialog {
-            width: 100%;
-            max-width: 380px;
-            padding: 30px 25px;
-            text-align: center;
-            background: #fffaf3;
-            border: 1px solid #f0e1d5;
-            border-radius: 18px;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
-            animation: popupFadeIn .2s ease;
-        }
-
-        .logout-modal-icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #f8e5e2;
-            color: var(--red);
-            font-size: 28px;
-        }
-
-        .logout-dialog h3 {
-            margin-bottom: 10px;
-            color: #34241f;
-            font-size: 21px;
-        }
-
-        .logout-dialog p {
-            margin-bottom: 24px;
-            color: #81716a;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .logout-modal-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .logout-modal-actions button {
-            flex: 1;
-            min-height: 42px;
-            border-radius: 9px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: .2s ease;
-        }
-
-        .cancel-logout {
-            border: 1px solid #e5d4c9;
-            background: #fff;
-            color: #59453d;
-        }
-
-        .cancel-logout:hover {
-            background: #f5ebe3;
-        }
-
-        .confirm-logout {
-            border: none;
-            background: var(--red);
-            color: #fff;
-        }
-
-        .confirm-logout:hover {
-            background: var(--red-hover);
-        }
-
-        @keyframes popupFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px) scale(.98);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* =====================================
-           RESPONSIVE
-        ===================================== */
-
-        @media (max-width: 1250px) {
-            .filter-form {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .search-input {
-                grid-column: 1 / -1;
-            }
-        }
-
-        @media (max-width: 800px) {
-            .sidebar {
-                width: 220px;
-            }
-
-            .main-wrapper {
-                margin-left: 220px;
-            }
-
-            .content {
-                padding: 25px 20px 40px;
-            }
-
-            .topbar {
-                padding: 12px 20px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .sidebar {
-                position: relative;
-                width: 100%;
-                min-height: auto;
-            }
-
-            .main-wrapper {
-                margin-left: 0;
-            }
-
-            .admin-layout {
-                display: block;
-            }
-
-            .sidebar-menu {
-                padding: 12px 15px;
-            }
-
-            .sidebar-bottom {
-                margin-top: 0;
-            }
-
-            .topbar {
-                padding: 12px 15px;
-            }
-
-            .topbar-title {
-                font-size: 11px;
-            }
-
-            .content {
-                padding: 22px 14px 35px;
-            }
-
-            .page-heading h2 {
-                font-size: 25px;
-            }
-
-            .filter-form {
-                grid-template-columns: 1fr;
-                padding: 16px;
-            }
-
-            .search-input {
-                grid-column: auto;
-            }
-
-            .panel-header {
-                padding: 17px;
-            }
-
-            .table-panel {
-                border-radius: 10px;
-            }
-        }
-    </style>
+</style>
 @endpush
 
 @section('content')
@@ -904,69 +579,83 @@
             </div>
         </div>
 
-        <form action="{{ $ordersRoute }}"
-            method="GET"
-            class="filter-form {{ $isAdmin ? 'admin-filter-grid' : '' }}">
+        <form action="{{ $ordersRoute }}" method="GET" class="filter-form">
 
-            <input type="text"
-                name="search"
-                class="input search-input"
-                value="{{ request('search') }}"
-                placeholder="Cari nama pelanggan / ID pesanan..."
-                aria-label="Cari pesanan">
+            {{-- BARIS 1: PENCARIAN --}}
+            <div class="filter-search-row">
+                <i class="bi bi-search filter-search-icon"></i>
+                <input type="text"
+                    name="search"
+                    class="input"
+                    value="{{ request('search') }}"
+                    placeholder="Cari nama pelanggan atau ID pesanan (contoh: #PM000012)..."
+                    aria-label="Cari pesanan">
+            </div>
 
-            <select name="period"
-                id="periodSelect"
-                class="select"
-                aria-label="Filter periode penjualan"
-                onchange="handlePeriodChange(this)">
-                <option value="">Semua Pesanan {{ $isAdmin ? '' : '(1 Bulan Terakhir)' }}</option>
-                <option value="today" {{ request('period') === 'today' ? 'selected' : '' }}>
-                    Penjualan Hari Ini
-                </option>
-            </select>
+            {{-- BARIS 2: 4 FILTER SEJAJAR --}}
+            <div class="filter-fields-row {{ $isAdmin ? '' : 'karyawan-fields' }}">
+                <div class="filter-field">
+                    <label for="periodSelect" class="filter-label">Periode</label>
+                    <select name="period"
+                        id="periodSelect"
+                        class="select"
+                        onchange="handlePeriodChange(this)">
+                        <option value="">Semua Pesanan {{ $isAdmin ? '' : '(1 Bulan Terakhir)' }}</option>
+                        <option value="today" {{ request('period') === 'today' ? 'selected' : '' }}>
+                            Penjualan Hari Ini
+                        </option>
+                    </select>
+                </div>
 
-            <input type="date"
-                name="date"
-                id="datePickerInput"
-                class="input"
-                value="{{ request('date') }}"
-                @if($minDate) min="{{ $minDate }}" @endif
-                max="{{ $maxDate }}"
-                aria-label="Pilih tanggal pesanan"
-                title="Pilih tanggal pesanan dari kalender"
-                onchange="handleDateChange(this)">
+                <div class="filter-field">
+                    <label for="datePickerInput" class="filter-label">Tanggal Spesifik</label>
+                    <input type="date"
+                        name="date"
+                        id="datePickerInput"
+                        class="input"
+                        value="{{ request('date') }}"
+                        @if($minDate) min="{{ $minDate }}" @endif
+                        max="{{ $maxDate }}"
+                        title="Pilih tanggal pesanan dari kalender"
+                        onchange="handleDateChange(this)">
+                </div>
 
-            @if($isAdmin)
-                <select name="status"
-                    class="select"
-                    aria-label="Filter status pesanan">
-                    <option value="">Semua Status</option>
-                    <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Menunggu</option>
-                    <option value="processing" {{ request('status') === 'processing' ? 'selected' : '' }}>Diproses</option>
-                    <option value="shipped" {{ request('status') === 'shipped' ? 'selected' : '' }}>Dikirim</option>
-                    <option value="completed" {{ request('status') === 'completed' ? 'selected' : '' }}>Selesai</option>
-                    <option value="cancelled" {{ request('status') === 'cancelled' ? 'selected' : '' }}>Dibatalkan</option>
-                </select>
+                @if($isAdmin)
+                    <div class="filter-field">
+                        <label for="statusSelect" class="filter-label">Status Pesanan</label>
+                        <select name="status" id="statusSelect" class="select">
+                            <option value="">Semua Status</option>
+                            <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Menunggu</option>
+                            <option value="processing" {{ request('status') === 'processing' ? 'selected' : '' }}>Diproses</option>
+                            <option value="shipped" {{ request('status') === 'shipped' ? 'selected' : '' }}>Dikirim</option>
+                            <option value="completed" {{ request('status') === 'completed' ? 'selected' : '' }}>Selesai</option>
+                            <option value="cancelled" {{ request('status') === 'cancelled' ? 'selected' : '' }}>Dibatalkan</option>
+                        </select>
+                    </div>
 
-                <select name="payment_status"
-                    class="select"
-                    aria-label="Filter status pembayaran">
-                    <option value="">Semua Pembayaran</option>
-                    <option value="pending" {{ request('payment_status') === 'pending' ? 'selected' : '' }}>Belum Dibayar</option>
-                    <option value="paid" {{ request('payment_status') === 'paid' ? 'selected' : '' }}>Sudah Dibayar</option>
-                </select>
-            @endif
+                    <div class="filter-field">
+                        <label for="paymentSelect" class="filter-label">Status Pembayaran</label>
+                        <select name="payment_status" id="paymentSelect" class="select">
+                            <option value="">Semua Pembayaran</option>
+                            <option value="pending" {{ request('payment_status') === 'pending' ? 'selected' : '' }}>Belum Dibayar</option>
+                            <option value="paid" {{ request('payment_status') === 'paid' ? 'selected' : '' }}>Sudah Dibayar</option>
+                        </select>
+                    </div>
+                @endif
+            </div>
 
-            <button type="submit" class="filter-button">
-                <i class="bi bi-search"></i>
-                Filter
-            </button>
+            {{-- BARIS 3: TOMBOL AKSI RATA KANAN --}}
+            <div class="filter-actions-row">
+                <a href="{{ $ordersRoute }}" class="reset-button">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Reset
+                </a>
 
-            <a href="{{ $ordersRoute }}" class="reset-button">
-                <i class="bi bi-arrow-counterclockwise"></i>
-                Reset
-            </a>
+                <button type="submit" class="filter-button">
+                    <i class="bi bi-funnel-fill"></i>
+                    Terapkan Filter
+                </button>
+            </div>
         </form>
     </section>
 

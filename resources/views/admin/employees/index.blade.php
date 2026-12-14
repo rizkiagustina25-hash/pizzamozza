@@ -1,273 +1,13 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.admin')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'Data Karyawan')
+@section('page-title', 'Data Karyawan')
 
-    <title>Data Karyawan - PizzaMozza</title>
-
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <style>
+@push('styles')
+<style>
         :root {
-            --primary: #941919;
-            --primary-dark: #790f0f;
-            --primary-light: #bd3030;
-            --background: #f5f6fb;
-            --text: #292323;
-            --muted: #858585;
-            --border: #e9e5e5;
             --green: #159447;
             --blue: #3266c0;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--background);
-            color: var(--text);
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button,
-        input,
-        select {
-            font-family: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
-
-        /* ================= SIDEBAR ================= */
-
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            width: 265px;
-            display: flex;
-            flex-direction: column;
-            background: var(--primary);
-            color: white;
-            z-index: 100;
-        }
-
-        .sidebar-brand {
-            height: 76px;
-            min-height: 76px;
-            padding: 15px 22px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid #ffffff25;
-        }
-
-        .brand-icon {
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: var(--primary-light);
-            font-size: 21px;
-        }
-
-        .brand-name {
-            font-size: 19px;
-            font-weight: 700;
-        }
-
-        .brand-subtitle {
-            margin-top: 4px;
-            font-size: 10px;
-            color: #f5dede;
-        }
-
-        .sidebar-menu {
-            flex: 1 1 auto;
-            min-height: 0;
-            padding: 24px 12px;
-            overflow-x: hidden;
-            overflow-y: auto;
-            scrollbar-width: none;
-        }
-
-        .sidebar-menu::-webkit-scrollbar {
-            display: none;
-        }
-
-        .menu-title {
-            margin: 0 13px 14px;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: #f5dede;
-        }
-
-        .menu-link {
-            height: 44px;
-            min-height: 44px;
-            padding: 0 14px;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-radius: 9px;
-            color: white;
-            font-size: 12px;
-            font-weight: 600;
-            transition: .25s ease;
-        }
-
-        .menu-link:hover {
-            background: #b52d2d;
-        }
-
-        .menu-link.active {
-            background: #b52d2d;
-            box-shadow: 0 4px 12px #60000025;
-        }
-
-        .menu-icon {
-            width: 20px;
-            min-width: 20px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-size: 16px;
-        }
-
-        .sidebar-bottom {
-            padding: 15px 10px;
-            border-top: 1px solid #ffffff25;
-        }
-
-        .admin-profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 5px 10px;
-            margin-bottom: 13px;
-        }
-
-        .admin-avatar {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #bd3030;
-        }
-
-        .admin-info strong {
-            display: block;
-            font-size: 12px;
-        }
-
-        .admin-info span {
-            display: block;
-            margin-top: 3px;
-            font-size: 10px;
-            color: #f5dede;
-        }
-
-        .logout-button {
-            width: 100%;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            border: none;
-            border-radius: 8px;
-            background: white;
-            color: var(--primary);
-            font-size: 12px;
-            font-weight: 600;
-            transition: .2s;
-        }
-
-        .logout-button:hover {
-            background: #ffeaea;
-            transform: translateY(-2px);
-        }
-
-        /* ================= MAIN ================= */
-
-        .main-wrapper {
-            width: calc(100% - 265px);
-            min-height: 100vh;
-            margin-left: 265px;
-        }
-
-        .topbar {
-            height: 70px;
-            padding: 0 32px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            background: white;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .topbar-admin {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .topbar-admin-info {
-            text-align: right;
-        }
-
-        .topbar-admin-info strong {
-            display: block;
-            font-size: 13px;
-        }
-
-        .topbar-admin-info span {
-            display: block;
-            margin-top: 3px;
-            font-size: 10px;
-            color: #999;
-        }
-
-        .topbar-avatar {
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #fff0f0;
-            color: var(--primary);
-        }
-
-        /* ================= CONTENT ================= */
-
-        .content {
-            padding: 30px 32px 45px;
-            max-width: 1600px;
-            margin: auto;
         }
 
         .page-heading {
@@ -531,22 +271,6 @@
             width: 290px;
         }
 
-        .filter-select {
-            height: 42px;
-            padding: 0 13px;
-            border: 1px solid #ddd;
-            border-radius: 9px;
-            background: white;
-            outline: none;
-            font-size: 12px;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .filter-select:focus {
-            border-color: var(--primary);
-        }
-
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
@@ -677,6 +401,7 @@
         }
 
         .empty-state {
+            padding: 35px 20px;
             text-align: center;
             color: #999;
         }
@@ -699,7 +424,7 @@
             color: #777;
         }
 
-        /* ================= MODAL ================= */
+        /* ================= MODAL HAPUS ================= */
 
         .modal-overlay {
             position: fixed;
@@ -741,6 +466,7 @@
             background: #f5f5f5;
             color: #666;
             font-size: 17px;
+            cursor: pointer;
         }
 
         .modal-icon {
@@ -780,6 +506,7 @@
             border-radius: 9px;
             font-size: 13px;
             font-weight: 600;
+            cursor: pointer;
             transition: .2s;
         }
 
@@ -856,32 +583,17 @@
             background: transparent;
             color: #888;
             font-size: 17px;
+            cursor: pointer;
         }
 
-        /* ================= ANIMATIONS ================= */
-
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeDown {
-            from {
-                opacity: 0;
-                transform: translateY(-12px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeIn {
@@ -890,30 +602,14 @@
         }
 
         @keyframes modalUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px) scale(.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(20px) scale(.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         @keyframes toastIn {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
         }
-
-        /* ================= RESPONSIVE ================= */
 
         @media(max-width: 1100px) {
             .stats-grid {
@@ -933,33 +629,13 @@
                 flex: 1;
             }
 
-            .search-box input {
-                width: 100%;
-            }
-
+            .search-box input,
             .search-box input:focus {
                 width: 100%;
             }
         }
 
         @media(max-width: 700px) {
-            .sidebar {
-                width: 265px;
-            }
-
-            .main-wrapper {
-                width: calc(100% - 265px);
-                margin-left: 265px;
-            }
-
-            .content {
-                padding: 20px 15px;
-            }
-
-            .topbar {
-                padding: 0 15px;
-            }
-
             .page-heading {
                 align-items: flex-start;
                 flex-direction: column;
@@ -969,375 +645,15 @@
                 grid-template-columns: 1fr;
             }
 
-            .table-tools {
-                align-items: stretch;
-                flex-direction: column;
-            }
-
-            .filter-select {
-                width: 100%;
-            }
-
             .table-footer {
                 align-items: flex-start;
                 flex-direction: column;
             }
         }
+</style>
+@endpush
 
-        @media(prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-            }
-        }
-
-        aside.sidebar,
-        aside.sidebar *,
-        aside.sidebar *::before,
-        aside.sidebar *::after {
-            box-sizing: border-box;
-        }
-
-        aside.sidebar > .brand,
-        aside.sidebar > .sidebar-brand {
-            height: 76px;
-            min-height: 76px;
-            max-height: 76px;
-            padding: 15px 22px;
-            gap: 12px;
-            flex-shrink: 0;
-        }
-
-        aside.sidebar .brand-name {
-            font-size: 19px;
-            line-height: 22px;
-        }
-
-        aside.sidebar .brand-subtitle {
-            margin-top: 4px;
-            font-size: 10px;
-            line-height: 12px;
-        }
-
-        aside.sidebar .brand-icon {
-            flex: 0 0 42px;
-        }
-
-        aside.sidebar .brand-icon i {
-        }
-
-        aside.sidebar .brand h1,
-        aside.sidebar .brand h2,
-        aside.sidebar .brand-name {
-        }
-
-        aside.sidebar .brand p,
-        aside.sidebar .brand-subtitle {
-        }
-
-        aside.sidebar nav,
-        aside.sidebar .sidebar-menu {
-            flex: 1 1 auto;
-            min-height: 0;
-            padding: 24px 12px;
-            overflow-x: hidden;
-            overflow-y: auto;
-            scrollbar-width: none;
-        }
-
-        aside.sidebar nav::-webkit-scrollbar,
-        aside.sidebar .sidebar-menu::-webkit-scrollbar {
-            display: none;
-        }
-
-        aside.sidebar .menu-title {
-            margin: 0 13px 14px;
-            font-size: 10px;
-            line-height: 14px;
-        }
-
-        aside.sidebar .menu-link {
-            height: 44px;
-            min-height: 44px;
-            padding: 0 14px;
-            margin: 0 0 6px;
-            gap: 12px;
-            font-size: 12px;
-            line-height: 44px;
-        }
-
-        aside.sidebar .menu-link:hover {
-            padding-left: 14px;
-        }
-
-        aside.sidebar .menu-icon,
-        aside.sidebar nav a i {
-            width: 20px;
-            min-width: 20px;
-            max-width: 20px;
-            height: 20px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            line-height: 20px;
-        }
-
-        aside.sidebar .menu-title {
-        }
-
-        aside.sidebar .menu-list {
-        }
-
-        aside.sidebar .menu-list > li {
-            flex-shrink: 0;
-        }
-
-        aside.sidebar nav a {
-        }
-
-        aside.sidebar nav a:hover,
-        aside.sidebar nav a.active,
-        aside.sidebar nav a.active:hover {
-        }
-
-        aside.sidebar nav a + a {
-        }
-
-        aside.sidebar .menu-icon,
-        aside.sidebar nav a i {
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        aside.sidebar .sidebar-bottom {
-            flex-shrink: 0;
-        }
-
-        aside.sidebar .admin-profile {
-        }
-
-        aside.sidebar .admin-info,
-        aside.sidebar .profile-info {
-        }
-
-        aside.sidebar .admin-info strong,
-        aside.sidebar .profile-info strong {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        aside.sidebar .admin-info span,
-        aside.sidebar .profile-info span {
-        }
-
-        aside.sidebar .admin-avatar,
-        aside.sidebar .profile-avatar {
-            flex-shrink: 0;
-        }
-
-        aside.sidebar .admin-avatar i,
-        aside.sidebar .profile-avatar i {
-        }
-
-        aside.sidebar .logout-button {
-        }
-
-        aside.sidebar .logout-button i {
-        }
-
-        @media (min-width: 701px) {
-            aside.sidebar {
-            }
-
-            aside.sidebar ~ .main-wrapper {
-            }
-
-            aside.sidebar > .brand,
-            aside.sidebar > .sidebar-brand {
-                flex-shrink: 0;
-            }
-
-            aside.sidebar .brand-icon {
-                flex: 0 0 42px;
-            }
-
-            aside.sidebar .brand-icon i {
-            }
-
-            aside.sidebar nav,
-            aside.sidebar .sidebar-menu {
-                overflow-x: hidden;
-                overflow-y: auto;
-            }
-
-            aside.sidebar .menu-title {
-            }
-
-            aside.sidebar .menu-list {
-            }
-
-            aside.sidebar .menu-list > li {
-                flex-shrink: 0;
-            }
-
-            aside.sidebar nav a {
-            }
-
-            aside.sidebar nav a + a {
-            }
-
-            aside.sidebar .menu-icon,
-            aside.sidebar nav a i {
-                text-align: center;
-                flex-shrink: 0;
-            }
-
-            aside.sidebar .sidebar-bottom {
-                flex-shrink: 0;
-            }
-
-            aside.sidebar .admin-profile {
-            }
-
-            aside.sidebar .admin-avatar,
-            aside.sidebar .profile-avatar {
-                flex-shrink: 0;
-            }
-
-            aside.sidebar .admin-avatar i,
-            aside.sidebar .profile-avatar i {
-            }
-
-            aside.sidebar .logout-button {
-            }
-
-            aside.sidebar .logout-button i {
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    {{-- ================= SIDEBAR ================= --}}
-
-    <aside class="sidebar">
-
-        <div class="sidebar-brand">
-
-            <div class="brand-icon">
-                <i class="fa-solid fa-pizza-slice"></i>
-            </div>
-
-            <div>
-                <div class="brand-name">PizzaMozza</div>
-                <div class="brand-subtitle">Admin Dashboard</div>
-            </div>
-
-        </div>
-
-        <nav class="sidebar-menu">
-
-            <div class="menu-title">MAIN MENU</div>
-
-            <a href="{{ route('admin.dashboard') }}"
-                class="menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <span class="menu-icon"><i class="bi bi-grid-1x2"></i></span>
-                Dashboard
-            </a>
-
-            <a href="{{ route('admin.employees.index') }}"
-                class="menu-link {{ request()->routeIs('admin.employees.*') ? 'active' : '' }}">
-                <span class="menu-icon"><i class="bi bi-people"></i></span>
-                Data Karyawan
-            </a>
-
-            <a href="{{ route('admin.customers.index') }}"
-                class="menu-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
-                <span class="menu-icon"><i class="bi bi-people"></i></span>
-                Data Pelanggan
-            </a>
-
-            <a href="{{ route('admin.products.index') }}"
-                class="menu-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
-                <span class="menu-icon"><i class="bi bi-box-seam"></i></span>
-                Data Produk
-            </a>
-
-            <a href="{{ route('admin.orders.index') }}"
-                class="menu-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
-                <span class="menu-icon"><i class="bi bi-receipt"></i></span>
-                Pesanan
-            </a>
-
-            <a href="{{ route('admin.sales-report.index') }}"
-                class="menu-link {{ request()->routeIs('admin.sales-report.*') ? 'active' : '' }}">
-                <span class="menu-icon"><i class="bi bi-bar-chart-line"></i></span>
-                Laporan Penjualan
-            </a>
-
-            <a href="{{ route('admin.best-seller.index') }}"
-                class="menu-link {{ request()->routeIs('admin.best-seller.*') ? 'active' : '' }}">
-                <span class="menu-icon"><i class="bi bi-trophy"></i></span>
-                Best Seller
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <div class="admin-profile">
-
-                <div class="admin-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
-
-                <div class="admin-info">
-                    <strong>{{ auth()->user()->name ?? 'Admin PizzaMozza' }}</strong>
-                    <span>Administrator</span>
-                </div>
-
-            </div>
-
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-
-                <button type="submit" class="logout-button">
-                    <i class="bi bi-box-arrow-right"></i>
-                    Keluar
-                </button>
-            </form>
-
-        </div>
-
-    </aside>
-
-
-    {{-- ================= MAIN CONTENT ================= --}}
-
-    <div class="main-wrapper">
-
-        <header class="topbar">
-
-            <div class="topbar-admin">
-
-                <div class="topbar-admin-info">
-                    <strong>{{ auth()->user()->name ?? 'Admin PizzaMozza' }}</strong>
-                    <span>Administrator</span>
-                </div>
-
-                <div class="topbar-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
-
-            </div>
-
-        </header>
-
-
-        <main class="content">
+@section('content')
 
             {{-- JUDUL HALAMAN --}}
 
@@ -1467,13 +783,6 @@
 
                         </div>
 
-                        <select id="filterRole" class="filter-select">
-
-                            <option value="">Semua Role</option>
-                            <option value="karyawan">Karyawan</option>
-
-                        </select>
-
                     </div>
 
                 </div>
@@ -1499,7 +808,7 @@
 
                         <tbody id="employeeTableBody">
 
-                            @forelse ($employees as $employee)
+                            @forelse($employees as $employee)
 
                                 <tr class="employee-row">
 
@@ -1510,9 +819,7 @@
                                         <div class="employee-identity">
 
                                             <div class="employee-avatar">
-
                                                 {{ strtoupper(substr($employee->name ?? 'K', 0, 1)) }}
-
                                             </div>
 
                                             <span class="employee-name">
@@ -1528,11 +835,9 @@
                                     </td>
 
                                     <td>
-
                                         <span class="role-badge">
                                             Karyawan
                                         </span>
-
                                     </td>
 
                                     <td>
@@ -1540,18 +845,13 @@
                                         <div class="action-group">
 
                                             {{-- EDIT --}}
-
                                             <a href="{{ route('admin.employees.edit', $employee) }}"
                                                 class="action-button edit-button"
                                                 title="Edit Karyawan">
-
                                                 <i class="bi bi-pencil"></i>
-
                                             </a>
 
-
                                             {{-- HAPUS --}}
-
                                             <form action="{{ route('admin.employees.destroy', $employee) }}"
                                                 method="POST"
                                                 class="delete-form">
@@ -1563,9 +863,7 @@
                                                     class="action-button delete-button open-delete-modal"
                                                     title="Hapus Karyawan"
                                                     data-name="{{ $employee->name }}">
-
                                                     <i class="bi bi-trash"></i>
-
                                                 </button>
 
                                             </form>
@@ -1634,11 +932,6 @@
 
             </section>
 
-        </main>
-
-    </div>
-
-
     {{-- ================= MODAL HAPUS ================= --}}
 
     <div class="modal-overlay" id="deleteModal">
@@ -1648,9 +941,7 @@
             <button type="button"
                 class="modal-close"
                 id="closeModal">
-
                 <i class="bi bi-x-lg"></i>
-
             </button>
 
             <div class="modal-icon">
@@ -1670,18 +961,14 @@
                 <button type="button"
                     class="cancel-modal"
                     id="cancelDelete">
-
                     Batal
-
                 </button>
 
                 <button type="button"
                     class="confirm-delete"
                     id="confirmDelete">
-
                     <i class="bi bi-trash"></i>
                     Hapus
-
                 </button>
 
             </div>
@@ -1695,54 +982,32 @@
 
     <div class="toast-container" id="toastContainer"></div>
 
+@endsection
 
-    {{-- ================= JAVASCRIPT ================= --}}
-
+@push('scripts')
     <script>
 
         /* PENCARIAN KARYAWAN */
 
         const searchInput = document.getElementById('searchEmployee');
-        const filterRole = document.getElementById('filterRole');
         const rows = document.querySelectorAll('.employee-row');
         const noResult = document.getElementById('noSearchResult');
         const employeeCount = document.getElementById('employeeCount');
 
         function filterEmployees() {
-
             const keyword = searchInput.value.toLowerCase().trim();
-            const role = filterRole.value.toLowerCase();
-
             let visibleCount = 0;
 
             rows.forEach(row => {
+                const name = row.querySelector('.employee-name')?.textContent.toLowerCase() || '';
+                const email = row.querySelector('.employee-email')?.textContent.toLowerCase() || '';
 
-                const name = row.querySelector('.employee-name')
-                    ?.textContent.toLowerCase() || '';
-
-                const email = row.querySelector('.employee-email')
-                    ?.textContent.toLowerCase() || '';
-
-                const rowRole = row.querySelector('.role-badge')
-                    ?.textContent.toLowerCase() || '';
-
-                const matchesSearch =
-                    name.includes(keyword) || email.includes(keyword);
-
-                const matchesRole =
-                    role === '' || rowRole.includes(role);
-
-                if (matchesSearch && matchesRole) {
-
+                if (name.includes(keyword) || email.includes(keyword)) {
                     row.style.display = '';
                     visibleCount++;
-
                 } else {
-
                     row.style.display = 'none';
-
                 }
-
             });
 
             noResult.style.display =
@@ -1753,7 +1018,6 @@
         }
 
         searchInput.addEventListener('input', filterEmployees);
-        filterRole.addEventListener('change', filterEmployees);
 
 
         /* MODAL HAPUS */
@@ -1767,72 +1031,49 @@
         let selectedDeleteForm = null;
 
         document.querySelectorAll('.open-delete-modal').forEach(button => {
-
             button.addEventListener('click', function () {
-
                 selectedDeleteForm = this.closest('form');
-
-                employeeDeleteName.textContent =
-                    this.dataset.name || 'karyawan ini';
-
+                employeeDeleteName.textContent = this.dataset.name || 'karyawan ini';
                 deleteModal.classList.add('show');
-
             });
-
         });
 
         function closeDeleteModal() {
-
             deleteModal.classList.remove('show');
             selectedDeleteForm = null;
-
         }
 
         closeModal.addEventListener('click', closeDeleteModal);
         cancelDelete.addEventListener('click', closeDeleteModal);
 
         deleteModal.addEventListener('click', function(event) {
-
             if (event.target === deleteModal) {
                 closeDeleteModal();
             }
-
         });
 
         confirmDelete.addEventListener('click', function() {
-
             if (selectedDeleteForm) {
                 selectedDeleteForm.submit();
             }
-
         });
 
         document.addEventListener('keydown', function(event) {
-
             if (event.key === 'Escape') {
                 closeDeleteModal();
             }
-
         });
 
 
         /* NOTIFIKASI TOAST */
 
         function showToast(message, type = 'success') {
-
             const container = document.getElementById('toastContainer');
-
             const toast = document.createElement('div');
-
             toast.className = `toast ${type}`;
 
-            const icon = type === 'success'
-                ? 'bi-check-circle-fill'
-                : 'bi-exclamation-circle-fill';
-
-            const title = type === 'success'
-                ? 'Berhasil!'
-                : 'Perhatian!';
+            const icon = type === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill';
+            const title = type === 'success' ? 'Berhasil!' : 'Perhatian!';
 
             const content = document.createElement('div');
             content.className = 'toast-content';
@@ -1852,11 +1093,8 @@
             const closeButton = document.createElement('button');
             closeButton.className = 'toast-close';
             closeButton.type = 'button';
-            closeButton.innerHTML = '&times;';
-
-            closeButton.addEventListener('click', () => {
-                toast.remove();
-            });
+            closeButton.innerHTML = '×';
+            closeButton.addEventListener('click', () => toast.remove());
 
             toast.appendChild(iconElement);
             toast.appendChild(content);
@@ -1867,11 +1105,7 @@
             setTimeout(() => {
                 toast.remove();
             }, 4000);
-
         }
-
-
-        /* NOTIFIKASI DARI LARAVEL */
 
         @if (session('success'))
             showToast(@json(session('success')), 'success');
@@ -1882,6 +1116,4 @@
         @endif
 
     </script>
-
-</body>
-</html>
+@endpush

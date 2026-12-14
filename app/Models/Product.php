@@ -26,6 +26,11 @@ class Product extends Model
         return $this->hasMany(ProductVariant::class);
     }
 
+    public function toppings(): HasMany
+    {
+        return $this->hasMany(ProductTopping::class)->orderBy('sort_order');
+    }
+
     public function ratings(): HasMany
     {
         return $this->hasMany(ProductReview::class);
@@ -46,10 +51,6 @@ class Product extends Model
         return round((float) ($this->ratings()->avg('rating') ?? 0), 1);
     }
 
-    /**
-     * Resolusi path gambar produk mengikuti logika versi lama:
-     * Mengecek folder image/, images/, storage/, uploads/, atau URL absolut.
-     */
     public function getImageUrlAttribute(): string
     {
         $rawImg = $this->image ? ltrim($this->image, '/') : null;
