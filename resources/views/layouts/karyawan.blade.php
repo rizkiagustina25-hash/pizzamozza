@@ -145,10 +145,11 @@
             transition: background .2s;
         }
 
-        .menu-item:hover,
-        .menu-item.active {
-            background: var(--pm-maroon-hover);
+        .menu-item:hover {
+            background: rgba(255, 255, 255, .10);
         }
+
+        
 
         .menu-badge {
             margin-left: auto;
@@ -180,6 +181,14 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            padding: 6px;
+            margin: -6px;
+            border-radius: 10px;
+            transition: background .2s;
+        }
+
+        a.sidebar-user-inner:hover {
+            background: rgba(255, 255, 255, .10);
         }
 
         .user-avatar {
@@ -258,11 +267,11 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            min-height: 72px;
+            min-height: 64px;
             padding: 12px 34px;
             background: var(--pm-white);
-            border-bottom: 1px solid #e8e8e8;
-            display: flex;
+            border-bottom: 1px solid var(--pm-border);
+            display: none;
             align-items: center;
             justify-content: space-between;
             gap: 15px;
@@ -339,10 +348,10 @@
         .page-heading {
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
+            align-items: flex-start;
             gap: 16px;
             flex-wrap: wrap;
-            margin-bottom: 27px;
+            margin-bottom: 22px;
         }
 
         .heading-label {
@@ -354,8 +363,8 @@
 
         .page-heading h1 {
             font-size: 28px;
-            line-height: 1.1;
-            margin-bottom: 8px;
+            line-height: 1.15;
+            margin-bottom: 6px;
         }
 
         .page-description {
@@ -719,6 +728,10 @@
             }
 
             .topbar {
+                display: flex;
+            }
+
+            .topbar {
                 padding: 12px 18px;
             }
 
@@ -793,17 +806,12 @@
                 @endif
             </a>
 
-            <div class="menu-title" style="margin-top:22px;">Akun</div>
-
-            <a href="{{ route('karyawan.profile.edit') }}"
-               class="menu-item {{ request()->routeIs('karyawan.profile.*') ? 'active' : '' }}">
-                <i class="bi bi-person-gear"></i>
-                <span>Profil Saya</span>
-            </a>
         </nav>
 
         <div class="sidebar-user">
-            <div class="sidebar-user-inner">
+            <a href="{{ route('karyawan.profile.edit') }}"
+               class="sidebar-user-inner"
+               title="Profil Saya">
                 <div class="user-avatar">
                     <i class="bi bi-person-fill"></i>
                 </div>
@@ -812,7 +820,7 @@
                     <div class="user-name">{{ auth()->user()->name }}</div>
                     <div class="user-role">Karyawan</div>
                 </div>
-            </div>
+            </a>
 
             <button type="button" class="logout-button" data-open-logout>
                 <i class="bi bi-box-arrow-right"></i>
