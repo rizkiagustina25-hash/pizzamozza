@@ -79,42 +79,42 @@
         }
 
         .sidebar-brand {
-    height: 72px;
-    min-height: 72px;
-    padding: 14px 22px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, .15);
-    flex-shrink: 0;
-}
+            height: 72px;
+            min-height: 72px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, .15);
+            flex-shrink: 0;
+        }
 
-.brand-icon {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .18);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-}
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .18);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
 
         .brand-name {
-    font-size: 19px;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.2;
-}
+            font-size: 19px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
 
-.brand-subtitle {
-    margin-top: 3px;
-    font-size: 10px;
-    color: #f5dede;
-}
+        .brand-subtitle {
+            margin-top: 3px;
+            font-size: 10px;
+            color: #f5dede;
+        }
 
         .sidebar-menu {
             padding: 24px 15px;
@@ -249,6 +249,8 @@
         ========================================= */
         .main-content {
             margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-width: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -333,7 +335,8 @@
         ========================================= */
         .page {
             flex: 1;
-            padding: 34px 34px 20px;
+            padding: 30px 30px 20px;
+            min-width: 0;
         }
 
         .page-heading {
@@ -342,7 +345,7 @@
             align-items: flex-end;
             gap: 16px;
             flex-wrap: wrap;
-            margin-bottom: 27px;
+            margin-bottom: 24px;
         }
 
         .heading-label {
@@ -423,8 +426,8 @@
         }
 
         .panel-header {
-            min-height: 81px;
-            padding: 20px 24px;
+            min-height: 76px;
+            padding: 18px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -455,16 +458,18 @@
         }
 
         .table-wrapper {
+            width: 100%;
             overflow-x: auto;
         }
 
         .data-table {
             width: 100%;
             border-collapse: collapse;
+            table-layout: auto;
         }
 
         .data-table th {
-            padding: 14px 20px;
+            padding: 12px 14px;
             text-align: left;
             white-space: nowrap;
             font-size: 11px;
@@ -475,10 +480,10 @@
         }
 
         .data-table td {
-            padding: 15px 20px;
+            padding: 13px 14px;
             font-size: 13px;
             color: #59453d;
-            vertical-align: top;
+            vertical-align: middle;
             border-bottom: 1px solid var(--pm-cream-dark);
         }
 
@@ -488,6 +493,23 @@
 
         .data-table tbody tr:hover td {
             background: #fffdf9;
+        }
+
+        /* Penyesuaian otomatis layar laptop 13"-14" agar tabel fit tanpa scroll */
+        @media (max-width: 1366px) {
+            .page {
+                padding: 24px 22px 18px;
+            }
+
+            .topbar {
+                padding: 12px 22px;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 11px 10px;
+                font-size: 12px;
+            }
         }
 
         /* STATUS PESANAN & PEMBAYARAN */
@@ -712,6 +734,7 @@
 
             .main-content {
                 margin-left: 0;
+                width: 100%;
             }
 
             .menu-toggle {
@@ -885,7 +908,7 @@
         </div>
 
         <footer class="footer">
-            &copy; {{ date('Y') }} PizzaMozza. Semua hak dilindungi.
+            © {{ date('Y') }} PizzaMozza. Semua hak dilindungi.
         </footer>
 
     </main>
@@ -971,7 +994,6 @@
                 if (!(form instanceof HTMLFormElement) || form.method.toLowerCase() === 'get') return;
 
                 const buttons = form.querySelectorAll('button[type="submit"]');
-                // ditunda agar data form tetap terkirim
                 setTimeout(() => buttons.forEach((b) => { b.disabled = true; }), 0);
             });
 

@@ -6,7 +6,7 @@
 <style>
     /* FILTER */
     .filter-card {
-        padding: 18px 20px;
+        padding: 16px 20px;
         margin-bottom: 20px;
         background: var(--pm-white);
         border: 1px solid var(--pm-border);
@@ -14,15 +14,18 @@
     }
 
     .filter-form {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: minmax(160px, 1.5fr) repeat(3, minmax(115px, 1fr)) auto auto;
+        gap: 10px;
+        align-items: center;
     }
 
     .filter-input,
     .filter-select {
-        height: 42px;
-        padding: 0 14px;
+        width: 100%;
+        min-width: 0;
+        height: 40px;
+        padding: 0 12px;
         border: 1px solid var(--pm-border);
         border-radius: 8px;
         background: var(--pm-white);
@@ -32,13 +35,11 @@
         transition: border-color .2s, box-shadow .2s;
     }
 
-    .filter-input {
-        flex: 1 1 240px;
-        min-width: 0;
-    }
-
-    .filter-select {
-        flex: 0 1 170px;
+    .filter-form .btn-primary,
+    .filter-form .btn-secondary {
+        height: 40px;
+        padding: 0 14px;
+        white-space: nowrap;
     }
 
     .stock-low {
@@ -56,13 +57,13 @@
     .product-cell {
         display: flex;
         align-items: center;
-        gap: 14px;
-        min-width: 220px;
+        gap: 12px;
+        min-width: 0;
     }
 
     .product-thumb {
-        width: 48px;
-        height: 48px;
+        width: 44px;
+        height: 44px;
         flex-shrink: 0;
         border-radius: 10px;
         background: var(--pm-cream);
@@ -71,7 +72,7 @@
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        font-size: 20px;
+        font-size: 18px;
     }
 
     .product-thumb img {
@@ -83,10 +84,11 @@
     .product-name {
         font-weight: 700;
         color: var(--pm-text);
+        line-height: 1.3;
     }
 
     .product-id {
-        margin-top: 4px;
+        margin-top: 3px;
         font-size: 11px;
         color: var(--pm-muted);
     }
@@ -131,14 +133,14 @@
     .variant-list {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        min-width: 170px;
+        gap: 5px;
+        min-width: 0;
     }
 
     .variant-item {
         display: flex;
         justify-content: space-between;
-        gap: 14px;
+        gap: 10px;
         font-size: 12px;
     }
 
@@ -167,7 +169,7 @@
     /* AKSI */
     .action-cell {
         display: flex;
-        gap: 8px;
+        gap: 6px;
         white-space: nowrap;
     }
 
@@ -175,9 +177,9 @@
     .btn-delete {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        height: 34px;
-        padding: 0 12px;
+        gap: 5px;
+        height: 32px;
+        padding: 0 10px;
         border: none;
         border-radius: 8px;
         font-size: 12px;
@@ -204,15 +206,19 @@
         background: #ffd9d9;
     }
 
-    @media (max-width: 560px) {
-        .filter-select {
-            flex: 1 1 100%;
+    @media (max-width: 960px) {
+        .filter-form {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .filter-form .btn-primary,
-        .filter-form .btn-secondary {
-            flex: 1 1 calc(50% - 6px);
-            width: auto;
+        .filter-input {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 560px) {
+        .filter-form {
+            grid-template-columns: 1fr;
         }
 
         .panel-header,

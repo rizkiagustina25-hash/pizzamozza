@@ -74,6 +74,7 @@
         margin-top: 3px;
         font-size: 11px;
         color: var(--pm-muted);
+        word-break: break-word;
     }
 
     .total {
@@ -85,9 +86,9 @@
     .detail-button {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        height: 34px;
-        padding: 0 12px;
+        gap: 5px;
+        height: 32px;
+        padding: 0 10px;
         border-radius: 8px;
         background: #f5e5df;
         color: var(--pm-maroon);
@@ -158,7 +159,7 @@
             <i class="bi bi-receipt-cutoff"></i>
             <span>
                 {{ number_format($totalOrders, 0, ',', '.') }} pesanan
-                &middot; Rp{{ number_format($totalAmount, 0, ',', '.') }}
+                · Rp{{ number_format($totalAmount, 0, ',', '.') }}
             </span>
         </div>
     </div>
