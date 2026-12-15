@@ -1,9 +1,109 @@
- @extends('layouts.karyawan')
+@extends('layouts.karyawan')
 
 @section('title', 'Dashboard')
 
 @push('styles')
 <style>
+    /* HERO SAMBUTAN */
+    .hero {
+        position: relative;
+        min-height: 230px;
+        margin-bottom: 24px;
+        padding: 38px 44px;
+        border-radius: 18px;
+        overflow: hidden;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        background: var(--pm-maroon);
+        isolation: isolate;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background:
+            linear-gradient(90deg,
+                #941919 0%,
+                rgba(148, 25, 25, .96) 40%,
+                rgba(148, 25, 25, .55) 62%,
+                rgba(120, 19, 19, .05) 100%),
+            url("{{ asset('images/pizza-banner.jpeg') }}");
+        background-size: cover;
+        background-position: center 55%;
+        background-repeat: no-repeat;
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        right: 180px;
+        bottom: -150px;
+        width: 300px;
+        height: 300px;
+        z-index: -1;
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 50%;
+    }
+
+    .hero-content {
+        max-width: 560px;
+    }
+
+    .hero-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: #ffd36b;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 12px;
+    }
+
+    .hero h2 em {
+        display: block;
+        font-style: normal;
+        color: #ffd36b;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #fbe9e9;
+    }
+
+    .hero-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        background: #ffe1a3;
+        color: var(--pm-maroon-dark);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .hero-logo {
+        position: absolute;
+        right: 190px;
+        bottom: 26px;
+        font-size: 28px;
+        color: rgba(255, 211, 107, .9);
+    }
+
     /* STAT CARDS */
     .stats-grid {
         display: grid;
@@ -13,10 +113,35 @@
     }
 
     .stat-card {
+        display: block;
         padding: 24px 22px;
         background: var(--pm-white);
         border: 1px solid var(--pm-border);
         border-radius: 15px;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(148, 25, 25, .08);
+    }
+
+    .stat-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--pm-maroon);
+    }
+
+    .stat-card:hover .stat-link i {
+        transform: translateX(3px);
+    }
+
+    .stat-link i {
+        transition: transform .2s;
     }
 
     .stat-top {
@@ -47,6 +172,11 @@
     .stat-card.orange .stat-icon {
         background: #fff0df;
         color: #a85e20;
+    }
+
+    .stat-card.rose .stat-icon {
+        background: #fdeaea;
+        color: #b52d2d;
     }
 
     .stat-card.green .stat-icon {
@@ -329,6 +459,21 @@
         }
     }
 
+    @media (max-width: 700px) {
+        .hero {
+            padding: 28px 22px;
+            min-height: 0;
+        }
+
+        .hero h2 {
+            font-size: 27px;
+        }
+
+        .hero-logo {
+            display: none;
+        }
+    }
+
     @media (max-width: 560px) {
         .stats-grid {
             grid-template-columns: 1fr;
@@ -361,57 +506,84 @@
     {{-- HEADER HALAMAN --}}
     <div class="page-heading">
         <div>
-            <div class="heading-label">Overview</div>
             <h1>Dashboard</h1>
             <div class="page-description">
-                Kelola operasional PizzaMozza dari satu tempat.
+                Kelola operasional Pizza Mozza dari satu tempat.
             </div>
         </div>
 
         <a href="{{ route('karyawan.products.index') }}" class="btn-primary">
-            <i class="bi bi-box-seam"></i>
-            <span>Kelola Produk</span>
+            <i class="bi bi-plus-lg"></i>
+            <span>Lihat Data Produk</span>
         </a>
     </div>
 
-    {{-- STATISTIK (4 CARD) --}}
+    {{-- BANNER SAMBUTAN --}}
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">
+                <i class="bi bi-star-fill"></i>
+                <span>Selamat datang di PizzaMozza</span>
+            </div>
+
+            <h2>
+                Selamat Datang,
+                <em>{{ auth()->user()->name }}!</em>
+            </h2>
+
+            <p>Bersama, kita sajikan pizza lezat dan pelayanan terbaik untuk setiap pelanggan.</p>
+
+            <span class="hero-chip">
+                <i class="fa-solid fa-pizza-slice"></i>
+                Semangat bekerja, sajikan yang terbaik!
+            </span>
+        </div>
+
+        <i class="fa-solid fa-pizza-slice hero-logo"></i>
+    </section>
+
+    {{-- STATISTIK PESANAN --}}
     <div class="stats-grid">
 
-        <div class="stat-card">
-            <div class="stat-top">
-                <div class="stat-title">Total Produk</div>
-                <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
-            </div>
-            <div class="stat-number">{{ number_format($totalProduk, 0, ',', '.') }}</div>
-            <div class="stat-description">Menu yang tersedia</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-top">
-                <div class="stat-title">Ready Stock</div>
-                <div class="stat-icon"><i class="bi bi-check-lg"></i></div>
-            </div>
-            <div class="stat-number">{{ number_format($readyStock, 0, ',', '.') }}</div>
-            <div class="stat-description">Produk siap dijual</div>
-        </div>
-
-        <div class="stat-card orange">
-            <div class="stat-top">
-                <div class="stat-title">Total Pesanan</div>
-                <div class="stat-icon"><i class="bi bi-cart3"></i></div>
-            </div>
-            <div class="stat-number">{{ number_format($totalPesanan, 0, ',', '.') }}</div>
-            <div class="stat-description">Pesanan 1 bulan terakhir</div>
-        </div>
-
-        <div class="stat-card green">
+        <a href="{{ route('karyawan.orders.index', ['status' => 'pending']) }}" class="stat-card">
             <div class="stat-top">
                 <div class="stat-title">Pesanan Menunggu</div>
                 <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
             </div>
             <div class="stat-number">{{ number_format($pesananPending, 0, ',', '.') }}</div>
-            <div class="stat-description">Perlu segera diproses</div>
-        </div>
+            <div class="stat-description">Menunggu diproses</div>
+            <span class="stat-link">Lihat detail <i class="bi bi-arrow-right"></i></span>
+        </a>
+
+        <a href="{{ route('karyawan.orders.index', ['status' => 'processing']) }}" class="stat-card orange">
+            <div class="stat-top">
+                <div class="stat-title">Sedang Diproses</div>
+                <div class="stat-icon"><i class="bi bi-fire"></i></div>
+            </div>
+            <div class="stat-number">{{ number_format($pesananProcessing, 0, ',', '.') }}</div>
+            <div class="stat-description">Sedang disiapkan dapur</div>
+            <span class="stat-link">Lihat detail <i class="bi bi-arrow-right"></i></span>
+        </a>
+
+        <a href="{{ route('karyawan.orders.index', ['status' => 'shipped']) }}" class="stat-card rose">
+            <div class="stat-top">
+                <div class="stat-title">Sedang Dikirim</div>
+                <div class="stat-icon"><i class="bi bi-truck"></i></div>
+            </div>
+            <div class="stat-number">{{ number_format($pesananShipped, 0, ',', '.') }}</div>
+            <div class="stat-description">Dalam perjalanan ke pelanggan</div>
+            <span class="stat-link">Lihat detail <i class="bi bi-arrow-right"></i></span>
+        </a>
+
+        <a href="{{ route('karyawan.orders.index', ['status' => 'completed']) }}" class="stat-card green">
+            <div class="stat-top">
+                <div class="stat-title">Pesanan Selesai</div>
+                <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+            </div>
+            <div class="stat-number">{{ number_format($pesananCompleted, 0, ',', '.') }}</div>
+            <div class="stat-description">Berhasil diterima pelanggan</div>
+            <span class="stat-link">Lihat detail <i class="bi bi-arrow-right"></i></span>
+        </a>
 
     </div>
 
