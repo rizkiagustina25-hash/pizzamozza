@@ -149,7 +149,9 @@
             background: rgba(255, 255, 255, .10);
         }
 
-        
+        .menu-item.active {
+            background: rgba(255, 255, 255, .20);
+        }
 
         .menu-badge {
             margin-left: auto;
