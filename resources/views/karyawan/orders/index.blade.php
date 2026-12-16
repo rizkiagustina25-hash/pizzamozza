@@ -5,7 +5,7 @@
 @push('styles')
 <style>
     .filter-card {
-        padding: 18px 20px;
+        padding: 16px 20px;
         margin-bottom: 20px;
         background: var(--pm-white);
         border: 1px solid var(--pm-border);
@@ -13,23 +13,31 @@
     }
 
     .filter-form {
-        display: grid;
-        grid-template-columns: minmax(200px, 1.6fr) repeat(4, minmax(130px, 1fr));
-        gap: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
 
-    .filter-form .full-row {
-        grid-column: 1 / -1;
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
+    .filter-row {
+        display: grid;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .filter-row-top {
+        grid-template-columns: minmax(180px, 1.6fr) repeat(3, minmax(120px, 1fr));
+    }
+
+    .filter-row-bottom {
+        grid-template-columns: minmax(150px, 1fr) minmax(210px, 1.4fr) auto auto;
     }
 
     .filter-input,
     .filter-select {
         width: 100%;
-        height: 42px;
-        padding: 0 14px;
+        min-width: 0;
+        height: 40px;
+        padding: 0 12px;
         border: 1px solid var(--pm-border);
         border-radius: 8px;
         background: var(--pm-white);
@@ -37,6 +45,13 @@
         font-size: 13px;
         outline: none;
         transition: border-color .2s, box-shadow .2s;
+    }
+
+    .filter-form .btn-primary,
+    .filter-form .btn-secondary {
+        height: 40px;
+        padding: 0 18px;
+        white-space: nowrap;
     }
 
     .filter-input:focus,
@@ -103,17 +118,19 @@
     }
 
     @media (max-width: 1100px) {
-        .filter-form {
+        .filter-row-top,
+        .filter-row-bottom {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .filter-form .search-field {
+        .filter-row-top .search-field {
             grid-column: 1 / -1;
         }
     }
 
     @media (max-width: 560px) {
-        .filter-form {
+        .filter-row-top,
+        .filter-row-bottom {
             grid-template-columns: 1fr;
         }
 
@@ -121,11 +138,6 @@
             padding-left: 18px;
             padding-right: 18px;
             flex-wrap: wrap;
-        }
-
-        .filter-form .full-row > * {
-            flex: 1 1 calc(50% - 6px);
-            width: auto;
         }
     }
 </style>
@@ -168,46 +180,47 @@
     <div class="filter-card">
         <form action="{{ route('karyawan.orders.index') }}" method="GET" class="filter-form">
 
-            <input type="text"
-                   name="search"
-                   class="filter-input search-field"
-                   value="{{ request('search') }}"
-                   placeholder="Cari nama pelanggan / ID pesanan..."
-                   aria-label="Cari pesanan">
+            <div class="filter-row filter-row-top">
+                <input type="text"
+                       name="search"
+                       class="filter-input search-field"
+                       value="{{ request('search') }}"
+                       placeholder="Cari nama pelanggan / ID pesanan..."
+                       aria-label="Cari pesanan">
 
-            <select name="status" class="filter-select" aria-label="Filter status pesanan">
-                <option value="">Semua Status</option>
-                @foreach ($statusLabel as $value => $label)
-                    <option value="{{ $value }}" @selected(request('status') === $value)>
-                        {{ $label }}
-                    </option>
-                @endforeach
-            </select>
+                <select name="status" class="filter-select" aria-label="Filter status pesanan">
+                    <option value="">Semua Status</option>
+                    @foreach ($statusLabel as $value => $label)
+                        <option value="{{ $value }}" @selected(request('status') === $value)>
+                            {{ $label }}
+                        </option>
+                    @endforeach
+                </select>
 
-            <select name="payment_status" class="filter-select" aria-label="Filter status pembayaran">
-                <option value="">Semua Pembayaran</option>
-                <option value="pending" @selected(request('payment_status') === 'pending')>Belum Dibayar</option>
-                <option value="paid" @selected(request('payment_status') === 'paid')>Sudah Dibayar</option>
-            </select>
+                <select name="payment_status" class="filter-select" aria-label="Filter status pembayaran">
+                    <option value="">Semua Pembayaran</option>
+                    <option value="pending" @selected(request('payment_status') === 'pending')>Belum Dibayar</option>
+                    <option value="paid" @selected(request('payment_status') === 'paid')>Sudah Dibayar</option>
+                </select>
 
-            <select name="payment_method" class="filter-select" aria-label="Filter metode pembayaran">
-                <option value="">Semua Metode</option>
-                <option value="cash" @selected(request('payment_method') === 'cash')>Tunai</option>
-                <option value="qris" @selected(request('payment_method') === 'qris')>QRIS</option>
-            </select>
+                <select name="payment_method" class="filter-select" aria-label="Filter metode pembayaran">
+                    <option value="">Semua Metode</option>
+                    <option value="cash" @selected(request('payment_method') === 'cash')>Tunai</option>
+                    <option value="qris" @selected(request('payment_method') === 'qris')>QRIS</option>
+                </select>
+            </div>
 
-            <input type="date"
-                   name="date"
-                   id="datePickerInput"
-                   class="filter-input"
-                   value="{{ request('date') }}"
-                   min="{{ now()->subMonth()->format('Y-m-d') }}"
-                   max="{{ now()->format('Y-m-d') }}"
-                   aria-label="Pilih tanggal pesanan">
+            <div class="filter-row filter-row-bottom">
+                <input type="date"
+                       name="date"
+                       id="datePickerInput"
+                       class="filter-input"
+                       value="{{ request('date') }}"
+                       min="{{ now()->subMonth()->format('Y-m-d') }}"
+                       max="{{ now()->format('Y-m-d') }}"
+                       aria-label="Pilih tanggal pesanan">
 
-            <div class="full-row">
-                <select name="period" id="periodSelect" class="filter-select"
-                        style="max-width:240px;" aria-label="Filter periode">
+                <select name="period" id="periodSelect" class="filter-select" aria-label="Filter periode">
                     <option value="">Semua Pesanan (1 Bulan Terakhir)</option>
                     <option value="today" @selected(request('period') === 'today')>Penjualan Hari Ini</option>
                 </select>

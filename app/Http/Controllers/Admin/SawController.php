@@ -21,15 +21,18 @@ class SawController extends Controller
     /**
      * Tampilkan Halaman Utama SPK SAW (Tab Kriteria, Penilaian, Perhitungan & Hasil)
      */
-    public function index()
+    public function index(Request $request)
     {
         $criteria = SawCriteria::orderBy('order', 'asc')->get();
         $products = Product::all();
         $evaluations = SawEvaluation::all()->groupBy('product_id');
 
-        $sawData = $this->sawService->calculate();
+        $month = (int) $request->input('month', now()->month);
+        $year = (int) $request->input('year', now()->year);
 
-        return view('admin.saw.index', compact('criteria', 'products', 'evaluations', 'sawData'));
+        $sawData = $this->sawService->calculate($month, $year);
+
+        return view('admin.saw.index', compact('criteria', 'products', 'evaluations', 'sawData', 'month', 'year'));
     }
 
     /**

@@ -37,7 +37,8 @@
                 <option value="">Pilih kategori</option>
                 <option value="Pizza" @selected(strtolower($kategori) === 'pizza')>Pizza</option>
                 <option value="Snack" @selected(strtolower($kategori) === 'snack')>Snack</option>
-                @if ($kategori !== '' && !in_array(strtolower($kategori), ['pizza', 'snack'], true))
+                <option value="Minuman" @selected(strtolower($kategori) === 'minuman')>Minuman</option>
+                @if ($kategori !== '' && !in_array(strtolower($kategori), ['pizza', 'snack', 'minuman'], true))
                     <option value="{{ $kategori }}" selected>{{ ucfirst($kategori) }}</option>
                 @endif
             </select>
@@ -55,7 +56,7 @@
                    placeholder="30000">
         </div>
 
-        <div class="form-group">
+        <div class="form-group full">
             <label for="stock">Stok <span class="req">*</span></label>
             <input type="number"
                    id="stock"
@@ -66,26 +67,9 @@
                    placeholder="10">
         </div>
 
-        <div class="form-group">
-            <label for="image">Foto Produk</label>
-
-            @if (!empty($product?->image))
-                <div class="current-image">
-                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
-                    <span>Foto saat ini. Pilih file baru untuk menggantinya.</span>
-                </div>
-            @endif
-
-            <input type="file"
-                   id="image"
-                   name="image"
-                   accept="image/jpeg,image/png,image/webp">
-            <small>JPG, PNG, atau WEBP. Maksimal 2 MB.</small>
-
-            <div class="current-image" id="imagePreview" style="display:none;margin:10px 0 0;">
-                <img src="" alt="Pratinjau foto baru" id="imagePreviewImg">
-                <span id="imagePreviewText"></span>
-            </div>
+        {{-- FOTO UTAMA & GALERI MULTI-FOTO + CROPPER --}}
+        <div class="form-group full">
+            <x-product-image-manager :product="$product" />
         </div>
 
         <div class="form-group full">
@@ -195,11 +179,6 @@
         transition: border-color .2s, box-shadow .2s;
     }
 
-    .form-group input[type="file"] {
-        width: 100%;
-        font-size: 12px;
-    }
-
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus,
@@ -213,23 +192,6 @@
         margin-top: 6px;
         font-size: 11px;
         color: var(--pm-muted);
-    }
-
-    .current-image {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 10px;
-        font-size: 11px;
-        color: var(--pm-muted);
-    }
-
-    .current-image img {
-        width: 56px;
-        height: 56px;
-        flex-shrink: 0;
-        border-radius: 10px;
-        object-fit: cover;
     }
 
     .variant-head {
@@ -308,32 +270,6 @@
     (function () {
         const container = document.getElementById('variantsContainer');
         let index = {{ count($variants) }};
-
-        // Pratinjau foto sebelum disimpan.
-        const fileInput = document.getElementById('image');
-        const preview = document.getElementById('imagePreview');
-        const previewImg = document.getElementById('imagePreviewImg');
-        const previewText = document.getElementById('imagePreviewText');
-
-        fileInput.addEventListener('change', function () {
-            const file = fileInput.files[0];
-
-            if (!file) {
-                preview.style.display = 'none';
-                return;
-            }
-
-            if (file.size > 2 * 1024 * 1024) {
-                alert('Ukuran foto melebihi 2 MB. Pilih foto yang lebih kecil.');
-                fileInput.value = '';
-                preview.style.display = 'none';
-                return;
-            }
-
-            previewImg.src = URL.createObjectURL(file);
-            previewText.textContent = 'Pratinjau foto baru: ' + file.name;
-            preview.style.display = 'flex';
-        });
 
         document.getElementById('addVariant').addEventListener('click', function () {
             const row = document.createElement('div');

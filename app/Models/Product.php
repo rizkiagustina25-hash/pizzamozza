@@ -26,6 +26,11 @@ class Product extends Model
         return $this->hasMany(ProductVariant::class);
     }
 
+public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class)->orderBy('sort_order');
+    }
+
     public function toppings(): HasMany
     {
         return $this->hasMany(ProductTopping::class)->orderBy('sort_order');

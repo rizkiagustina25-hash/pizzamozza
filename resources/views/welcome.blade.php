@@ -604,8 +604,9 @@
             <div>
                 <h3 class="footer-info-title">Informasi Toko</h3>
                 <div class="footer-info-list">
-                    <p><strong>Alamat:</strong><br>Jl. A. Yani KM. 6, Desa Panggung, Kecamatan Pelaihari, Kabupaten Tanah Laut, Kalimantan Selatan 70815.</p>
-                    <p><strong>WhatsApp Admin:</strong><br>083143290888</p>
+                    <p><strong>Alamat:</strong><br>Jl. Garuda No.45, Angsau, Kec. Pelaihari, Kabupaten Tanah Laut, Kalimantan Selatan 70815</p>
+                    <p><strong>WhatsApp Admin:</strong><br>+62 857-1355-8989</p>
+                    <p><strong>Instagram:</strong><br>pizzamozza2025</p>
                     <p><strong>Email:</strong><br>pizzamozza@gmail.com</p>
                 </div>
             </div>

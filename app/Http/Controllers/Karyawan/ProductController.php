@@ -4,22 +4,21 @@ namespace App\Http\Controllers\Karyawan;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
-    /** Stok dianggap menipis jika jumlahnya di bawah atau sama dengan angka ini. */
     public const LOW_STOCK = 5;
 
-    /**
-     * Daftar produk: pencarian, filter kategori/stok, urutan, dan paginasi.
-     */
     public function index(Request $request)
     {
-        $query = Product::with('variants');
+        $query = Product::with(['variants', 'images']);
 
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->search . '%');
@@ -58,31 +57,40 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Halaman tambah produk.
-     */
     public function create()
     {
         return view('karyawan.products.create');
     }
 
-    /**
-     * Simpan produk baru beserta variannya.
-     */
     public function store(Request $request)
     {
         $data = $this->validateProduct($request);
-        $data['image'] = $this->uploadImage($request);
+        $imageName = $this->saveUploadedFile($request->file('image'));
 
-        DB::transaction(function () use ($data) {
+        $galleryNames = [];
+        foreach ($request->file('gallery', []) as $file) {
+            if ($saved = $this->saveUploadedFile($file)) {
+                $galleryNames[] = $saved;
+            }
+        }
+
+        DB::transaction(function () use ($data, $imageName, $galleryNames) {
             $product = Product::create([
                 'name'        => $data['name'],
                 'category'    => $data['category'],
                 'description' => $data['description'] ?? null,
                 'price'       => $data['price'],
                 'stock'       => $data['stock'],
-                'image'       => $data['image'],
+                'image'       => $imageName,
             ]);
+
+            foreach ($galleryNames as $idx => $gName) {
+                ProductImage::create([
+                    'product_id' => $product->id,
+                    'image'      => $gName,
+                    'sort_order' => $idx,
+                ]);
+            }
 
             $this->syncVariants($product, $data['variants'] ?? []);
         });
@@ -92,29 +100,31 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil ditambahkan.');
     }
 
-    /**
-     * Halaman ubah produk.
-     */
     public function edit(Product $product)
     {
-        $product->load('variants');
+        $product->load(['variants', 'images']);
 
         return view('karyawan.products.edit', compact('product'));
     }
 
-    /**
-     * Perbarui produk beserta variannya.
-     */
     public function update(Request $request, Product $product)
     {
         $data = $this->validateProduct($request);
 
-        // Tanpa gambar baru, gambar lama tetap dipakai.
-        $newImage = $this->uploadImage($request);
+        $newImage = $this->saveUploadedFile($request->file('image'));
         $oldImage = $product->image;
         $image    = $newImage ?? $oldImage;
 
-        DB::transaction(function () use ($data, $product, $image) {
+        $galleryNames = [];
+        foreach ($request->file('gallery', []) as $file) {
+            if ($saved = $this->saveUploadedFile($file)) {
+                $galleryNames[] = $saved;
+            }
+        }
+
+        $deletedFileNames = [];
+
+        DB::transaction(function () use ($data, $product, $image, $galleryNames, &$deletedFileNames) {
             $product->update([
                 'name'        => $data['name'],
                 'category'    => $data['category'],
@@ -124,12 +134,32 @@ class ProductController extends Controller
                 'image'       => $image,
             ]);
 
+            if (!empty($data['delete_images'])) {
+                $toDelete = $product->images()->whereIn('id', $data['delete_images'])->get();
+                foreach ($toDelete as $imgRow) {
+                    $deletedFileNames[] = $imgRow->image;
+                    $imgRow->delete();
+                }
+            }
+
+            $nextOrder = (int) $product->images()->max('sort_order') + 1;
+            foreach ($galleryNames as $gName) {
+                ProductImage::create([
+                    'product_id' => $product->id,
+                    'image'      => $gName,
+                    'sort_order' => $nextOrder++,
+                ]);
+            }
+
             $this->syncVariants($product, $data['variants'] ?? []);
         });
 
-        // Foto lama dibersihkan hanya setelah data tersimpan.
         if ($newImage !== null) {
             $this->deleteImage($oldImage);
+        }
+
+        foreach ($deletedFileNames as $delName) {
+            $this->deleteImage($delName);
         }
 
         return redirect()
@@ -137,33 +167,31 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil diperbarui.');
     }
 
-    /**
-     * Hapus produk beserta variannya.
-     */
     public function destroy(Product $product)
     {
+        $galleryFiles = $product->images->pluck('image')->all();
+
         try {
             DB::transaction(function () use ($product) {
+                $product->images()->delete();
                 $product->variants()->delete();
                 $product->delete();
             });
         } catch (QueryException $e) {
-            // Biasanya karena produk sudah tercatat di pesanan.
             return redirect()
                 ->route('karyawan.products.index')
                 ->with('error', 'Produk tidak dapat dihapus karena sudah dipakai pada pesanan.');
         }
 
         $this->deleteImage($product->image);
+        foreach ($galleryFiles as $gFile) {
+            $this->deleteImage($gFile);
+        }
 
         return redirect()
             ->route('karyawan.products.index')
             ->with('success', 'Produk berhasil dihapus.');
     }
-
-    /* ---------------------------------------------------------------
-     | Helper
-     --------------------------------------------------------------- */
 
     private function validateProduct(Request $request): array
     {
@@ -173,41 +201,36 @@ class ProductController extends Controller
             'description'      => 'nullable|string',
             'price'            => 'required|numeric|min:0',
             'stock'            => 'required|integer|min:0',
-            'image'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'gallery'          => 'nullable|array|max:10',
+            'gallery.*'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'delete_images'    => 'nullable|array',
+            'delete_images.*'  => 'integer',
             'variants'         => 'nullable|array',
             'variants.*.name'  => 'nullable|string|max:100',
             'variants.*.price' => 'nullable|numeric|min:0',
         ]);
     }
 
-    /**
-     * Simpan gambar ke public/image (sama seperti admin).
-     * Mengembalikan nama file, atau null jika tidak ada upload.
-     */
-    private function uploadImage(Request $request): ?string
+    private function saveUploadedFile(?UploadedFile $file): ?string
     {
-        if (!$request->hasFile('image')) {
+        if (!$file || !$file->isValid()) {
             return null;
         }
 
-        $file   = $request->file('image');
         $folder = public_path('image');
 
         if (!is_dir($folder)) {
             mkdir($folder, 0755, true);
         }
 
-        $filename = uniqid('product_', true) . '.' . $file->extension();
+        $extension = strtolower($file->extension() ?: 'jpg');
+        $filename = 'product_' . Str::uuid() . '.' . $extension;
         $file->move($folder, $filename);
 
         return $filename;
     }
 
-    /**
-     * Hapus file foto yang diunggah lewat form produk.
-     * Hanya file berawalan "product_" di public/image yang disentuh,
-     * sehingga foto bawaan/seed tidak ikut terhapus.
-     */
     private function deleteImage(?string $filename): void
     {
         if (!$filename) {
@@ -227,10 +250,6 @@ class ProductController extends Controller
         }
     }
 
-    /**
-     * Ganti seluruh varian produk dengan data dari form.
-     * Baris yang nama/harganya kosong dilewati.
-     */
     private function syncVariants(Product $product, array $variants): void
     {
         $product->variants()->delete();
@@ -238,11 +257,7 @@ class ProductController extends Controller
         $order = 0;
 
         foreach ($variants as $variant) {
-            if (
-                empty($variant['name']) ||
-                !isset($variant['price']) ||
-                $variant['price'] === ''
-            ) {
+            if (empty($variant['name']) || !isset($variant['price']) || $variant['price'] === '') {
                 continue;
             }
 

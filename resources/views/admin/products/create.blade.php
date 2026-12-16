@@ -68,18 +68,6 @@
             font-weight: 600;
         }
 
-        .upload-area {
-            border: 2px dashed #dfc7b8;
-            border-radius: 14px;
-            padding: 24px;
-            background: #fffdf9;
-            transition: .2s;
-        }
-
-        .upload-area:hover {
-            border-color: var(--maroon);
-        }
-
         .field-label {
             display: block;
             margin-bottom: 8px;
@@ -213,50 +201,9 @@
                 </div>
             </div>
 
-            <!-- GAMBAR PRODUK -->
+            <!-- GAMBAR UTAMA & GALERI MULTI-FOTO + CROPPER -->
             <div class="mb-8">
-                <label class="field-label" for="image">Gambar Produk</label>
-
-                <div class="upload-area">
-                    <div class="flex flex-col items-center text-center">
-                        <div class="flex items-center justify-center rounded-full mb-3"
-                             style="width:56px;height:56px;background:#f5e5df;color:var(--maroon)">
-                            <i class="bi bi-cloud-arrow-up text-2xl"></i>
-                        </div>
-
-                        <p class="font-semibold">Unggah gambar produk</p>
-                        <p class="text-sm mt-1 mb-4" style="color:#81716a">
-                            Pilih gambar dari komputer kamu.
-                        </p>
-
-                        <input id="image" type="file" name="image"
-                               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                               class="w-full text-sm"
-                               style="max-width:360px">
-
-                        <p class="text-xs mt-3" style="color:#81716a">
-                            JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
-                        </p>
-
-                        <p id="imageError" class="hidden text-sm mt-3 text-red-600"></p>
-                    </div>
-
-                    <!-- PREVIEW -->
-                    <div id="imagePreviewContainer" class="hidden mt-5 text-center">
-                        <img id="imagePreview" src="" alt="Preview gambar produk"
-                             class="mx-auto rounded-xl object-cover"
-                             style="width:180px;height:180px;border:1px solid var(--border)">
-
-                        <p id="imageFileName" class="text-sm mt-3 break-all"></p>
-
-                        <button type="button" id="removeImage"
-                                class="mt-2 text-sm font-semibold"
-                                style="color:var(--maroon)">
-                            <i class="bi bi-trash"></i>
-                            Hapus pilihan gambar
-                        </button>
-                    </div>
-                </div>
+                <x-product-image-manager />
             </div>
 
             <!-- VARIAN PRODUK -->
@@ -449,66 +396,6 @@
 </div>
 
 <script>
-    const imageInput = document.getElementById('image');
-    const previewContainer = document.getElementById('imagePreviewContainer');
-    const imagePreview = document.getElementById('imagePreview');
-    const imageFileName = document.getElementById('imageFileName');
-    const removeImage = document.getElementById('removeImage');
-    const imageError = document.getElementById('imageError');
-
-    let previewUrl = null;
-
-    imageInput.addEventListener('change', function () {
-        imageError.textContent = '';
-        imageError.classList.add('hidden');
-
-        const file = this.files[0];
-
-        if (!file) {
-            return;
-        }
-
-        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-
-        if (!allowedTypes.includes(file.type)) {
-            this.value = '';
-            imageError.textContent = 'Format gambar harus JPG, JPEG, PNG, atau WEBP.';
-            imageError.classList.remove('hidden');
-            previewContainer.classList.add('hidden');
-            return;
-        }
-
-        if (file.size > 2 * 1024 * 1024) {
-            this.value = '';
-            imageError.textContent = 'Ukuran gambar maksimal 2 MB.';
-            imageError.classList.remove('hidden');
-            previewContainer.classList.add('hidden');
-            return;
-        }
-
-        if (previewUrl) {
-            URL.revokeObjectURL(previewUrl);
-        }
-
-        previewUrl = URL.createObjectURL(file);
-        imagePreview.src = previewUrl;
-        imageFileName.textContent = file.name;
-        previewContainer.classList.remove('hidden');
-    });
-
-    removeImage.addEventListener('click', function () {
-        imageInput.value = '';
-        imagePreview.removeAttribute('src');
-        imageFileName.textContent = '';
-        previewContainer.classList.add('hidden');
-        imageError.classList.add('hidden');
-
-        if (previewUrl) {
-            URL.revokeObjectURL(previewUrl);
-            previewUrl = null;
-        }
-    });
-
     // =====================================================
     // TAMBAH & HAPUS VARIAN
     // =====================================================
@@ -620,26 +507,16 @@
     // =====================================================
     // KONFIRMASI SIMPAN PRODUK
     // =====================================================
-
     const formProduk = document.querySelector(
         'form[action="{{ route('admin.products.store') }}"]'
     );
 
-    const modalKonfirmasiSimpan = document.getElementById(
-        'modalKonfirmasiSimpan'
-    );
-
-    const tombolYaSimpan = document.getElementById(
-        'yaKonfirmasiSimpan'
-    );
-
-    const tombolBatalSimpan = document.getElementById(
-        'batalKonfirmasiSimpan'
-    );
+    const modalKonfirmasiSimpan = document.getElementById('modalKonfirmasiSimpan');
+    const tombolYaSimpan = document.getElementById('yaKonfirmasiSimpan');
+    const tombolBatalSimpan = document.getElementById('batalKonfirmasiSimpan');
 
     let produkSiapDisimpan = false;
 
-    // Tampilkan popup ketika formulir akan dikirim.
     formProduk.addEventListener('submit', function (event) {
         const toppingRows = toppingsContainer.querySelectorAll('.topping-row');
         for (const row of toppingRows) {
@@ -665,20 +542,17 @@
         tombolBatalSimpan.focus();
     });
 
-    // Pilihan YA: kirim formulir ke Laravel.
     tombolYaSimpan.addEventListener('click', function () {
         produkSiapDisimpan = true;
 
         tombolYaSimpan.disabled = true;
         tombolBatalSimpan.disabled = true;
 
-        tombolYaSimpan.innerHTML =
-            '<i class="bi bi-arrow-repeat"></i> Menyimpan...';
+        tombolYaSimpan.innerHTML = '<i class="bi bi-arrow-repeat"></i> Menyimpan...';
 
         formProduk.requestSubmit();
     });
 
-    // Pilihan TIDAK: tutup popup, pertahankan isian.
     tombolBatalSimpan.addEventListener('click', function () {
         tutupKonfirmasiSimpan();
     });
@@ -690,23 +564,18 @@
         tombolYaSimpan.disabled = false;
         tombolBatalSimpan.disabled = false;
 
-        tombolYaSimpan.innerHTML =
-            '<i class="bi bi-check-circle"></i> Ya, Simpan';
+        tombolYaSimpan.innerHTML = '<i class="bi bi-check-circle"></i> Ya, Simpan';
 
         produkSiapDisimpan = false;
-        document.querySelector(
-            'button[type="submit"]'
-        )?.focus();
+        document.querySelector('button[type="submit"]')?.focus();
     }
 
-    // Tutup popup saat area gelap di luar kotak diklik.
     modalKonfirmasiSimpan.addEventListener('click', function (event) {
         if (event.target === modalKonfirmasiSimpan) {
             tutupKonfirmasiSimpan();
         }
     });
 
-    // Tutup popup menggunakan tombol Escape.
     document.addEventListener('keydown', function (event) {
         if (
             event.key === 'Escape' &&

@@ -2303,6 +2303,29 @@
 
                     <!-- PRODUK BEST SELLER -->
 
+                    @php
+                        $soldCounts = \App\Models\OrderItem::query()
+                            ->selectRaw('product_id, SUM(quantity) as total_sold')
+                            ->whereHas('order', function ($q) {
+                                $q->whereRaw("LOWER(status) != 'cancelled'");
+                            })
+                            ->groupBy('product_id')
+                            ->pluck('total_sold', 'product_id');
+
+                        $bestSellerProducts = ($products ?? collect())
+                            ->filter(function ($item) use ($soldCounts) {
+                                $totalSold = (int) ($soldCounts[$item->id] ?? 0);
+                                $isManualBestSeller = strtolower(trim($item->name ?? '')) === 'cheese volcano';
+
+                                return $totalSold > 0 || $isManualBestSeller;
+                            })
+                            ->sortByDesc(function ($item) use ($soldCounts) {
+                                return (int) ($soldCounts[$item->id] ?? 0);
+                            })
+                            ->take(4)
+                            ->values();
+                    @endphp
+
                     <section class="section">
 
                         <div class="section-header">
@@ -2317,11 +2340,11 @@
 
                         </div>
 
-                        @if (isset($products) && $products->count())
+                        @if ($bestSellerProducts->count())
 
                             <div class="product-grid">
 
-                                @foreach ($products as $product)
+                                @foreach ($bestSellerProducts as $product)
                                     @php
                                         $imgFile = $product->image ?? ($product->gambar ?? ($product->foto ?? null));
                                         $imgFile = $imgFile ? ltrim($imgFile, '/') : null;
@@ -2349,17 +2372,16 @@
                                         }
 
                                         $price = $product->variants->min('price') ?? ($product->price ?? 0);
+                                        $soldTotal = (int) ($soldCounts[$product->id] ?? 0);
                                     @endphp
 
                                     <div class="product-card">
 
                                         <div class="product-image">
-                                            @if (strtolower(trim($product->name ?? '')) === 'cheese volcano')
-                                                <span class="best-seller-badge">
-                                                    <i class="bi bi-star-fill"></i>
-                                                    Best Seller
-                                                </span>
-                                            @endif
+                                            <span class="best-seller-badge">
+                                                <i class="bi bi-star-fill"></i>
+                                                Best Seller {{ $soldTotal > 0 ? '(' . $soldTotal . ' terjual)' : '' }}
+                                            </span>
 
                                             @if ($resolvedImage)
                                                 <img src="{{ $resolvedImage }}" alt="{{ $product->name }}"
@@ -2397,10 +2419,10 @@
 
                                 <div class="empty-icon">🍕</div>
 
-                                <h3>Produk belum tersedia</h3>
+                                <h3>Belum ada produk best seller</h3>
 
                                 <p>
-                                    Silakan cek halaman produk untuk melihat menu PizzaMozza.
+                                    Silakan cek halaman produk untuk melihat semua menu PizzaMozza.
                                 </p>
 
                                 <a href="{{ route('products.index') }}" class="btn-primary">

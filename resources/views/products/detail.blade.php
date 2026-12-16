@@ -299,7 +299,7 @@
 
 
         /* =========================================
-           PRODUCT IMAGE
+           PRODUCT IMAGE & GALLERY
         ========================================= */
 
         .image-container {
@@ -319,6 +319,32 @@
             display: block;
 
             background: #f3c0b4;
+        }
+
+
+        .gallery-thumbs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+
+        .gallery-thumb {
+            width: 74px;
+            height: 74px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid #e7d8cc;
+            transition: border-color .2s, transform .2s;
+        }
+
+
+        .gallery-thumb:hover,
+        .gallery-thumb.active {
+            border-color: #c62828;
+            transform: translateY(-2px);
         }
 
 
@@ -911,18 +937,42 @@
 
 
             {{-- =====================================
-                 GAMBAR PRODUK
+                 GAMBAR PRODUK & GALERI
             ====================================== --}}
 
             <div class="image-container">
 
-                @if ($product->image)
+                @php
+                    $allPhotos = collect();
+                    if ($product->image) {
+                        $allPhotos->push($product->image_url);
+                    }
+                    foreach ($product->images as $gImg) {
+                        $allPhotos->push($gImg->image_url);
+                    }
+                @endphp
+
+                @if ($allPhotos->isNotEmpty())
 
                     <img
-                        src="{{ asset('image/' . $product->image) }}"
+                        id="mainProductPhoto"
+                        src="{{ $allPhotos->first() }}"
                         alt="{{ $product->name }}"
                         class="product-image"
                     >
+
+                    @if ($allPhotos->count() > 1)
+                        <div class="gallery-thumbs">
+                            @foreach ($allPhotos as $idx => $photoUrl)
+                                <img
+                                    src="{{ $photoUrl }}"
+                                    alt="{{ $product->name }} - foto {{ $idx + 1 }}"
+                                    class="gallery-thumb {{ $idx === 0 ? 'active' : '' }}"
+                                    onclick="switchProductPhoto(this)"
+                                >
+                            @endforeach
+                        </div>
+                    @endif
 
                 @else
 
@@ -1281,6 +1331,7 @@
 
 
     </main>
+    </div>
 
 
 
@@ -1290,70 +1341,85 @@
 
     <script>
 
-        function prepareCart()
-{
-    const selectedVariant =
-        document.getElementById('quantityInput').value = quantity;
-
-    if (!selectedVariant) {
-
-        alert(
-            'Silakan pilih ukuran terlebih dahulu.'
-        );
-
-        return false;
-    }
-
-
-    document.getElementById(
-        'selectedVariant'
-    ).value = selectedVariant.value;
-
-
-    document.getElementById(
-        'selectedQuantity'
-    ).value = quantity;
-
-
-    const toppingContainer =
-        document.getElementById(
-            'toppingInputs'
-        );
-
-
-    toppingContainer.innerHTML = '';
-
-
-    toppingInputs.forEach(
-        function(topping)
+        function switchProductPhoto(thumbEl)
         {
+            const mainImg = document.getElementById('mainProductPhoto');
+            if (!mainImg) return;
 
-            if (topping.checked)
-            {
+            mainImg.src = thumbEl.src;
 
-                const input =
-                    document.createElement(
-                        'input'
-                    );
+            document.querySelectorAll('.gallery-thumb').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            thumbEl.classList.add('active');
+        }
 
-                input.type = 'hidden';
-
-                input.name = 'toppings[]';
-
-                input.value = topping.value;
-
-                toppingContainer.appendChild(
-                    input
+        function prepareCart()
+        {
+            const selectedVariant =
+                document.querySelector(
+                    'input[name="variant"]:checked'
                 );
 
+            if (!selectedVariant) {
+
+                alert(
+                    'Silakan pilih ukuran terlebih dahulu.'
+                );
+
+                return false;
             }
 
+
+            document.getElementById(
+                'selectedVariant'
+            ).value = selectedVariant.value;
+
+
+            document.getElementById(
+                'quantityInput'
+            ).value = quantity;
+
+
+            const toppingContainer =
+                document.getElementById(
+                    'toppingInputs'
+                );
+
+
+            toppingContainer.innerHTML = '';
+
+
+            toppingInputs.forEach(
+                function(topping)
+                {
+
+                    if (topping.checked)
+                    {
+
+                        const input =
+                            document.createElement(
+                                'input'
+                            );
+
+                        input.type = 'hidden';
+
+                        input.name = 'toppings[]';
+
+                        input.value = topping.value;
+
+                        toppingContainer.appendChild(
+                            input
+                        );
+
+                    }
+
+                }
+            );
+
+
+            return true;
         }
-    );
-
-
-    return true;
-}
 
         /*
         ==========================================
@@ -1396,8 +1462,9 @@
 
         function increaseQuantity()
         {
-            document.getElementById('quantityInput').value = quantity;
             quantity++;
+
+            document.getElementById('quantityInput').value = quantity;
 
             quantityElement.innerText =
                 quantity;
@@ -1410,11 +1477,12 @@
         function decreaseQuantity()
         {
 
-            document.getElementById('quantityInput').value = quantity;
             if (quantity > 1)
             {
 
                 quantity--;
+
+                document.getElementById('quantityInput').value = quantity;
 
                 quantityElement.innerText =
                     quantity;

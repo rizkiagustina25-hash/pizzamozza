@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -9,6 +8,8 @@
     <title>Edit Produk - PizzaMozza</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body class="bg-orange-50 min-h-screen">
@@ -98,6 +99,11 @@
                             {{ old('category', $product->category) == 'snack' ? 'selected' : '' }}>
                             Snack
                         </option>
+
+                        <option value="minuman"
+                            {{ old('category', $product->category) == 'minuman' ? 'selected' : '' }}>
+                            Minuman
+                        </option>
                     </select>
                 </div>
 
@@ -154,64 +160,9 @@
                     >
                 </div>
 
-                <!-- GAMBAR -->
+                <!-- GAMBAR UTAMA & GALERI MULTI-FOTO + CROPPER -->
                 <div class="mb-8">
-                    <label for="image"
-                           class="block font-semibold text-gray-700 mb-2">
-                        Gambar Produk
-                    </label>
-
-                    @if ($product->image)
-                        <div class="mb-4">
-                            <img
-                                id="currentImage"
-                                src="{{ asset('image/' . $product->image) }}"
-                                alt="{{ $product->name }}"
-                                class="w-36 h-36 object-cover rounded-xl border border-gray-200"
-                            >
-
-                            <p class="text-sm text-gray-500 mt-2">
-                                Gambar saat ini
-                            </p>
-                        </div>
-                    @endif
-
-                    <input
-                        id="image"
-                        type="file"
-                        name="image"
-                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                        class="w-full border border-gray-300 rounded-xl px-4 py-3"
-                    >
-
-                    <p class="text-sm text-gray-500 mt-2">
-                        Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
-                        Kosongkan jika tidak ingin mengganti gambar.
-                    </p>
-
-                    <div id="previewContainer" class="hidden mt-4">
-                        <p class="text-sm text-gray-600 mb-2">
-                            Pratinjau gambar baru
-                        </p>
-
-                        <img
-                            id="imagePreview"
-                            src=""
-                            alt="Pratinjau gambar baru"
-                            class="w-36 h-36 object-cover rounded-xl border border-gray-200"
-                        >
-
-                        <button
-                            type="button"
-                            id="removeImage"
-                            class="mt-2 text-sm font-semibold text-red-600 hover:text-red-800"
-                        >
-                            Hapus pilihan gambar baru
-                        </button>
-                    </div>
-
-                    <p id="imageError"
-                       class="hidden text-sm text-red-600 mt-2"></p>
+                    <x-product-image-manager :product="$product" />
                 </div>
 
                 <!-- VARIAN -->
@@ -343,84 +294,8 @@
 
     <script>
         // =====================================================
-        // PREVIEW DAN VALIDASI GAMBAR DI SISI BROWSER
-        // Validasi backend Laravel tetap menjadi pemeriksaan utama.
-        // =====================================================
-
-        const imageInput = document.getElementById('image');
-        const previewContainer = document.getElementById('previewContainer');
-        const imagePreview = document.getElementById('imagePreview');
-        const removeImageButton = document.getElementById('removeImage');
-        const imageError = document.getElementById('imageError');
-
-        const allowedTypes = [
-            'image/jpeg',
-            'image/png',
-            'image/webp'
-        ];
-
-        const maxImageSize = 2 * 1024 * 1024;
-        let previewUrl = null;
-
-        function clearImagePreview() {
-            if (previewUrl) {
-                URL.revokeObjectURL(previewUrl);
-                previewUrl = null;
-            }
-
-            imagePreview.src = '';
-            previewContainer.classList.add('hidden');
-        }
-
-        function showImageError(message) {
-            imageError.textContent = message;
-            imageError.classList.remove('hidden');
-        }
-
-        imageInput.addEventListener('change', function () {
-            imageError.textContent = '';
-            imageError.classList.add('hidden');
-
-            const file = this.files[0];
-
-            if (!file) {
-                clearImagePreview();
-                return;
-            }
-
-            if (!allowedTypes.includes(file.type)) {
-                this.value = '';
-                clearImagePreview();
-                showImageError('Format gambar harus JPG, JPEG, PNG, atau WEBP.');
-                return;
-            }
-
-            if (file.size > maxImageSize) {
-                this.value = '';
-                clearImagePreview();
-                showImageError('Ukuran gambar maksimal 2 MB.');
-                return;
-            }
-
-            clearImagePreview();
-
-            previewUrl = URL.createObjectURL(file);
-            imagePreview.src = previewUrl;
-            previewContainer.classList.remove('hidden');
-        });
-
-        removeImageButton.addEventListener('click', function () {
-            imageInput.value = '';
-            clearImagePreview();
-
-            imageError.textContent = '';
-            imageError.classList.add('hidden');
-        });
-
-        // =====================================================
         // TAMBAH DAN HAPUS VARIAN
         // =====================================================
-
         const variantsContainer = document.getElementById('variantsContainer');
         const addVariantButton = document.getElementById('addVariant');
 
